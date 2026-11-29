@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>Golf Practice · Dwight Clarke · v2026-11-29</title>
+<title>Golf Practice · Dwight Clarke · v2026-11-29b</title>
 <style>
 :root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1D2421;--muted:#5b6675;--line:#e2dccd;--navy:#1F3864;--good:#3f7a3a;--soft:#efe9dc;--warn:#9c6b14;--rust:#B4532A;--rustText:#A34A25;--golf:#2F6B3F;--four:#f3ece0}
 @media (prefers-color-scheme:dark){:root{--bg:#14181e;--card:#1d232b;--ink:#eef1f4;--muted:#9aa5b2;--line:#2e3742;--navy:#8fb3e0;--good:#7cc072;--soft:#252d37;--warn:#e0b25c;--rust:#e58a5f;--rustText:#e58a5f;--golf:#3f7d5e;--four:#2a2520}}
@@ -114,6 +114,33 @@ nav button.on{color:var(--golf);background:var(--soft)}
 .foot{text-align:center;color:var(--muted);font-size:0.8235rem;margin:20px 0 8px}
 a{color:var(--navy)}
 @media (min-width:760px){main{max-width:760px}.drillgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.drillgrid .card{margin:0}}
+/* My Round tab: The Core and Pre-Round, read in the car */
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}.jump button{padding:9px 14px}
+.rd h2{color:var(--navy);margin-top:4px}.rd .ln{margin:7px 0;line-height:1.42}.rd .ln b{color:var(--rustText);font-family:"HS Head","HS Body",sans-serif;font-weight:700;letter-spacing:.02em;margin-right:4px}
+.rd .bl{color:var(--rust);font-weight:800;margin:9px 0 4px}.rd .intro{color:var(--muted);font-style:italic;margin:2px 0 6px}
+.partband{background:var(--golf);color:#fff;border-radius:12px;padding:8px 14px;margin:18px 0 4px;scroll-margin-top:12px}.partband h2{color:#fff;margin:0}
+/* My iPad screen at the mat: today's practice in big pictures, logs nothing */
+body.screen nav{display:none}body.screen main{max-width:1300px;padding:16px 22px 40px}
+.scr .band h1{font-size:2.4rem}.scr .band .sub{font-size:1.2rem;color:#e4efe8}
+.scr .pick{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}.scr .pick .lb{font-family:"HS Head","HS Body",sans-serif;font-weight:700;color:var(--rustText);text-transform:uppercase;letter-spacing:.04em;font-size:1.1rem}
+.scr .pick button{font-size:1.45rem;padding:16px 26px;min-width:84px;background:var(--soft);color:var(--ink);border:3px solid transparent}
+.scr .pick button.mixb{color:#fff;background:var(--mc)}.scr .pick button.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--card) inset}
+.scr .pick button.mixb:not(.on){opacity:.45}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.pgh{grid-column:1/-1;font-family:"HS Head","HS Body",sans-serif;font-weight:700;color:var(--rustText);text-transform:uppercase;letter-spacing:.05em;font-size:1.15rem;margin-top:10px}
+.ptile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer}.ptile.mixed{border-left:8px solid var(--mc)}
+.ptile img{width:100%;height:220px;object-fit:contain;background:#fff;border-radius:10px}
+.ptile .pn{font-family:"HS Head","HS Body",sans-serif;font-weight:700;font-size:1.7rem;line-height:1.1;margin-top:6px}.ptile .pn i{font-style:normal;color:var(--muted);margin-right:8px}
+.ptile .pd{font-size:1.15rem;color:var(--muted)}.ptile .pc{font-weight:800;font-size:1.5rem;color:var(--rust);line-height:1.2;margin-top:6px}
+.scr .hint{text-align:center;font-size:1.15rem;color:var(--muted);margin:16px 0}
+.focus{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:18px 26px 40px}.focus .in{max-width:1100px;margin:0 auto}
+.focus .top2{display:flex;justify-content:space-between;gap:12px;align-items:center}.focus .top2 button{font-size:1.4rem;padding:16px 24px}
+.focus h1{font-size:2.6rem;margin:14px 0 2px}.focus .ds{font-size:1.3rem;color:var(--muted)}
+.focus .fbody{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start;margin-top:12px}
+.focus img{width:100%;max-height:62vh;object-fit:contain;background:#fff;border-radius:14px}
+.focus .cue{font-size:2.1rem;line-height:1.2;margin:4px 0 14px}.focus .ff{font-size:1.45rem;grid-template-columns:5.6em 1fr;margin-top:12px}
+@media (max-width:820px){.focus .fbody{grid-template-columns:1fr}}
+.bk{margin-top:8px;font-size:0.9412rem;color:var(--muted)}.bk.due{color:var(--rustText);font-weight:700}
 </style>
 </head>
 <body>
@@ -122,7 +149,7 @@ a{color:var(--navy)}
 <nav id="nav"></nav>
 <script>
 'use strict';
-const VERSION = 'v2026-11-29';
+const VERSION = 'v2026-11-29b';
 const KEY = 'golfPractice.v1';
 
 // ================= MY DRILLS =================
@@ -154,7 +181,7 @@ const DR = {
     cue:'Hinge it, throw it: the clubhead brushes the mat just past my tee.',
     steps:['5 swings, right hand only: wrist hinges, elbow folds, a pitcher’s throw.','5 swings with two hands, the same throw; my left arm hangs like a rope.','5 swings landing the plane: both wheels down just past the tee.','A 3-count finish on every one.'],
     start:'When the tape touches my index-finger pad, I hinge it.',
-    feel:'The club’s weight rests on my taped pad at the top; the pad pushes the shaft through.', feedback:'The club brushes the mat past the tee; every finish holds for 3.',
+    feel:'The club’s weight rests on my taped pad at the top; the pad pushes the shaft through.', feedback:'A 3-count finish; the club brushes the mat past the tee.',
     q:'Where did the club brush: before, at, or past the tee?', logHead:'Finishes held',
     log:[R('rh','Right hand',5),R('two','Two hands',5),R('land','Land the plane',5)],
     contrast:'3 throws too early (the brush lands before the tee) · 3 too late (no brush, or well past) · then 5 in the middle. I let my body find the difference.'},
@@ -555,7 +582,7 @@ function setVideo(v){ S.cur.video = v; render(); }
 function session(){
   const cur = S.cur; if(!cur) return today();
   const P = PLACES[cur.place], M = P.mixes[cur.mix];
-  let h = `<div class="top"><button class="back" onclick="go('today')">‹ Today</button></div><div class="band"><h1>${mb(M.id, true)}${esc(short(M))}</h1><div class="sub">${esc(P.name)} · ${esc(P.sub)}${isEasy(cur.date)?' · easy week':''}</div></div>`;
+  let h = `<div class="top"><button class="back" onclick="go('today')">‹ Today</button></div><div class="band"><h1>${mb(M.id, true)}${esc(short(M))}</h1><div class="sub">${esc(P.name)} · ${esc(P.sub)}${isEasy(cur.date)?' · easy week':''}${cur.place==='home'?` · my iPad: ${esc(M.id)} · ${PUTTSHORT[S.putt % PUTT.length]}`:''}</div></div>`;
   const items = drillsFor(cur).filter(x => x.id).map(x => DR[x.id].name.replace(/^Play It · /,'Play it: '));
   h += fourBox(CUE, items.join(' · then '), P.start);
   h += `<div class="choices">${P.mixes.map((m,i)=>`<button class="mix ${i===cur.mix?'on':''}" style="--mc:${MIXC[m.id]}" onclick="swapMix(${i})">${esc(m.id)}</button>`).join('')}</div>`;
@@ -627,7 +654,7 @@ function week(){
     const how = ss.map(s => s.flow ? 'flow '+s.flow : (s.partial ? 'not closed' : 'done')).join(' · ');
     h += `<div class="wk ${d===k?'today':''}"><span class="d">${DAYN[i]}</span><span><span class="t">${did.length ? did.join(' + ') : labels[i]}</span>${did.length?`<br><span class="ok">✓ ${esc(how)}</span>`:''}</span></div>`;
   }
-  h += `</div><div class="card"><h2>My floor</h2><div>Home ${home} of 3 · Dome ${dome} of 2</div><div class="sub">My plan: 3 home, 3 dome, imagery Thursday. The floor still works.</div></div>`;
+  h += `</div><div class="card"><h2>My floor</h2><div>Home ${home} of 3 · Dome ${dome} of 2</div><div class="sub">My plan: 3 home, 3 dome, imagery Thursday. The floor still works.</div><div class="sub" style="margin-top:6px">Golf season, from Mar 15: a round takes Training Card 6’s place; TORQ or med ball throws come after golf, as my Training Cards app says.</div><div class="sub" style="margin-top:6px">My reviews: every 5th week here; my 5-Round Check in season; pre-season by Mar 1, mid-season in early July, end of season in late October.</div></div>`;
   h += `<div class="card"><h2>Up next</h2><div>Home: <b>${mixLabel(PLACES.home.mixes[S.next.home%3])}</b></div><div>Dome, Tue and Fri (Fri + Par 18): <b>${mixLabel(PLACES.dome.mixes[S.next.dome%2])}</b> · Sunday: ${mb('D3')}</div><div>Range: <b>${mixLabel(PLACES.range.mixes[S.next.range%4])}</b></div><div class="sub" style="margin-top:6px">Home putting next: ${esc(DR[PUTT[S.putt%PUTT.length]].name.replace('Putting · ',''))} · Distance Log next: ${esc(DIST[S.dist%DIST.length].name)}</div></div>`;
   h += noteCard();
   return h;
@@ -638,7 +665,8 @@ function logView(){
   let h = `<div class="band"><h1>My log</h1><div class="sub">Newest first</div></div>`;
   h += `<div class="card"><button class="wide" onclick="shareWeek()">Send my week to Claude</button><div class="sub" style="margin-top:6px">Any day: this text goes to Claude in Golf for my Running Log.</div>
     <div class="row" style="margin-top:10px"><button class="small ghost" onclick="exportData()">Back up</button><label class="small ghost" style="background:var(--soft);border-radius:10px;padding:7px 12px;font-size:0.9412rem;font-weight:600;cursor:pointer">Restore<input type="file" accept="application/json,.json" style="display:none" onchange="importData(this.files[0])"></label></div>
-    <div class="sub" style="margin-top:6px">My iPhone runs my rotation. To carry it to my iPad: Back up to iCloud Drive on my iPhone, then Restore on my iPad.</div></div>`;
+    ${backupLine()}<div class="sub" style="margin-top:6px">My iPhone keeps my one log. Back up when I send my week; Restore only on a new phone.</div></div>
+  <div class="card"><h2>My iPad screen</h2><div class="sub">On my iPad by my mat: today's home practice in big pictures, awake the whole session. I log on my iPhone.</div><button class="wide ghost" onclick="setScreen(1)">This iPad is my screen</button></div>`;
   h += noteCard();
   h += `<div class="card">`;
   const L = S.sessions.slice().reverse();
@@ -675,8 +703,8 @@ async function shareWeek(){
 }
 async function exportData(){
   const name = 'Golf_Practice_Backup_'+todayKey()+'.json', blob = new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
-  try{ const f = new File([blob], name, {type:'application/json'}); if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:name}); return; } }catch(e){ if(e && e.name==='AbortError') return; }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  try{ const f = new File([blob], name, {type:'application/json'}); if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:name}); S.lastBackup = todayKey(); save(); render(); return; } }catch(e){ if(e && e.name==='AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); S.lastBackup = todayKey(); save(); render();
 }
 function importData(f){ if(!f) return; const r = new FileReader(); r.onload = () => { try{ const x = JSON.parse(r.result); if(!x.sessions) throw 0; if(confirm('Replace this device’s golf log with the backup from '+f.name+'?')){ S = x; if(S.note==null) S.note=''; fixCur(S.cur); save(); go('today'); toast('Restored.'); } }catch(e){ alert('That file is not a Golf Practice backup.'); } }; r.readAsText(f); }
 
@@ -694,10 +722,76 @@ function drills(){
   return h;
 }
 
-const TABS = [['today','Today'],['week','Week'],['log','Log'],['drills','Drills']];
+// ================= MY ROUND =================
+// The Core and Pre-Round, word for word from My Golf Manual (round_from_manual.py). I read it in the car, warm up with it, and close my round with it.
+const ROUND = [{"part": "1 · The Core", "intro": "I read this in the car before every round.", "secs": [{"h": "Why I play", "lines": [{"l": "My why:", "t": "I love being outside. I play for the flow, the friendship and the outdoors. Golf is a gift, not a test."}, {"t": "The shot creates the swing. I see the shot, feel what the club needs to do, and my body creates the motion. Every shot is Point A: a new start with nothing before it."}]}, {"h": "My rhythm, every shot", "lines": [{"l": "Between shots:", "t": "out of golf: the walk, the outdoors, my friends. At 10 yards: what’s important now?"}, {"l": "See it:", "t": "behind the ball: picture, smile, plan. I see the flight and a big channel."}, {"l": "Feel it:", "t": "one slow practice swing that feels what the club needs to do."}, {"l": "Set it:", "t": "into my box: target, waggle, two taps, breathe out. Face to my spot, then my feet; grip 6–7/10. If I’d feel the same standing up, I go; if not, I back off."}, {"l": "Throw it:", "t": "hinge it, throw it, a pitcher’s throw to my channel. Eyes follow; I hold my finish."}, {"l": "Accept it:", "t": "ones I enjoy, twos I accept, threes I let go. Over it in 10 yards; next ball, Point A."}, {"l": "Feel the game:", "t": "present, aware, free and loose. When something’s off, one feel to try next; the fixing waits for practice."}, {"b": "One feel on the course. Fixes wait for practice."}]}, {"h": "Play the shot", "lines": [{"l": "What have I got today?", "t": "My A, my B (one more club, ¾) or my C (two more clubs, waist-high)."}, {"l": "Where’s my attention? What’s possible?", "t": "Is it possible I hit this green? Yes. Nerves mean I’m ready."}, {"l": "One fundamental:", "t": "the club lands just in front of the ball."}, {"l": "Around the green:", "t": "putt it, PW runner, 56° chip, or Hinge & Drop. Sand: thump the heel."}, {"l": "Putting:", "t": "inside 6 ft, my No Doubt spot, rolled firm. Longer, the entry side of the cup. Putter down, I go."}]}, {"h": "Smart play", "lines": [{"l": "Big targets:", "t": "a channel, bigger under pressure."}, {"l": "Outside 100:", "t": "middle of the green, club to the back yardage."}, {"l": "Par 5s:", "t": "I lay up to my best wedge number."}, {"l": "Trouble:", "t": "one low punch back into play, 4-Rescue or 6-iron."}]}, {"h": "My mind", "lines": [{"l": "Awareness, attention, acceptance:", "t": "I take in the shot, put my attention where it creates that shot, and accept whatever comes."}, {"l": "Allow:", "t": "the harder I try, the tighter I get. I let the club swing and the ball fly."}, {"l": "Clouds:", "t": "thoughts come and go; I’m not my thoughts. I replace an unhelpful one with what I want."}, {"l": "I play the shot in front of me.", "t": "Golf expresses me; it doesn’t define me."}, {"b": "Golf is a gift, not a test."}]}]}, {"part": "2 · Pre-Round", "intro": "In the car, at the course, after the round.", "secs": [{"h": "In the car · 3 minutes", "lines": [{"t": "In my pocket notebook:"}, {"l": "Grateful:", "t": "what am I grateful for today?"}, {"l": "Threes budget:", "t": "14 for 18 holes, 7 for 9. When one comes, it was already in the plan."}, {"l": "Committed:", "t": "who I’ll be today: a great playing partner, out of golf between shots, one feel over the ball."}]}, {"h": "My warm-up · 10–12 minutes", "lines": [{"t": "Warm up to warm up. I watch the ball’s shape and play what I’ve got."}, {"l": "1 · Body, 3 min:", "t": "split-stance lunge, chest turning to the front leg as I rise, 8 each side; then with my arms swinging, 8 each side. Two rounds, shallow and pain-free."}, {"l": "2 · Rope, 1–2 min:", "t": "a minute around my body, a few step-and-throws, then 5–6 small right-hand pitches. Grip it up, set it down at 6–7/10."}, {"l": "3 · Wedges, 1 min:", "t": "7:30, 9:00, 10:30 with PW and 48°. Land the plane, hold each finish."}, {"l": "4 · Green speed, 2 min:", "t": "three balls at 25–30 ft, no hole: right hand, left hand, both. Uphill, then downhill."}, {"l": "5 · Sand read, 1 min:", "t": "3–5 heel thumps. Soft: face open. Firm: face near square, ball centered. Wet: my 58°."}, {"l": "6 · What have I got today? 2 min:", "t": "one ball at 1, one at 10, two at my number; easy mid-irons and 1–2 drivers. I play today’s A, B or C."}, {"l": "7 · My routine, 30 s:", "t": "one full cycle, then the first tee at Point A."}, {"t": "No range: a smooth club and my same routine."}]}, {"h": "After the round · 2 minutes", "lines": [{"l": "Good shots:", "t": "two or three, and how they felt."}, {"l": "Patterns:", "t": "the same miss several times. Patterns go to practice."}, {"l": "My count:", "t": "ones, twos, threes against my budget."}, {"l": "Tiger Five:", "t": "par-5 bogeys, doubles, 3-putts, bogeys with a 9-iron or less, blown easy saves."}, {"l": "Point A:", "t": "where I played from it, and how quickly I came back."}, {"l": "My numbers:", "t": "score, putts, 3-putts, doubles, greens, missed putts inside 6 ft, up-and-downs, penalties."}]}]}];
+
+function roundView(){
+  let h = `<div class="band"><h1>My round</h1><div class="sub">The Core in the car · my warm-up · after the round</div></div>`;
+  const ids = [];
+  ROUND.forEach((P,pi) => P.secs.forEach((x,si) => ids.push([`r${pi}_${si}`, x.h.replace(/ · .*$/,'')])));
+  h += `<div class="jump">${ids.map(([id,l]) => `<button class="small ghost" onclick="document.getElementById('${id}').scrollIntoView({behavior:'smooth'})">${esc(l)}</button>`).join('')}</div>`;
+  ROUND.forEach((P,pi) => {
+    h += `<div class="partband"><h2>${esc(P.part)}</h2></div>${P.intro?`<div class="rd"><div class="intro">${esc(P.intro)}</div></div>`:''}`;
+    P.secs.forEach((x,si) => {
+      h += `<div class="card rd" id="r${pi}_${si}" style="scroll-margin-top:12px"><h2>${esc(x.h)}</h2>` + x.lines.map(L => L.b ? `<div class="bl">${esc(L.b)}</div>` : `<div class="ln">${L.l?`<b>${esc(L.l)}</b>`:''}${esc(L.t)}</div>`).join('') + `</div>`;
+    });
+  });
+  return h + `<div class="note">My On-Course Card rides in my bag for everything on the course.</div>`;
+}
+
+// ================= MY iPAD SCREEN =================
+// At my mat: today's home practice in big pictures, awake the whole session. It logs nothing; my iPhone keeps my one log.
+// My iPhone shows today's mix and putting; I tap the same on my iPad.
+let SCREEN = false; try{ SCREEN = localStorage.getItem('golfScreen') === '1'; }catch(e){}
+let SCM = 0, SCP = 0; try{ SCM = +(localStorage.getItem('golfScreenMix')||0) % 3; SCP = +(localStorage.getItem('golfScreenPutt')||0) % 3; }catch(e){}
+function setScreen(on){ try{ on ? localStorage.setItem('golfScreen','1') : localStorage.removeItem('golfScreen'); }catch(e){} SCREEN = !!on; document.body.classList.toggle('screen', SCREEN); if(on) wake(); else { releaseWake(); view = 'today'; } render(); window.scrollTo(0,0); }
+let WL = null;
+async function wake(){ try{ if(SCREEN && !WL && 'wakeLock' in navigator && !document.hidden){ WL = await navigator.wakeLock.request('screen'); WL.addEventListener('release', () => { WL = null; }); } }catch(e){ WL = null; } }
+function releaseWake(){ try{ if(WL) WL.release(); }catch(e){} WL = null; }
+function scrSet(m, p){ if(m != null) SCM = m; if(p != null) SCP = p; try{ localStorage.setItem('golfScreenMix', SCM); localStorage.setItem('golfScreenPutt', SCP); }catch(e){} render(); }
+const PUTTSHORT = ['Gate', 'Ladder', 'Eyes on target'];
+function scrItems(){
+  const out = drillsFor({place:'home', mix:SCM, date:todayKey()});
+  return out.map(x => (x.id && PUTT.includes(x.id)) ? {id:PUTT[SCP]} : x);
+}
+function screenView(){
+  const k = todayKey(), M = PLACES.home.mixes[SCM], easy = isEasy(k);
+  let h = `<div class="scr"><div class="band" style="background:${MIXC[M.id]}"><h1>Home · ${esc(M.name)}</h1><div class="sub">${fmt(k)} · ${easy?'easy week · ':''}I log on my iPhone</div></div>`;
+  h += `<div class="pick"><span class="lb">My mix</span>${PLACES.home.mixes.map((m,i)=>`<button class="mixb ${i===SCM?'on':''}" style="--mc:${MIXC[m.id]}" onclick="scrSet(${i},null)">${esc(m.id)}</button>`).join('')}
+    <span class="lb" style="margin-left:18px">Putting</span>${PUTTSHORT.map((p,i)=>`<button class="${i===SCP?'on':''}" onclick="scrSet(null,${i})">${p}</button>`).join('')}</div>`;
+  if(easy) h += `<div class="note easy" style="font-size:1.2rem">Easy week: anchor, putting and play it.</div>`;
+  let n = 0; h += '<div class="pgrid">';
+  scrItems().forEach(x => {
+    if(x.grp){ h += `<div class="pgh">${esc(x.grp)}</div>`; return; }
+    if(x.easy) return;
+    const d = DR[x.id]; n++;
+    h += `<div class="ptile${x.mix?' mixed':''}"${x.mix?` style="--mc:${MIXC[x.mix]}"`:''} onclick="focusOn(${n-1})">${d.img?`<img src="img/${d.img}.png" alt="${esc(d.name)}">`:''}<div class="pn">${esc(d.name)}</div><div class="pd">${esc(d.dose)}</div><div class="pc">${esc(d.cue)}</div></div>`;
+  });
+  h += `</div><div class="hint">Tap a picture for its Cue, Feel and Feedback.</div><div style="text-align:center"><button class="ghost" onclick="setScreen(0)">Leave screen mode</button></div></div>`;
+  return h;
+}
+function focusOn(i){
+  const all = scrItems().filter(x => x.id); if(i < 0 || i >= all.length) return;
+  const d = DR[all[i].id];
+  let h = `<div class="focus"><div class="in"><div class="top2"><button class="ghost" onclick="focusOff()">‹ All pictures</button><span>${i>0?`<button class="ghost" onclick="focusOn(${i-1})">‹ Back</button> `:''}${i<all.length-1?`<button onclick="focusOn(${i+1})">Next: ${esc(DR[all[i+1].id].name)} ›</button>`:`<button onclick="focusOff()">Done ✓</button>`}</span></div>
+  <h1>${esc(d.name)}</h1><div class="ds">${esc(d.dose)}${d.coach?' · '+esc(d.coach):''}</div>
+  <div class="fbody">${d.img?`<img src="img/${d.img}.png" alt="${esc(d.name)}">`:'<div></div>'}<div><div class="cue">${esc(d.cue)}</div><div class="ff"><b>Feel</b><span>${esc(d.feel)}</span></div><div class="ff"><b>Feedback</b><span>${esc(d.feedback)}</span></div></div></div></div></div>`;
+  focusOff(); document.body.insertAdjacentHTML('beforeend', h);
+}
+function focusOff(){ document.querySelectorAll('.focus').forEach(e => e.remove()); }
+document.addEventListener('visibilitychange', () => { if(!document.hidden) wake(); });
+function backupLine(){
+  const b = S.lastBackup, days = b ? Math.round((fromKey(todayKey()) - fromKey(b)) / 864e5) : null, due = days == null || days > 7;
+  return `<div class="bk${due?' due':''}">${b ? `Last backup: ${fmt(b)} · ${days === 0 ? 'today' : days + (days === 1 ? ' day' : ' days') + ' ago'}` : 'No backup on this device yet'}${due ? ' · time for Back up' : ''}</div>`;
+}
+
+const TABS = [['today','Today'],['round','Round'],['week','Week'],['log','Log'],['drills','Drills']];
 function render(){
   const a = document.getElementById('app');
-  a.innerHTML = (view==='session'?session():view==='week'?week():view==='log'?logView():view==='drills'?drills():view==='drill'?drillView():today()) + `<div class="foot">Golf Practice · Dwight Clarke · ${VERSION}</div>`;
+  document.body.classList.toggle('screen', SCREEN);
+  if(SCREEN){ a.innerHTML = screenView() + `<div class="foot">Golf Practice · Dwight Clarke · ${VERSION}</div>`; document.getElementById('nav').innerHTML = ''; return; }
+  a.innerHTML = (view==='session'?session():view==='round'?roundView():view==='week'?week():view==='log'?logView():view==='drills'?drills():view==='drill'?drillView():today()) + `<div class="foot">Golf Practice · Dwight Clarke · ${VERSION}</div>`;
   document.getElementById('nav').innerHTML = TABS.map(([v,l])=>`<button class="${view===v||(v==='today'&&view==='session')||(v==='drills'&&view==='drill'&&!(arg&&arg.log))?'on':''}" onclick="go('${v}')">${l}</button>`).join('');
   save();
 }
@@ -707,6 +801,7 @@ let lastDay = todayKey();
 document.addEventListener('visibilitychange', () => { if(!document.hidden && todayKey() !== lastDay){ lastDay = todayKey(); sweep(); go('today'); } });
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 sweep();
+if(SCREEN) wake();
 render();
 </script>
 </body>
