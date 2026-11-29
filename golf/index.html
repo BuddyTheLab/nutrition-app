@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>Golf Practice · Dwight Clarke · v2026-11-28</title>
+<title>Golf Practice · Dwight Clarke · v2026-11-29</title>
 <style>
 :root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1D2421;--muted:#5b6675;--line:#e2dccd;--navy:#1F3864;--good:#3f7a3a;--soft:#efe9dc;--warn:#9c6b14;--rust:#B4532A;--rustText:#A34A25;--golf:#2F6B3F;--four:#f3ece0}
 @media (prefers-color-scheme:dark){:root{--bg:#14181e;--card:#1d232b;--ink:#eef1f4;--muted:#9aa5b2;--line:#2e3742;--navy:#8fb3e0;--good:#7cc072;--soft:#252d37;--warn:#e0b25c;--rust:#e58a5f;--rustText:#e58a5f;--golf:#3f7d5e;--four:#2a2520}}
@@ -122,7 +122,7 @@ a{color:var(--navy)}
 <nav id="nav"></nav>
 <script>
 'use strict';
-const VERSION = 'v2026-11-28';
+const VERSION = 'v2026-11-29';
 const KEY = 'golfPractice.v1';
 
 // ================= MY DRILLS =================
@@ -336,7 +336,26 @@ const DR = {
     steps:['Three shots: driver, 7-iron, wedge, each at my real speed.','I see the target and the flight; I feel the club hinge and throw; I hear the strike.','I hold the finish and watch it land; then the next shot.'],
     start:'When I pick up my club with my coffee, I close my eyes and play three shots.',
     feel:'The club’s weight in my hands; my throw at my rhythm number.', feedback:'Each picture is clear enough that I could hit it now.',
-    q:'Could I feel the club’s weight in my hands?'}
+    q:'Could I feel the club’s weight in my hands?'},
+  // ---- from my Parking Lot, 11/29/26 ----
+  awareness:{name:'Awareness Mode', coach:'Karl Morris', dose:'25 balls · 5 closing, 5 opening, 5 slow, 5 half, 5 normal', img:'impact3d',
+    cue:'Notice, don’t fix.',
+    steps:['5 swings closing the face a touch, 5 opening it.','5 slow, 5 half, then 5 normal.','A word after each, then the next ball from Point A.'],
+    start:'When I tee the first ball, I only notice.',
+    feel:'Each swing a little different on purpose; I just notice.', feedback:'My start line.',
+    q:'Which five felt most like my normal swing?', log:[R('l','On my start line',25)]},
+  recoil:{name:'Recoil after the ball', coach:'Woods week', dose:'10 balls · driver · 5 normal, then 5 after recoil rehearsals', img:'finish3d',
+    cue:'Let it go, then let it come back.',
+    steps:['5 normal drivers.','A few recoil rehearsals: a free release, then the club rebounds.','5 more drivers; ball speed and strike to my Running Log.'],
+    start:'When I pick up my driver, 5 normal first.',
+    feel:'A free release through the ball, then the club rebounds.', feedback:'Ball speed and strike against my 5 normal; my irons keep the held finish.',
+    q:'Did the recoil 5 come off the face faster or cleaner?', log:[R('n','Normal, center-face',5),R('r','Recoil, center-face',5)]},
+  corners:{name:'Corners', coach:'Home Board mirror', dose:'1 min · a few slow swings at my mirror', img:'hinge3d',
+    cue:'The club stands up, then levels out.',
+    steps:['Slow swings at my Home Board mirror.','At each corner the club stands up over my hands.','Then it levels out in front; no dragged handle.'],
+    start:'When I see my mirror, I go slow.',
+    feel:'Slow, the club stands up over my hands at each corner.', feedback:'At my mirror, the club levels out in front; no dragged handle.',
+    q:'Where did the handle want to drag?'}
 };
 
 // ================= MY ROTATIONS =================
@@ -410,8 +429,11 @@ function drillsFor(cur){
   out.push({grp:'Anchor · every time'}); P.anchor.forEach(id => out.push({id}));
   if(easy){ out.push({grp:'Build'}); out.push({easy:true}); }
   else { out.push({grp:'Build · two drills'}); M.build.forEach(id => out.push({id, contrast:!!M.contrast, mix:M.id})); }
+  if(!easy && cur.place === 'dome' && M.id === 'D2' && distGroup(cur).name === 'Woods'){ out.push({grp:'Woods week · recoil'}); out.push({id:'recoil'}); }
+  if(cur.place === 'home'){ out.push({grp:'Any home day · optional'}); out.push({id:'corners'}); }
   if(P.putt){ out.push({grp:'Putting · 6 minutes'}); out.push({id:PUTT[S.putt % PUTT.length]}); }
-  out.push({grp:'Play it · every shot different'}); if(P.see) out.push({id:'see30'}); out.push({id:M.play});
+  if(!easy && cur.place === 'dome' && !M.sunday && dow(cur.date) === 1){ out.push({grp:'Tuesday · Awareness Mode'}); out.push({id:'awareness'}); }
+  out.push({grp:'Play it · glove on, full routine'}); if(P.see) out.push({id:'see30'}); out.push({id:M.play});
   if(cur.place === 'dome' && (M.sunday || dow(cur.date) !== 4)){ out.push({grp:'Putting · 10 minutes · Kenyon to close'}); out.push({id:'kenyon'}); }
   if(cur.place === 'dome' && !M.sunday && dow(cur.date) === 4){ out.push({grp:'Friday · short game to close'}); out.push({id:'par18'}); }
   return out;
