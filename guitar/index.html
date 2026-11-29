@@ -215,6 +215,33 @@ button.btn.again{background:transparent;border:2px solid var(--navy);color:var(-
 .pick{display:inline-flex;flex-wrap:wrap;gap:.375rem;align-items:center}
 .pick .lb{font-size:.95rem;color:var(--muted)}
 .drill-add{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.625rem;border-top:1px solid var(--line);padding-top:.625rem}
+/* Where I am · My week · back from forScore */
+.where{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .75rem}
+.where .lb{font-family:var(--display);font-weight:700;font-size:1.125rem;color:var(--navy);margin-right:.25rem}
+.where .chip{min-width:6rem;font-size:1.0625rem}
+.myweek{margin:.75rem 0}
+.wk-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .75rem;align-items:baseline}
+.wk-head b{font-family:var(--display);font-size:1.25rem;color:var(--navy)}
+.wk-dots{display:grid;grid-template-columns:repeat(7,1fr);gap:.375rem;margin:.5rem 0}
+.wk-dots span{display:flex;flex-direction:column;align-items:center;gap:.2rem;font-size:.95rem;color:var(--muted);padding:.3rem 0;border-radius:10px;border:1px solid transparent}
+.wk-dots span i{width:1.75rem;height:1.75rem;border-radius:50%;border:2px solid var(--line)}
+.wk-dots span.on i{background:var(--good);border-color:var(--good)}
+.wk-dots span.today{border-color:var(--accent);color:var(--ink)}
+.wk-left{font-weight:600}
+.wk-log{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.5rem}
+.sofa .blkrow{border-top:1px solid var(--line);padding:.625rem 0}
+.sofa .blkrow:first-of-type{border-top:0;padding-top:0}
+.sofa .ti{font-family:var(--display);font-weight:700;font-size:1.25rem}
+.sofa .cue{font-weight:700;color:var(--cue);margin:.2rem 0}
+.sofa .l b.k{display:inline-block;min-width:5.5em;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--navy)}
+.sofa .go{margin-top:.375rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.tnote textarea{width:100%;font:inherit;font-size:1.0625rem;padding:.5rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);box-sizing:border-box}
+.tnote label{font-weight:700;display:block;margin-bottom:.25rem}
+.back-card{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));width:min(36rem,calc(100% - 24px));background:var(--panel);border:2px solid var(--accent);border-radius:16px;padding:.875rem;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:40}
+.back-card .t{font-family:var(--display);font-weight:700;font-size:1.25rem;margin-bottom:.375rem}
+.back-card .row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.375rem}
+.back-card .marks .chip{min-width:7rem;min-height:52px;font-size:1.0625rem}
+body[data-place="stand"] [data-in]:not([data-in~="stand"]),body[data-place="sofa"] [data-in]:not([data-in~="sofa"]),body[data-place="class"] [data-in]:not([data-in~="class"]){display:none!important}
 </style>
 </head>
 <body>
@@ -226,21 +253,37 @@ button.btn.again{background:transparent;border:2px solid var(--navy);color:var(-
     </div>
   </header>
 
+  <nav class="where" role="group" aria-label="Where I am">
+    <span class="lb">Where I am</span>
+    <button class="chip" data-place="stand">Stand</button>
+    <button class="chip" data-place="sofa">Sofa</button>
+    <button class="chip" data-place="class">Class</button>
+  </nav>
+
   <section class="four" aria-label="My four lines">
     <div><b>Cue</b><span class="c">Every note clean, every note named.</span></div>
-    <div><b>Steps</b>Warm-up 5, then Fretboard 5, then Focus 10, then Play 10.</div>
+    <div><b>Steps</b><span data-in="stand">Warm-up 5, then Fretboard 5, then Focus 10, then Play 10.</span><span data-in="sofa">Fretboard 5, then Ear 10, then Read 10.</span><span data-in="class">Get ready, then my class pieces, then my teacher's note.</span></div>
     <div><b>Recall</b>From memory, then I check.</div>
-    <div><b>Start</b>When I sit at my stand, I tune up and open my Fretboard app. Three clean runs: +5 bpm. Messy: back 10.</div>
+    <div><b>Start</b><span data-in="stand">When I sit at my stand, I tune up and open my Fretboard app. Three clean runs: +5 bpm. Messy: back 10.</span><span data-in="sofa">When I sit on the sofa, I tune up, tap Sofa and play. No pedalboard tonight.</span><span data-in="class">When I sit down in class, I open tonight's pieces in forScore and tap Class here.</span></div>
+  </section>
+
+  <section class="myweek panel" id="myWeek" aria-label="My week">
+    <div class="wk-head"><b>My week</b><span id="wkSum" class="mono"></span></div>
+    <div class="wk-dots" id="wkDots"></div>
+    <div class="wk-left" id="wkLeft"></div>
+    <div class="wk-log" id="wkLog"></div>
   </section>
 
   <details class="how panel" id="how">
     <summary>How this works</summary>
     <ol>
+      <li><b>Where I am:</b> Stand, Sofa or Class at the top. Stand is my full 30 minutes. Sofa is my fretboard, my ear and my reading, with no pedalboard. Class is my class pieces, Get ready and my teacher's notes. My app keeps my choice on this iPad.</li>
+      <li><b>My week:</b> five days a week, any day, Sunday included. The dots show the days I've played; the line below says how to finish my week.</li>
       <li><b>Warm-up 5:</b> start the 30-minute timer, then Breakfast of Champions.</li>
       <li><b>Fretboard 5:</b> odd days Notes in 4ths, even days two Shape Bank items, through the keys in 4ths.</li>
       <li><b>Focus 10:</b> tap Today, then Start, and follow Today's order. My book's day page says why.</li>
       <li><b>Play 10:</b> On my stand, below the fretboard: my class pieces, my lesson and my own. I play the one that needs me today, then mark it Clean, Getting there or Messy.</li>
-      <li><b>Done:</b> at the end of my 30 minutes, Mark this day done, at the bottom. Today then opens the next day.</li>
+      <li><b>Done:</b> when I come back from forScore, my app asks how the piece went and logs my day in one tap. Mark this day done waits in the same card, and at the bottom. Today then opens the next day.</li>
       <li><b>Open:</b> one button for each piece. It opens my own copy in forScore when I have one, otherwise My Version, otherwise Songsterr. Video, when there is one, is the lesson.</li>
       <li><b>My music:</b> my Library and my Ideas shelf sit below my stand. I search or filter, tap Open to play, or + Stand to put a piece on my stand in Class, Lesson or My own. A fretboard drill goes on my stand the same way, from + Stand under Today's order. Music I've loaded into forScore myself goes on with + Add my own piece. My master copies live in my Library folder in iCloud and Drive.</li>
       <li><b>Class:</b> I play and mark up my class pages in forScore. My stand holds my class pieces in handout order, with the next class's marked.</li>
@@ -250,8 +293,8 @@ button.btn.again{background:transparent;border:2px solid var(--navy);color:var(-
 
   <div class="offline hidden" id="offline" role="status">Offline. My app works as usual. forScore buttons open my own copies; Songsterr buttons open the Songsterr app, where songs I've opened before still play. Class pages are in forScore.</div>
 
-  <h2 class="blk">Warm-up 5</h2>
-  <section class="wu panel" aria-label="Warm-up 5">
+  <h2 class="blk" data-in="stand">Warm-up 5</h2>
+  <section data-in="stand" class="wu panel" aria-label="Warm-up 5">
     <div class="hd"><span class="ti">Breakfast of Champions</span></div>
     <div class="cue">Close to the frets, every note clear.</div>
     <div class="l"><b class="k">Feel</b>Fingertips light, just behind the fret; my thumb and shoulders loose.</div>
@@ -259,6 +302,33 @@ button.btn.again{background:transparent;border:2px solid var(--navy);color:var(-
     <div class="l">5th fret, one finger per fret · metronome <span class="mono">60</span> · two picks a click · I say each note. From Day <span class="mono">21</span>: + <span class="mono">1</span> min bends and vibrato.</div>
   </section>
 
+  <h2 class="blk" data-in="sofa">Sofa · 25 minutes, no pedalboard</h2>
+  <section class="panel sofa" data-in="sofa" aria-label="Sofa">
+    <div class="blkrow">
+      <div class="ti">Fretboard 5 · Notes in 4ths</div>
+      <div class="cue">I say each note as I land it.</div>
+      <div class="l"><b class="k">Feel</b>Fretting hand light, just behind the fret; the guitar quiet on my knee.</div>
+      <div class="l"><b class="k">Feedback</b>I name every note before I play it, through all 12 keys. A miss: I slow down and name it again.</div>
+      <div class="go"><button class="btn primary" id="sofaN4">Load Notes in 4ths</button></div>
+    </div>
+    <div class="blkrow">
+      <div class="ti">Ear 10 · My player of the week</div>
+      <div class="m" id="sofaPlayer"></div>
+      <div class="cue">I learn it by ear, then I check the tab.</div>
+      <div class="l"><b class="k">Feel</b>Ears first, hands follow: I hum the phrase, then find it on the neck.</div>
+      <div class="l"><b class="k">Feedback</b>My phrase matches the recording note for note, and then the tab agrees.</div>
+      <div class="go" id="sofaEar"></div>
+    </div>
+    <div class="blkrow">
+      <div class="ti">Read 10 · A piece on my stand</div>
+      <div class="cue">My eyes a bar ahead, my hands relaxed.</div>
+      <div class="l"><b class="k">Feel</b>Unplugged and close, I hear every note.</div>
+      <div class="l"><b class="k">Feedback</b>I play it through without stopping, then mark it Clean, Getting there or Messy.</div>
+      <div class="go"><button class="btn" id="sofaRead">To my stand</button></div>
+    </div>
+  </section>
+
+  <div data-in="stand sofa" id="fbWrap">
   <h2 class="blk">Fretboard 5 · Focus 10</h2>
   <div class="plan">
     <button class="btn primary" id="todayBtn">Today</button>
@@ -396,13 +466,25 @@ button.btn.again{background:transparent;border:2px solid var(--navy);color:var(-
     </div>
   </div>
 
+  </div>
+
+  <h2 class="blk" data-in="class">Class · my notes</h2>
+  <section class="panel tnote" data-in="class" aria-label="My class notes">
+    <p class="note">My class pages open in forScore. Here: my class pieces, Get ready for class, and what my teacher catches.</p>
+    <label for="tNote">My teacher's note</label>
+    <textarea id="tNote" rows="3" placeholder="What my teacher caught, in a few words"></textarea>
+    <div class="row" style="margin-top:.5rem"><button class="btn primary" id="tSave">Save with today's date</button></div>
+    <ul class="log" id="tList"></ul>
+    <p class="note">My notes go in Copy my practice log, and I send them to Claude for my Parking Lot.</p>
+  </section>
+
   <h2 class="blk">Play 10 · On my stand</h2>
   <section class="panel" id="stand" aria-label="On my stand">
-    <button class="btn again" id="addOwn">+ Add my own piece</button>
+    <button class="btn again" data-in="stand sofa" id="addOwn">+ Add my own piece</button>
     <div id="ownForm"></div>
     <div id="standGroups"></div>
-    <details class="songbook shelf" id="learnedBox"><summary>Learned <span class="cnt" id="learnedCnt"></span></summary><div id="learnedList"></div></details>
-    <details class="songbook shelf" id="laterBox"><summary>Later <span class="cnt" id="laterCnt"></span></summary><div id="laterList"></div></details>
+    <details data-in="stand sofa" class="songbook shelf" id="learnedBox"><summary>Learned <span class="cnt" id="learnedCnt"></span></summary><div id="learnedList"></div></details>
+    <details data-in="stand sofa" class="songbook shelf" id="laterBox"><summary>Later <span class="cnt" id="laterCnt"></span></summary><div id="laterList"></div></details>
     <details class="songbook shelf" id="readyBox"><summary>Get ready for class</summary><div id="readyList"></div></details>
   </section>
 
@@ -435,6 +517,7 @@ button.btn.again{background:transparent;border:2px solid var(--navy);color:var(-
   </div>
 
 
+  <div data-in="stand sofa">
   <h2 class="blk">My music</h2>
   <details class="songbook panel" id="library">
     <summary>My Library <span class="cnt" id="libCount"></span></summary>
@@ -457,10 +540,12 @@ button.btn.again{background:transparent;border:2px solid var(--navy);color:var(-
     <p class="note">Players and songs I'd like to learn. When one calls me, + Stand puts it in My own.</p>
     <div class="lib-list" id="ideaList"></div>
   </details>
+  </div>
 
 
-  <footer>Strings are drawn as tab: the highest string on top. In standard tuning, shapes are named for the open chord they come from (C-A-G-E-D); in other tunings I pick fret positions instead. No sound? I check that Silent Mode is off and the volume is up. <strong>Version <span class="mono">11-26-2026d</span></strong></footer>
+  <footer>Strings are drawn as tab: the highest string on top. In standard tuning, shapes are named for the open chord they come from (C-A-G-E-D); in other tunings I pick fret positions instead. No sound? I check that Silent Mode is off and the volume is up. <strong>Version <span class="mono">11-28-2026</span></strong></footer>
 </div>
+<div class="back-card hidden" id="backCard" role="dialog" aria-label="How did it go"></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="library.js"></script>
@@ -575,7 +660,7 @@ const PRESETS=[
 /* ---------- saved state ---------- */
 let S={tuning:"std",pos:["P0"],mode:"shapes",key:7,mat:"maj_scale",shapes:["E"],lab:"names",triQ:"maj",triSet:0,prog:"sixty",str4:"0",bpn:"4",reveal:false,
   bpm:70,eighths:false,autoKey:false,click:true,tone:true,pad:true,preset:"",countIn:true,shuffle:false,silent:"off",
-  ladOn:false,ladStep:"2",ladEvery:"4",ladGoal:100,done:[],log:[],best:{}};
+  ladOn:false,ladStep:"2",ladEvery:"4",ladGoal:100,done:[],log:[],best:{},place:"stand",daylog:[],tnotes:[],away:null};
 let firstRun=true;
 try{const saved=JSON.parse(localStorage.getItem("fretPracticeApp")||"null");if(saved&&typeof saved==="object"){S=Object.assign(S,saved);firstRun=false;}}catch(e){}
 function save(){try{localStorage.setItem("fretPracticeApp",JSON.stringify(S));}catch(e){}}
@@ -702,8 +787,7 @@ function streak(){const days=new Set(S.log.map(l=>l.d));let c=0;const d=new Date
 function showProgress(){
   const n=S.done.length;$("daysDone").textContent=n;$("daysBar").style.width=(n/40*100)+"%";
   $("streak").textContent=streak();
-  const wk=new Date();wk.setDate(wk.getDate()-6);const wkS=ymd(wk);
-  $("weekMin").textContent=S.log.filter(l=>l.d>=wkS).reduce((a,l)=>a+l.min,0);
+  {const m=monday(new Date());let w=0;for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);w+=dayMin(ymd(d));}$("weekMin").textContent=w;}
   $("totalMin").textContent=S.log.reduce((a,l)=>a+l.min,0);
   const b=S.best[S.preset||S.mode];$("bestBpm").textContent=b?b:"–";
   $("logList").innerHTML=S.log.slice(-5).reverse().map(l=>`<li><span class="mono">${l.d.slice(5).replace("-","/")}</span> · ${l.label} · <span class="mono">${l.min}</span> min · up to <span class="mono">${l.bpm}</span> bpm</li>`).join("")||"<li>No sessions yet. Tap Start and play.</li>";
@@ -711,6 +795,7 @@ function showProgress(){
   if(dn){mb.disabled=false;mb.textContent=S.done.includes(dn)?`Day ${dn} done ✓ (tap to undo)`:`Mark Day ${dn} done ✓`;}
   else{mb.disabled=true;mb.textContent="Pick a plan day to mark it done";}
   const nd=nextDay();$("todayBtn").textContent=S.done.length>=40?"All 40 done!":`Today: Day ${nd}`;
+  showWeek();
 }
 
 /* ---------- UI ---------- */
@@ -800,15 +885,71 @@ const PLAYERS=[
  {p:"Carl Miner, week 2",c:"US",song:"Meriwether (DADGAD), from the tab in my Library",g:"Collings 0001 or D2H in DADGAD",what:"Open-tuning melody and drone",url:"",mine:"",lesson:"",fs:"Meriwether"},
  {p:"Ali Farka Touré",c:"Mali",song:"Savane (S), later Diaraby (T)",g:"Strat clean into The Amp, or D-18V",what:"Desert-blues phrases over a drone",url:"https://www.songsterr.com/a/wsa/ali-farka-toure-tabs-a381290",mine:"",lesson:""},
  {p:"Twanguero (Diego García)",c:"Spain",song:"Minor Rag, from the score in my Library",g:"Takamine C132S nylon",what:"Rag and classical touch with twang",url:"",mine:"",lesson:"",fs:"Minor Rag"}];
+
+/* ---------- Where I am · My week · back from forScore ---------- */
+const WEEK_GOAL=5, DAY_ONE="2026-11-23", PLACES={stand:"Stand",sofa:"Sofa",class:"Class"};
+function setPlace(p){if(!PLACES[p])p="stand";S.place=p;document.body.dataset.place=p;
+  document.querySelectorAll(".where .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.place===p)));
+  if(p==="class"){const r=$("readyBox");if(r)r.open=true;}save();showStand();if(p!=="class")build();}
+function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
+function dayMin(iso){const a=S.log.filter(l=>l.d===iso).reduce((t,l)=>t+l.min,0);const b=(S.daylog||[]).filter(l=>l.d===iso).reduce((t,l)=>t+l.min,0);return Math.max(a,b);}
+function played(iso){return S.log.some(l=>l.d===iso)||(S.daylog||[]).some(l=>l.d===iso);}
+function loggedToday(){return (S.daylog||[]).some(l=>l.d===todayStr());}
+function logDay(min){if(!Array.isArray(S.daylog))S.daylog=[];const t=todayStr();S.daylog=S.daylog.filter(l=>l.d!==t);
+  S.daylog.push({d:t,min,place:S.place});if(S.daylog.length>400)S.daylog=S.daylog.slice(-400);save();showProgress();toast(`Today logged: ${min} min, ${PLACES[S.place]}`);}
+function unlogDay(){const t=todayStr();S.daylog=(S.daylog||[]).filter(l=>l.d!==t);save();showProgress();toast("Today's log undone");}
+function logChips(box,after){box.replaceChildren();
+  if(loggedToday()){const l=(S.daylog||[]).find(x=>x.d===todayStr());box.appendChild(el("span","",`Logged today · ${l.min} min ✓`));
+    const u=el("button","btn plain","Undo");u.onclick=()=>{unlogDay();if(after)after();};box.appendChild(u);return;}
+  box.appendChild(el("span","lb","Log today:"));
+  [10,20,30,45].forEach(m=>{const b=el("button","chip",String(m));b.setAttribute("aria-label",`Log ${m} minutes today`);b.onclick=()=>{logDay(m);if(after)after();};box.appendChild(b);});
+  box.appendChild(el("span","lb","min"));}
+function showWeek(){const box=$("wkDots");if(!box)return;box.replaceChildren();const m=monday(new Date()),t=todayStr();let n=0,min=0,left=0;
+  ["M","T","W","T","F","S","S"].forEach((L,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);const iso=ymd(d);const on=played(iso);if(on)n++;min+=dayMin(iso);if(iso>t)left++;
+    const sp=el("span",(on?"on ":"")+(iso===t?"today":""));sp.appendChild(el("i"));sp.appendChild(document.createTextNode(L));sp.setAttribute("aria-label",d.toLocaleDateString(undefined,{weekday:"long"})+(on?", played":""));box.appendChild(sp);});
+  $("wkSum").textContent=`${n} of ${WEEK_GOAL} days · ${min} min`;
+  const todayOpen=!played(t)?1:0, need=Math.max(0,WEEK_GOAL-n);let msg;
+  if(need===0)msg=`My week is done: ${n} of ${WEEK_GOAL} days ✓. Any day more is a bonus.`;
+  else if(need<=left+todayOpen)msg=`To finish my week: ${need} more day${need>1?"s":""} by Sunday${todayOpen?", starting today":""}.`;
+  else msg=(left+todayOpen===1)?"To finish strong: I play today, any length.":(left+todayOpen===0?`Next week starts Monday: ${WEEK_GOAL} days.`:`To finish strong: I play each of the ${left+todayOpen} days left, any length.`);
+  const nd=nextDay();if(S.done.length<40&&nd%5===0)msg+=` Next plan day is Day ${nd}, Review & Record: I record my player's song.`;
+  $("wkLeft").textContent=msg;logChips($("wkLog"));}
+function playerNow(){const ms=new Date(todayStr()+"T12:00")-new Date(DAY_ONE+"T12:00");const w=Math.max(0,Math.floor(ms/864e5/7));return {w:w+1,P:PLAYERS[Math.min(w,PLAYERS.length-1)]};}
+function showSofa(){const {w,P}=playerNow();const box=$("sofaEar");if(!box||!P)return;
+  $("sofaPlayer").textContent=`Week ${w}: ${P.p} · ${P.song.replace(/ \((S|T)\)/g,"")}`;
+  box.replaceChildren();songLinks(P).forEach(a=>{a.addEventListener("click",()=>goneTo(null,P.p));box.appendChild(a);});
+  if(!box.children.length)box.appendChild(el("span","note","Its tab is in my Library or Ideas."));}
+function goneTo(id,title){S.away={id,title,t:Date.now()};save();}
+function backCard(){const c=$("backCard");const a=S.away;if(!a){c.classList.add("hidden");return;}c.replaceChildren();
+  c.appendChild(el("div","t",a.id?`${a.title}: how did it go?`:"Back from "+a.title));
+  if(a.id){const st=stOf(a.id);const r=el("div","row marks");MARKS.forEach(([k,lab])=>{const b=el("button","chip",lab);b.setAttribute("aria-pressed",String(st.mark===k&&st.last===todayStr()));
+    b.onclick=()=>{st.mark=k;st.last=todayStr();save();showStand();backCard();toast(a.title+": "+lab);};r.appendChild(b);});c.appendChild(r);}
+  const lg=el("div","row");logChips(lg,backCard);c.appendChild(lg);
+  const dn=dayNum(S.preset);const r2=el("div","row");
+  if(dn&&!S.done.includes(dn)&&S.place==="stand"){const md=el("button","btn good",`Mark Day ${dn} done ✓`);md.onclick=()=>{$("markDone").click();backCard();};r2.appendChild(md);}
+  const x=el("button","btn","Done");x.onclick=()=>{S.away=null;save();c.classList.add("hidden");};r2.appendChild(x);c.appendChild(r2);
+  c.classList.remove("hidden");}
+function showTNotes(){const ul=$("tList");if(!ul)return;const n=(S.tnotes||[]).slice(-6).reverse();
+  ul.innerHTML="";n.forEach(x=>{const li=el("li");li.appendChild(el("span","mono",shortDate(x.d)));li.appendChild(document.createTextNode(" · "+x.txt));ul.appendChild(li);});
+  if(!n.length)ul.appendChild(el("li","","No notes yet."));}
+function initPlace(){document.querySelectorAll(".where .chip").forEach(b=>b.onclick=()=>{setPlace(b.dataset.place);window.scrollTo({top:0,behavior:"smooth"});});
+  document.body.dataset.place=PLACES[S.place]?S.place:"stand";document.querySelectorAll(".where .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.place===document.body.dataset.place)));
+  if(document.body.dataset.place==="class"){const r=$("readyBox");if(r)r.open=true;}
+  $("sofaN4").onclick=()=>{const b=document.querySelector('[data-mode="notes4"]');if(b)b.click();const f=$("boardbox");if(f)f.scrollIntoView({behavior:"smooth",block:"start"});};
+  $("sofaRead").onclick=()=>$("stand").scrollIntoView({behavior:"smooth",block:"start"});
+  $("tSave").onclick=()=>{const v=$("tNote").value.trim();if(!v)return;if(!Array.isArray(S.tnotes))S.tnotes=[];S.tnotes.push({d:todayStr(),txt:v});$("tNote").value="";save();showTNotes();toast("Saved with today's date");};
+  showSofa();showTNotes();
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(S.away&&Date.now()-S.away.t>15000)backCard();showWeek();});
+  if(S.away&&Date.now()-S.away.t<6*36e5)backCard();else if(S.away){S.away=null;save();}}
 function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function initWeek(){if(firstRun)$("how").open=true;
-  $("addOwn").onclick=()=>ownForm("");$("backup").onclick=backup;$("restoreFile").onchange=e=>{restorePick(e.target.files[0]);e.target.value="";};showStand();initLibrary();showIdeas();showDrillAdd();initOffline();}
+  $("addOwn").onclick=()=>ownForm("");$("backup").onclick=backup;$("restoreFile").onchange=e=>{restorePick(e.target.files[0]);e.target.value="";};showStand();initLibrary();showIdeas();showDrillAdd();initOffline();initPlace();}
 /* One Open button: my forScore copy when I have one, otherwise My Version, otherwise Songsterr. */
 function songLinks(o){const out=[];const op=o.fs?"forscore://open?score="+encodeURIComponent(o.fs):(o.mine||o.url);
   if(op){const a=document.createElement("a");a.className="btn open";a.href=op;if(!o.fs){a.target="_blank";a.rel="noopener";}a.textContent="Open";out.push(a);}
   return out;}
 /* ---------- On my stand: Play 10 is the pieces I choose ----------
-   Class: Dan's pieces in handout order, the next class's marked. Lesson: a teacher's exercises and one or two songs.
+   Class: my class pieces in handout order, the next class's marked. Lesson: a teacher's exercises and one or two songs.
    My own: about three, an old song to review or a new one to try, from my Library or my Ideas.
    Each piece: one Open button, where I am, the last day I played it, and Clean, Getting there or Messy.
    Learned pieces wait on Learned with Play again; set-aside pieces wait on Later. Claude fills CLASSES and LESSONS from my scans. */
@@ -818,7 +959,7 @@ const CLASSES=[
    /* {t:"Song",a:"Artist",n:1,cues:["one or two cues"],fs:"forScore title",mine:"my Songsterr version",url:"Songsterr link",v:["video link"]} */
   ]}];
 const LESSONS=[
-  /* {t:"Exercise or song",a:"Teacher",cues:["one cue"],fs:"forScore title",url:"",v:[]} */
+  /* {t:"Exercise or song",a:"Who taught it",cues:["one cue"],fs:"forScore title",url:"",v:[]} */
 ];
 const READY=["Tonight's pieces open in forScore, with my marks","Each of tonight's songs opened once in the Songsterr app","A recording or a real question to bring","iPad and Apple Pencil charged","This app opened from my Fretboard icon"];
 const MARKS=[["clean","Clean"],["there","Getting there"],["messy","Messy"]];
@@ -842,7 +983,7 @@ function added(g){return S.mine.filter(id=>(stOf(id).grp||"mine")===g);}
 function standRow(id){const P=pc(id);if(!P)return null;const st=stOf(id);const r=el("div","piece");
   const top=el("div","top"),info=el("div","info"),t=el("div","t",P.t);if(P.next)t.appendChild(el("span","tag","Next class"));info.appendChild(t);
   const meta=[P.a,P.k].filter(Boolean).join(" · ");if(meta)info.appendChild(el("div","m",meta));top.appendChild(info);
-  const l=el("div","links");P.links.forEach(a=>l.appendChild(a));
+  const l=el("div","links");P.links.forEach(a=>{if(a.classList.contains("open"))a.addEventListener("click",()=>goneTo(id,P.t));l.appendChild(a);});
   if(P.own){const e=el("button","btn plain","Edit");e.onclick=()=>ownForm(P.own);l.appendChild(e);}
   top.appendChild(l);r.appendChild(top);
   if(P.cues&&P.cues.length){const u=el("ul");u.style.margin="0";P.cues.forEach(c=>u.appendChild(el("li","",c)));r.appendChild(u);}
@@ -863,7 +1004,7 @@ function shelfRow(id,back){const P=pc(id);if(!P)return null;const st=stOf(id);co
   if(S.mine.includes(id)){const x=el("button","btn plain","Remove from stand");x.onclick=()=>{S.mine=S.mine.filter(z=>z!==id);save();showStand();showLibrary();showIdeas();showDrillAdd();toast(P.t+" off my stand");};l.appendChild(x);}
   r.appendChild(l);return r;}
 function showStand(){const box=$("standGroups");box.replaceChildren();const L=[],T=[];
-  groups().forEach(([key,name,ids,why])=>{const g=el("div","stand-grp");const h=el("h3","",name);const on=ids.filter(id=>stOf(id).shelf==="stand");
+  groups().filter(([key])=>S.place!=="class"||key==="class").forEach(([key,name,ids,why])=>{const g=el("div","stand-grp");const h=el("h3","",name);const on=ids.filter(id=>stOf(id).shelf==="stand");
     h.appendChild(el("span","cnt",String(on.length)));g.appendChild(h);
     ids.forEach(id=>{const sh=stOf(id).shelf;if(sh==="learned")L.push(id);if(sh==="later")T.push(id);});
     if(!on.length)g.appendChild(el("p","why",why));on.forEach(id=>{const r=standRow(id);if(r)g.appendChild(r);});box.appendChild(g);});
@@ -980,7 +1121,7 @@ function initOffline(){const f=()=>$("offline").classList.toggle("hidden",naviga
 function standLog(){const out=[];groups().forEach(([k,name,ids])=>ids.forEach(id=>{const P=pc(id),st=stOf(id);if(!P)return;const mk=MARKS.find(x=>x[0]===st.mark);
   out.push(`${name} · ${P.t}${st.shelf!=="stand"?" ("+st.shelf+")":""} · ${st.last?"last "+shortDate(st.last):"not played yet"}${mk?" · "+mk[1]:""}${st.note?" · "+st.note:""}`);}));
   return out.length?"\nOn my stand\n"+out.join("\n"):"";}
-function copyLog(){const txt="My fretboard practice log\n"+S.log.map(l=>`${l.d}  ${l.label}  ${l.min} min  up to ${l.bpm} bpm`).join("\n")+`\nPlan days done: ${S.done.join(", ")||"none yet"}`+standLog();
+function copyLog(){const txt="My fretboard practice log\n"+S.log.map(l=>`${l.d}  ${l.label}  ${l.min} min  up to ${l.bpm} bpm`).join("\n")+`\nPlan days done: ${S.done.join(", ")||"none yet"}`+((S.daylog||[]).length?"\nMy days\n"+S.daylog.map(l=>`${l.d}  ${l.min} min  ${PLACES[l.place]||"Stand"}`).join("\n"):"")+((S.tnotes||[]).length?"\nMy teacher's notes\n"+S.tnotes.map(x=>`${x.d}  ${x.txt}`).join("\n"):"")+standLog();
   const ok=()=>toast("Practice log copied");
   const fallback=()=>{const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();let good=false;try{good=document.execCommand("copy");}catch(e){}ta.remove();toast(good?"Practice log copied":"Couldn't copy here");};
   try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fallback);else fallback();}catch(e){fallback();}}
