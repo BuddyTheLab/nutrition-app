@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>Golf Practice · Dwight Clarke · v2026-11-29b</title>
+<title>Golf Practice · Dwight Clarke · v2026-11-29c</title>
 <style>
 :root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1D2421;--muted:#5b6675;--line:#e2dccd;--navy:#1F3864;--good:#3f7a3a;--soft:#efe9dc;--warn:#9c6b14;--rust:#B4532A;--rustText:#A34A25;--golf:#2F6B3F;--four:#f3ece0}
 @media (prefers-color-scheme:dark){:root{--bg:#14181e;--card:#1d232b;--ink:#eef1f4;--muted:#9aa5b2;--line:#2e3742;--navy:#8fb3e0;--good:#7cc072;--soft:#252d37;--warn:#e0b25c;--rust:#e58a5f;--rustText:#e58a5f;--golf:#3f7d5e;--four:#2a2520}}
@@ -149,7 +149,7 @@ body.screen nav{display:none}body.screen main{max-width:1300px;padding:16px 22px
 <nav id="nav"></nav>
 <script>
 'use strict';
-const VERSION = 'v2026-11-29b';
+const VERSION = 'v2026-11-29c';
 const KEY = 'golfPractice.v1';
 
 // ================= MY DRILLS =================
@@ -666,7 +666,7 @@ function logView(){
   h += `<div class="card"><button class="wide" onclick="shareWeek()">Send my week to Claude</button><div class="sub" style="margin-top:6px">Any day: this text goes to Claude in Golf for my Running Log.</div>
     <div class="row" style="margin-top:10px"><button class="small ghost" onclick="exportData()">Back up</button><label class="small ghost" style="background:var(--soft);border-radius:10px;padding:7px 12px;font-size:0.9412rem;font-weight:600;cursor:pointer">Restore<input type="file" accept="application/json,.json" style="display:none" onchange="importData(this.files[0])"></label></div>
     ${backupLine()}<div class="sub" style="margin-top:6px">My iPhone keeps my one log. Back up when I send my week; Restore only on a new phone.</div></div>
-  <div class="card"><h2>My iPad screen</h2><div class="sub">On my iPad by my mat: today's home practice in big pictures, awake the whole session. I log on my iPhone.</div><button class="wide ghost" onclick="setScreen(1)">This iPad is my screen</button></div>`;
+  <div class="card"><h2>My iPad screen</h2><div class="sub">On my iPad by my mat: today's home practice in big pictures, awake the whole session. I log on my iPhone.</div><button class="wide ghost" onclick="setScreen(1)">This iPad is my screen</button><div class="sub" style="margin-top:6px">Guided Access holds my iPad on this app: Settings › Accessibility › Guided Access on, then a triple-click of the top (or Home) button starts it.</div></div>`;
   h += noteCard();
   h += `<div class="card">`;
   const L = S.sessions.slice().reverse();
@@ -768,7 +768,7 @@ function screenView(){
     const d = DR[x.id]; n++;
     h += `<div class="ptile${x.mix?' mixed':''}"${x.mix?` style="--mc:${MIXC[x.mix]}"`:''} onclick="focusOn(${n-1})">${d.img?`<img src="img/${d.img}.png" alt="${esc(d.name)}">`:''}<div class="pn">${esc(d.name)}</div><div class="pd">${esc(d.dose)}</div><div class="pc">${esc(d.cue)}</div></div>`;
   });
-  h += `</div><div class="hint">Tap a picture for its Cue, Feel and Feedback.</div><div style="text-align:center"><button class="ghost" onclick="setScreen(0)">Leave screen mode</button></div></div>`;
+  h += `</div><div class="hint">Tap a picture for its Cue, Feel and Feedback. Triple-click the top (or Home) button for Guided Access.</div><div style="text-align:center"><button class="ghost" onclick="setScreen(0)">Leave screen mode</button></div></div>`;
   return h;
 }
 function focusOn(i){
