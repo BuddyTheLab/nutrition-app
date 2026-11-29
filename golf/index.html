@@ -6,12 +6,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Golf Practice">
+<meta name="apple-mobile-web-app-title" content="Golf">
 <meta name="theme-color" content="#f6f3ec">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>Golf Practice · Dwight Clarke · v2026-11-29c</title>
+<title>Golf · Dwight Clarke · v2026-11-29d</title>
 <style>
 :root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1D2421;--muted:#5b6675;--line:#e2dccd;--navy:#1F3864;--good:#3f7a3a;--soft:#efe9dc;--warn:#9c6b14;--rust:#B4532A;--rustText:#A34A25;--golf:#2F6B3F;--four:#f3ece0}
 @media (prefers-color-scheme:dark){:root{--bg:#14181e;--card:#1d232b;--ink:#eef1f4;--muted:#9aa5b2;--line:#2e3742;--navy:#8fb3e0;--good:#7cc072;--soft:#252d37;--warn:#e0b25c;--rust:#e58a5f;--rustText:#e58a5f;--golf:#3f7d5e;--four:#2a2520}}
@@ -149,7 +149,7 @@ body.screen nav{display:none}body.screen main{max-width:1300px;padding:16px 22px
 <nav id="nav"></nav>
 <script>
 'use strict';
-const VERSION = 'v2026-11-29c';
+const VERSION = 'v2026-11-29d';
 const KEY = 'golfPractice.v1';
 
 // ================= MY DRILLS =================
@@ -490,7 +490,7 @@ function fourBox(cue, steps, start){
 
 function today(){
   const k = todayKey(), pl = PLAN[dow(k)], easy = isEasy(k);
-  let h = `<div class="band"><h1>Golf Practice</h1><div class="sub">${fmt(k)} · week ${Math.max(1,weekNo(k))}${easy?' · easy week':''}</div></div>`;
+  let h = `<div class="band"><h1>Golf</h1><div class="sub">${fmt(k)} · week ${Math.max(1,weekNo(k))}${easy?' · easy week':''}</div></div>`;
   h += fourBox(CUE, 'Point A · anchor · two drills · putting at home · see it · play it · log it.', pl.p==='dome'?PLACES.dome.start:PLACES.home.start);
   if(S.cur){
     const P = PLACES[S.cur.place], M = P.mixes[S.cur.mix];
@@ -681,7 +681,7 @@ function logView(){
 function weekText(){
   const k = todayKey(), mon = mondayOf(k), end = addDays(mon,6);
   const W = S.sessions.filter(s => s.date >= mon && s.date <= end);
-  let t = `Golf Practice · week of ${fmt(mon)} (week ${Math.max(1,weekNo(k))}${isEasy(k)?', easy':''}) · ${VERSION}\n`;
+  let t = `Golf · week of ${fmt(mon)} (week ${Math.max(1,weekNo(k))}${isEasy(k)?', easy':''}) · ${VERSION}\n`;
   const c = p => W.filter(s => s.place===p).length;
   t += `Home ${c('home')} · Dome ${c('dome')} · Imagery ${c('rest')}\n\n`;
   W.forEach(s => {
@@ -698,15 +698,15 @@ function weekText(){
 }
 async function shareWeek(){
   const t = weekText();
-  try{ if(navigator.share){ await navigator.share({text:t, title:'Golf Practice week'}); return; } }catch(e){ if(e && e.name==='AbortError') return; }
+  try{ if(navigator.share){ await navigator.share({text:t, title:'Golf week'}); return; } }catch(e){ if(e && e.name==='AbortError') return; }
   try{ await navigator.clipboard.writeText(t); toast('Copied. Paste it into Golf.'); }catch(e){ alert(t); }
 }
 async function exportData(){
-  const name = 'Golf_Practice_Backup_'+todayKey()+'.json', blob = new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
+  const name = 'Golf_Backup_'+todayKey()+'.json', blob = new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
   try{ const f = new File([blob], name, {type:'application/json'}); if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:name}); S.lastBackup = todayKey(); save(); render(); return; } }catch(e){ if(e && e.name==='AbortError') return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); S.lastBackup = todayKey(); save(); render();
 }
-function importData(f){ if(!f) return; const r = new FileReader(); r.onload = () => { try{ const x = JSON.parse(r.result); if(!x.sessions) throw 0; if(confirm('Replace this device’s golf log with the backup from '+f.name+'?')){ S = x; if(S.note==null) S.note=''; fixCur(S.cur); save(); go('today'); toast('Restored.'); } }catch(e){ alert('That file is not a Golf Practice backup.'); } }; r.readAsText(f); }
+function importData(f){ if(!f) return; const r = new FileReader(); r.onload = () => { try{ const x = JSON.parse(r.result); if(!x.sessions) throw 0; if(confirm('Replace this device’s golf log with the backup from '+f.name+'?')){ S = x; if(S.note==null) S.note=''; fixCur(S.cur); save(); go('today'); toast('Restored.'); } }catch(e){ alert('That file is not a Golf backup.'); } }; r.readAsText(f); }
 
 function drills(){
   let h = `<div class="band"><h1>My drills</h1><div class="sub">Every drill by place: cue, feel, feedback</div></div>`;
@@ -790,8 +790,8 @@ const TABS = [['today','Today'],['round','Round'],['week','Week'],['log','Log'],
 function render(){
   const a = document.getElementById('app');
   document.body.classList.toggle('screen', SCREEN);
-  if(SCREEN){ a.innerHTML = screenView() + `<div class="foot">Golf Practice · Dwight Clarke · ${VERSION}</div>`; document.getElementById('nav').innerHTML = ''; return; }
-  a.innerHTML = (view==='session'?session():view==='round'?roundView():view==='week'?week():view==='log'?logView():view==='drills'?drills():view==='drill'?drillView():today()) + `<div class="foot">Golf Practice · Dwight Clarke · ${VERSION}</div>`;
+  if(SCREEN){ a.innerHTML = screenView() + `<div class="foot">Golf · Dwight Clarke · ${VERSION}</div>`; document.getElementById('nav').innerHTML = ''; return; }
+  a.innerHTML = (view==='session'?session():view==='round'?roundView():view==='week'?week():view==='log'?logView():view==='drills'?drills():view==='drill'?drillView():today()) + `<div class="foot">Golf · Dwight Clarke · ${VERSION}</div>`;
   document.getElementById('nav').innerHTML = TABS.map(([v,l])=>`<button class="${view===v||(v==='today'&&view==='session')||(v==='drills'&&view==='drill'&&!(arg&&arg.log))?'on':''}" onclick="go('${v}')">${l}</button>`).join('');
   save();
 }
