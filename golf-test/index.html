@@ -160,18 +160,18 @@ body.screen{padding-bottom:env(safe-area-inset-bottom)}body.screen.one main{padd
 .sbar .all{margin-left:auto;background:var(--navy);color:#fff}
 .tapz{cursor:pointer;user-select:none;-webkit-user-select:none;min-height:calc(100vh - 150px);display:flex;flex-direction:column}.one .nh{margin-top:auto;padding-top:14px}
 body.screen.one .foot{margin:2px 0 0}
-.one .og{font-family:"HS Head","HS Body",sans-serif;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:.95rem;margin-top:8px}
+.one .og{font-family:"HS Head","HS Body",sans-serif;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:.95rem;margin:0 0 4px}
 .one .pre{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin:8px 0 2px}.one .pre b{font-family:"HS Head","HS Body",sans-serif;font-size:1.3rem}.one .pre .c{color:var(--rust);font-weight:800;font-size:1.3rem}.one .pre .s{color:var(--muted)}
-.one h1{font-size:2rem;margin:0 0 6px}
-.one .ob{--ph:calc(100vh - 262px);display:flex;gap:22px;align-items:flex-start}
-.one .ob .pic{margin:0;flex:none}.one .ob.withpre{--ph:calc(100vh - 322px)}
-@media (max-width:1100px){.one .ob{--ph:calc(100vh - 300px)}.one .ob.withpre{--ph:calc(100vh - 350px)}.one .pic figcaption{font-size:1.35rem}}.one .pic figcaption{font-size:1.55rem;margin-top:8px;line-height:1.22}.one .pic .ptitle{font-size:1.4rem}
-.one .words{flex:1;min-width:0}.one .cue{font-size:1.7rem;line-height:1.18;margin:0 0 10px}
-.one .ff{display:block;font-size:1.15rem;margin-top:10px;line-height:1.3}.one .ff b{display:block;font-size:.8em}
-.one .dz{color:var(--muted);font-size:1rem;margin-top:12px}
+.one h1{font-size:2.1rem;margin:0 0 10px;line-height:1.08}
+.one .ob{--ph:calc(100vh - 200px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:start;margin-top:10px}
+.one .ob .pic{margin:0;flex:none}.one .ob.withpre{--ph:calc(100vh - 262px)}
+@media (max-width:1100px){.one .ob{--ph:calc(100vh - 225px)}.one .ob.withpre{--ph:calc(100vh - 285px)}.one .pic figcaption{font-size:1.35rem}.one .cue{font-size:1.6rem}.one .ff{font-size:1.2rem;margin-top:10px}.one .dz{font-size:1.15rem;margin-top:12px}.one h1{font-size:1.8rem}}.one .pic figcaption{font-size:1.55rem;margin-top:8px;line-height:1.22}.one .pic .ptitle{font-size:1.4rem}
+.one .words{min-width:0}.one .cue{font-size:2.2rem;line-height:1.15;margin:0 0 12px}
+.one .ff{display:block;font-size:1.6rem;margin-top:14px;line-height:1.25}.one .ff b{display:block;font-size:.7em}
+.one .dz{color:var(--ink);opacity:.78;font-size:1.5rem;line-height:1.25;margin-top:18px}
 .one .ob.nopic .words{max-width:900px}.one .ob.nopic .cue{font-size:3rem}
 .one .nh{display:flex;justify-content:space-between;color:var(--muted);font-size:1.2rem;font-weight:600}.one .nh .nx{color:var(--navy)}
-@media (max-width:820px){.one .ob{display:block}.one .ob .pic{margin-bottom:14px}}
+@media (max-width:820px){.one .ob{display:block;--ph:50vh}.one .ob .pic{margin-bottom:14px}}
 .bk{margin-top:8px;font-size:0.9412rem;color:var(--muted)}.bk.due{color:var(--rustText);font-weight:700}
 </style>
 </head>
@@ -817,8 +817,8 @@ function screenView(){ document.body.classList.toggle('one', SCV==='one'); retur
 function oneView(){
   const L = scrList(); SCI = Math.max(0, Math.min(SCI, L.length-1)); const x = L[SCI], d = DR[x.id], M = PLACES.home.mixes[SCM];
   let h = `<div class="scr one">${scrBar()}<div class="tapz" onclick="scrTap(event)">`;
-  h += `<div class="og">Home · ${esc(M.name)} · ${esc(x.grp)} · ${SCI+1} of ${L.length}</div>${(x.pre||[]).map(id => `<div class="pre"><b>${esc(DR[id].name)}</b><span class="c">${esc(DR[id].cue)}</span><span class="s">${esc(DR[id].dose)}</span></div>`).join('')}<h1>${x.mix?mb(x.mix,true)+' ':''}${esc(d.name)}</h1>`;
-  h += `<div class="ob${d.img?'':' nopic'}${(x.pre||[]).length?' withpre':''}">${d.img?fig(d.img,{ph:'var(--ph)',maxw:'72vw'}):''}<div class="words"><div class="cue">${esc(d.cue)}</div><div class="ff"><b>Feel</b><span>${esc(d.feel)}</span></div><div class="ff"><b>Feedback</b><span>${esc(d.feedback)}</span></div><div class="dz">${esc(d.dose)}${d.coach?' · '+esc(d.coach):''}</div></div></div>`;
+  h += `${(x.pre||[]).map(id => `<div class="pre"><b>${esc(DR[id].name)}</b><span class="c">${esc(DR[id].cue)}</span><span class="s">${esc(DR[id].dose)}</span></div>`).join('')}`;
+  h += `<div class="ob${d.img?'':' nopic'}${(x.pre||[]).length?' withpre':''}">${d.img?fig(d.img,{ph:'var(--ph)',maxw:'calc((100vw - 90px) * .64)'}):''}<div class="words"><div class="og">${esc(M.id)} · ${esc(x.grp)} · ${SCI+1} of ${L.length}</div><h1>${x.mix?mb(x.mix,true)+' ':''}${esc(d.name)}</h1><div class="cue">${esc(d.cue)}</div><div class="ff"><b>Feel</b><span>${esc(d.feel)}</span></div><div class="ff"><b>Feedback</b><span>${esc(d.feedback)}</span></div><div class="dz">${esc(d.dose)}${d.coach?' · '+esc(d.coach):''}</div></div></div>`;
   h += `<div class="nh"><span>${SCI>0?'‹ '+esc(DR[L[SCI-1].id].name):''}</span><span class="nx">${SCI<L.length-1?esc(DR[L[SCI+1].id].name)+' ›':'Last one ✓'}</span></div></div></div>`;
   return h;
 }
@@ -851,8 +851,8 @@ const TABS = [['today','Today'],['round','Round'],['week','Week'],['log','Log'],
 function render(){
   const a = document.getElementById('app');
   document.body.classList.toggle('screen', SCREEN); if(!SCREEN) document.body.classList.remove('one');
-  if(SCREEN){ a.innerHTML = screenView() + `<div class="foot">TEST COPY · 11/29/26e preview · my log is in my Golf app</div>`; document.getElementById('nav').innerHTML = ''; return; }
-  a.classList.toggle('wide', view==='session'); a.innerHTML = (view==='session'?session():view==='round'?roundView():view==='week'?week():view==='log'?logView():view==='drills'?drills():view==='drill'?drillView():today()) + `<div class="foot">TEST COPY · 11/29/26e preview · my log is in my Golf app</div>`;
+  if(SCREEN){ a.innerHTML = screenView() + `<div class="foot">TEST COPY · 11/29/26e preview b · my log is in my Golf app</div>`; document.getElementById('nav').innerHTML = ''; return; }
+  a.classList.toggle('wide', view==='session'); a.innerHTML = (view==='session'?session():view==='round'?roundView():view==='week'?week():view==='log'?logView():view==='drills'?drills():view==='drill'?drillView():today()) + `<div class="foot">TEST COPY · 11/29/26e preview b · my log is in my Golf app</div>`;
   document.getElementById('nav').innerHTML = TABS.map(([v,l])=>`<button class="${view===v||(v==='today'&&view==='session')||(v==='drills'&&view==='drill'&&!(arg&&arg.log))?'on':''}" onclick="go('${v}')">${l}</button>`).join('');
   save();
 }
