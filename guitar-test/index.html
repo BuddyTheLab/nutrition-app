@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="author" content="Dwight Clarke">
-<title>Neck · test screen · 11-29-26d</title>
+<title>Neck · Time · test screen · 11-30-26e</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -19,7 +19,7 @@
   --paper:#F5F3EE;--panel:#FAFBFB;--ink:#1D2421;--muted:#56635D;--line:#C9D1CB;
   --navy:#1F3864;--cue:#B4532A;--cue-small:#A34A25;--chip:#E6E9E6;--chip-on:#1F3864;--chip-on-ink:#fff;
   --board:#4b2d22;--fret:#cfc8b8;--string:#e3dccd;--inlay:#d9cdb0;
-  --root:#d4433a;--third:#e3a233;--fifth:#3d7cc4;--seventh:#8657c0;
+  --root:#d4433a;--on-cue:#fff;--third:#e3a233;--fifth:#3d7cc4;--seventh:#8657c0;
   --head:"HS Head","Barlow Condensed",-apple-system,sans-serif;
   --body:"HS Body","Source Sans 3",-apple-system,sans-serif;
   --mono:"HS Mono","IBM Plex Mono",ui-monospace,monospace;
@@ -27,7 +27,7 @@
 }
 @media (prefers-color-scheme:dark){:root{
   --paper:#131816;--panel:#1b2220;--ink:#e7ece9;--muted:#9fb0a8;--line:#33403b;
-  --navy:#8fb3e0;--cue:#e58a5f;--cue-small:#e58a5f;--chip:#25302c;--chip-on:#8fb3e0;--chip-on-ink:#131816;
+  --navy:#8fb3e0;--cue:#e58a5f;--cue-small:#e58a5f;--chip:#25302c;--chip-on:#8fb3e0;--chip-on-ink:#131816;--on-cue:#131816;
 }}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--paper);color:var(--ink);font-family:var(--body);-webkit-text-size-adjust:100%;overflow:hidden}
@@ -61,6 +61,40 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .cue{font:700 calc(42px*var(--w))/1.1 var(--head);color:var(--cue)}
 .lbl{font:700 calc(21px*var(--w))/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small);margin-bottom:4px}
 .txt{font:600 calc(26px*var(--w))/1.25 var(--body)}
+.roombox{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px}
+.roombox[hidden]{display:none}
+.neckonly.hide{visibility:hidden}
+/* time room */
+.tmain{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:stretch}
+.tleft{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;min-height:0}
+.beats{display:flex;gap:28px;justify-content:center}
+.beat{width:96px;height:96px;border-radius:50%;background:var(--chip);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 44px/1 var(--head);color:var(--muted)}
+.beat.one{border-color:var(--cue)}
+.beat.lit{background:var(--navy);border-color:var(--navy);color:var(--chip-on-ink)}
+.beat.one.lit{background:var(--cue);border-color:var(--cue);color:var(--on-cue)}
+.beat.count{background:transparent;border-style:dashed;border-color:var(--cue);color:var(--cue)}
+.beat.ghost{background:transparent}
+.bpmrow{display:flex;align-items:baseline;gap:14px}
+.bpm{font:600 230px/0.9 var(--mono);color:var(--ink);letter-spacing:-.03em}
+.bpmu{font:700 34px/1 var(--head);color:var(--muted)}
+.steps{display:flex;gap:10px}
+.steps button{font:700 32px/1 var(--mono);min-width:104px;min-height:72px;border:0;border-radius:12px;background:var(--chip);color:var(--ink)}
+.steps #tap{font-family:var(--head);min-width:120px}
+.tright{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.go{font:700 56px/1 var(--head);min-height:132px;border:0;border-radius:16px;background:var(--navy);color:var(--chip-on-ink)}
+.go.run{background:var(--cue);color:var(--on-cue)}
+.cm{display:flex;gap:12px}
+.cm button{flex:1;font:700 40px/1 var(--head);min-height:104px;border-radius:16px;border:3px solid var(--line);background:var(--panel);color:var(--ink)}
+.cm .clean{border-color:#3a8a5a}.cm .messy{border-color:var(--cue)}
+.cm button:active{transform:scale(.97)}
+#dots{display:flex;flex:0 0 auto}
+.streak{display:flex;align-items:center;gap:14px;font:600 24px/1.2 var(--body);color:var(--ink);min-height:40px}
+.sdot{display:inline-block;width:26px;height:26px;border-radius:50%;border:3px solid #3a8a5a;margin-right:6px}
+.sdot.on{background:#3a8a5a}
+.opts{flex:0 0 auto;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.opt{display:flex;align-items:center;gap:10px}
+.olbl{font:700 20px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small)}
+.toast{color:var(--cue);font-weight:700}
 .foot{flex:0 0 auto;font:400 13px/1 var(--mono);color:var(--muted);display:flex;justify-content:space-between}
 </style>
 </head>
@@ -68,22 +102,23 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 <div id="app">
   <div class="bar">
     <div class="rooms">
-      <button class="room on">Neck</button>
-      <button class="room off" disabled>Time</button>
+      <button class="room on" data-r="neck">Neck</button>
+      <button class="room" data-r="time">Time</button>
       <button class="room off" disabled>Play</button>
       <button class="room off" disabled>Log</button>
     </div>
     <div class="spacer"></div>
-    <div class="seg" id="inst">
+    <div class="seg neckonly" id="inst">
       <button data-i="guitar" class="on">Guitar</button>
       <button data-i="uke">Uke</button>
     </div>
-    <div class="seg" id="view">
+    <div class="seg neckonly" id="view">
       <button data-v="one" class="on">One note</button>
       <button data-v="all">All notes</button>
     </div>
   </div>
 
+  <div id="neckRoom" class="roombox">
   <div class="neckwrap">
     <div class="tuning"><span id="tname">Standard</span><span class="mono" id="tnotes">E A D G B E</span></div>
     <svg id="neck" preserveAspectRatio="xMidYMid meet" aria-label="Fretboard"></svg>
@@ -97,8 +132,38 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     <div><div class="lbl">Feel</div><div class="txt">My fingertip lands just behind the fret. My thumb stays soft behind the neck.</div></div>
     <div><div class="lbl">Feedback</div><div class="txt">Each one rings clean: the same note, higher or lower. I hear one family.</div></div>
   </div>
+  </div>
 
-  <div class="foot"><span>Test screen · Neck room · 11-29-26d</span><span id="size"></span></div>
+  <div id="timeRoom" class="roombox" hidden>
+    <div class="tmain">
+      <div class="tleft">
+        <div class="beats" id="beats"></div>
+        <div class="bpmrow"><span class="bpm" id="bpm">80</span><span class="bpmu">bpm</span></div>
+        <div class="steps">
+          <button data-d="-10">−10</button><button data-d="-5">−5</button><button id="tap">Tap</button><button data-d="5">+5</button><button data-d="10">+10</button>
+        </div>
+      </div>
+      <div class="tright">
+        <button id="go" class="go">Start</button>
+        <div class="cm"><button id="clean" class="clean">Clean</button><button id="messy" class="messy">Messy</button></div>
+        <div class="streak"><span id="dots"></span><span id="msg">Three clean: +5 · Messy: back 10</span></div>
+      </div>
+    </div>
+    <div class="opts">
+      <div class="opt"><span class="olbl">Count-in</span><div class="seg" id="o-count"><button data-v="1" class="on">1 bar</button><button data-v="0">Off</button></div></div>
+      <div class="opt"><span class="olbl">Beats</span><div class="seg" id="o-beats"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4" class="on">4</button></div></div>
+      <div class="opt"><span class="olbl">Click on</span><div class="seg" id="o-click"><button data-v="all" class="on">Every beat</button><button data-v="24">2 and 4</button></div></div>
+      <div class="opt"><span class="olbl">Gap</span><div class="seg" id="o-gap"><button data-v="0" class="on">Off</button><button data-v="1">2 on · 2 off</button></div></div>
+    </div>
+    <div class="words tw">
+      <div class="ex"><span class="num">T1</span><span class="name">Lock in with the click</span><span class="dose">runs of 4 bars · Clean or Messy after each</span></div>
+      <div class="cue" id="tcue">Bury the click.</div>
+      <div><div class="lbl">Feel</div><div class="txt" id="tfeel">My picking hand swings like a pendulum: down on the beat, loose at the wrist.</div></div>
+      <div><div class="lbl">Feedback</div><div class="txt" id="tfb">My note covers the click. When the click pokes out, I'm early or late.</div></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Test screen · Neck and Time · 11-30-26e</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -196,14 +261,96 @@ function fit(){
   const app=$("#app");app.style.height=window.innerHeight+"px";
   const root=document.documentElement;
   // words step down (to 70%) before the neck gets less than its natural height
+  if(ROOM!=="neck"){$("#size").textContent=window.innerWidth+"×"+window.innerHeight;return;}
   for(const w of [1,.92,.85,.78,.7]){root.style.setProperty("--w",w);
     const svg=$("#neck"),strings=INST[S.inst].midi.length,need=svg.clientWidth*(22+58*(strings-1)+74)/1320;
     if(svg.clientHeight>=need)break;}
   draw();
   $("#size").textContent=window.innerWidth+"×"+window.innerHeight+" · words "+getComputedStyle(root).getPropertyValue("--w").trim();
 }
+
+/* ---------- rooms ---------- */
+var ROOM="neck";
+function store(k,v){try{localStorage.setItem("gt."+k,JSON.stringify(v));}catch(e){}}
+function load(k,d){try{const v=localStorage.getItem("gt."+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function showRoom(r){ROOM=r;store("room",r);
+  document.querySelectorAll(".room[data-r]").forEach(b=>b.classList.toggle("on",b.dataset.r===r));
+  $("#neckRoom").hidden=r!=="neck";$("#timeRoom").hidden=r!=="time";
+  document.querySelectorAll(".neckonly").forEach(x=>x.classList.toggle("hide",r!=="neck"));
+  fit();}
+document.querySelectorAll(".room[data-r]").forEach(b=>b.onclick=()=>showRoom(b.dataset.r));
+
+/* ---------- time room: metronome ---------- */
+const T={bpm:load("bpm",80),beats:load("beats",4),count:load("count",1),click:load("click","all"),gap:load("gap",0),
+  run:false,streak:0,clean:0,next:0,beat:0,bar:0,timer:null,q:[],taps:[]};
+const TODAY=new Date().toDateString();
+if(load("cleanDay","")===TODAY)T.clean=load("cleanN",0);
+function clampBpm(v){return Math.max(30,Math.min(260,Math.round(v)));}
+function setBpm(v){T.bpm=clampBpm(v);store("bpm",T.bpm);$("#bpm").textContent=T.bpm;}
+function beatBox(){const b=$("#beats");b.innerHTML="";for(let i=0;i<T.beats;i++){const d=document.createElement("div");d.className="beat"+(i===0?" one":"");d.textContent=i+1;b.appendChild(d);}}
+function click(time,kind){ // kind: 1 accent, 2 beat, 3 count-in
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.frequency.value=kind===1?1760:kind===3?660:1175;o.type=kind===3?"triangle":"square";
+  g.gain.setValueAtTime(0.0001,time);g.gain.exponentialRampToValueAtTime(kind===1?0.55:0.38,time+0.002);
+  g.gain.exponentialRampToValueAtTime(0.0001,time+0.05);
+  o.connect(g);g.connect(AC.destination);o.start(time);o.stop(time+0.06);}
+function sounds(beat,bar){ // bar <0 is the count-in
+  if(bar<0)return 3;
+  if(T.gap&&(bar%4)>=2)return 0;
+  if(T.click==="24"){const back=T.beats===3?(beat>0):(beat%2===1);return back?2:0;}
+  return beat===0?1:2;}
+function schedule(){
+  const spb=60/T.bpm;
+  while(T.next<AC.currentTime+0.12){
+    const k=sounds(T.beat,T.bar);if(k)click(T.next,k);
+    T.q.push({t:T.next,beat:T.beat,bar:T.bar,k});
+    T.next+=spb;T.beat++;if(T.beat>=T.beats){T.beat=0;T.bar++;}
+  }}
+var WL=null;
+function startT(){wake();if(!AC)return;T.run=true;
+  T.beat=0;T.bar=T.count?-1:0;T.next=AC.currentTime+0.08;T.q=[];
+  schedule();T.timer=setInterval(schedule,25);
+  try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>WL=w).catch(()=>{});}catch(e){}
+  $("#go").textContent="Stop";$("#go").classList.add("run");requestAnimationFrame(paint);}
+function stopT(){T.run=false;clearInterval(T.timer);T.q=[];
+  try{WL&&WL.release();}catch(e){}WL=null;
+  $("#go").textContent="Start";$("#go").classList.remove("run");
+  document.querySelectorAll(".beat").forEach((d,i)=>{d.className="beat"+(i===0?" one":"");d.textContent=i+1;});}
+function paint(){
+  if(!T.run)return;
+  let cur=null;while(T.q.length&&T.q[0].t<=AC.currentTime){cur=T.q.shift();}
+  if(cur){document.querySelectorAll(".beat").forEach((d,i)=>{
+    const count=cur.bar<0,silent=!count&&T.gap&&(cur.bar%4)>=2;
+    d.className="beat"+(i===0?" one":"")+(count?" count":"")+(silent?" ghost":"")+(i===cur.beat&&!silent?" lit":"");
+    d.textContent=count?(T.beats-i):(i+1);});}
+  requestAnimationFrame(paint);}
+$("#go").onclick=()=>{T.run?stopT():startT();};
+document.querySelectorAll(".steps button[data-d]").forEach(b=>b.onclick=()=>setBpm(T.bpm+ +b.dataset.d));
+$("#tap").onclick=()=>{const n=performance.now();T.taps=T.taps.filter(t=>n-t<2500);T.taps.push(n);
+  if(T.taps.length>=2){const d=(T.taps[T.taps.length-1]-T.taps[0])/(T.taps.length-1);setBpm(60000/d);}};
+function say(t){$("#msg").innerHTML=t;}
+function dots(){let h="";for(let i=0;i<3;i++)h+='<span class="sdot'+(i<T.streak?" on":"")+'"></span>';$("#dots").innerHTML=h;}
+function saveClean(){store("cleanDay",TODAY);store("cleanN",T.clean);}
+$("#clean").onclick=()=>{T.clean++;saveClean();T.streak++;
+  if(T.streak>=3){T.streak=0;setBpm(T.bpm+5);say('<span class="toast">Three clean: up to '+T.bpm+'.</span> Clean runs today: '+T.clean);}
+  else say("Clean runs today: "+T.clean);dots();};
+$("#messy").onclick=()=>{T.streak=0;setBpm(T.bpm-10);dots();say('<span class="toast">Back 10 to '+T.bpm+'.</span> Slow is clean.');};
+const WORDS={
+  t1:["T1","Lock in with the click","Bury the click.","My picking hand swings like a pendulum: down on the beat, loose at the wrist.","My note covers the click. When the click pokes out, I'm early or late."],
+  t2:["T2","Click on 2 and 4","Feel the backbeat.","My foot takes 1 and 3. My hand keeps swinging through every beat.","The click answers on 2 and 4, like a snare. The groove leans forward."],
+  t3:["T3","Keep time in the gap","The beat lives in me.","My pendulum hand and my foot keep going through the quiet bars.","When the click comes back, I land right on it, not before, not after."]};
+function words(){const w=T.gap?WORDS.t3:T.click==="24"?WORDS.t2:WORDS.t1;
+  const b=$(".tw");b.querySelector(".num").textContent=w[0];b.querySelector(".name").textContent=w[1];
+  $("#tcue").textContent=w[2];$("#tfeel").textContent=w[3];$("#tfb").textContent=w[4];}
+function opt(id,key,num){const bs=document.querySelectorAll(id+" button");
+  bs.forEach(b=>{b.classList.toggle("on",String(T[key])===b.dataset.v);
+    b.onclick=()=>{T[key]=num?+b.dataset.v:b.dataset.v;store(key,T[key]);bs.forEach(x=>x.classList.toggle("on",x===b));
+      if(key==="beats"){const r=T.run;if(r)stopT();beatBox();if(r)startT();}words();};});}
+opt("#o-count","count",1);opt("#o-beats","beats",1);opt("#o-click","click",0);opt("#o-gap","gap",1);
+setBpm(T.bpm);beatBox();dots();words();
+if(T.clean)say("Clean runs today: "+T.clean);
 noteRow();seg("#inst","inst");seg("#view","view");
-window.addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);fit();
+window.addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);showRoom(load("room","neck"));
 </script>
 </body>
 </html>
