@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="author" content="Dwight Clarke">
+<title>Neck · test screen · 11-29-26c</title>
+<style>
+@font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"HS Body";src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:108%}
+@font-face{font-family:"HS Body";src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;size-adjust:108%}
+@font-face{font-family:"HS Body";src:url(fonts/source-sans-3-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;size-adjust:108%}
+@font-face{font-family:"HS Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"HS Mono";src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --paper:#F5F3EE;--panel:#FAFBFB;--ink:#1D2421;--muted:#56635D;--line:#C9D1CB;
+  --navy:#1F3864;--cue:#B4532A;--cue-small:#A34A25;--chip:#E6E9E6;--chip-on:#1F3864;--chip-on-ink:#fff;
+  --board:#4b2d22;--fret:#cfc8b8;--string:#e3dccd;--inlay:#d9cdb0;
+  --root:#d4433a;--third:#e3a233;--fifth:#3d7cc4;--seventh:#8657c0;
+  --head:"HS Head","Barlow Condensed",-apple-system,sans-serif;
+  --body:"HS Body","Source Sans 3",-apple-system,sans-serif;
+  --mono:"HS Mono","IBM Plex Mono",ui-monospace,monospace;
+  --w:1; /* words scale: steps down before the neck shrinks */
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#131816;--panel:#1b2220;--ink:#e7ece9;--muted:#9fb0a8;--line:#33403b;
+  --navy:#8fb3e0;--cue:#e58a5f;--cue-small:#e58a5f;--chip:#25302c;--chip-on:#8fb3e0;--chip-on-ink:#131816;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper);color:var(--ink);font-family:var(--body);-webkit-text-size-adjust:100%;overflow:hidden}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:10px 20px 6px;gap:8px}
+/* top bar */
+.bar{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.rooms{display:flex;gap:6px}
+.room{font:600 26px/1 var(--head);letter-spacing:.02em;padding:10px 20px;border-radius:10px;border:0;background:var(--chip);color:var(--ink);min-height:48px}
+.room.on{background:var(--chip-on);color:var(--chip-on-ink)}
+.room.off{opacity:1}
+.spacer{flex:1}
+.seg{display:flex;background:var(--chip);border-radius:10px;padding:3px}
+.seg button{font:600 22px/1 var(--head);border:0;background:transparent;color:var(--ink);padding:10px 18px;border-radius:8px;min-height:44px}
+.seg button.on{background:var(--chip-on);color:var(--chip-on-ink)}
+/* neck */
+.neckwrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.tuning{font:600 22px/1.1 var(--head);color:var(--navy);display:flex;gap:14px;align-items:baseline;padding:2px 2px 6px}
+.tuning .mono{font:600 22px/1 var(--mono);color:var(--ink)}
+svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipulation}
+/* note row */
+.notes{display:flex;gap:6px;flex:0 0 auto}
+.notes button{flex:1;font:700 calc(26px*var(--w))/1 var(--body);border:0;background:var(--chip);color:var(--ink);border-radius:10px;min-height:calc(54px*var(--w));padding:0}
+.notes button.on{background:var(--root);color:#fff}
+.notes button .sh{font-family:-apple-system,"Helvetica Neue",sans-serif;font-weight:600}
+/* words band */
+.words{flex:0 0 auto;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px 26px;border-top:2px solid var(--line);padding-top:10px}
+.ex{grid-column:1/-1;display:flex;align-items:baseline;gap:16px}
+.ex .num{font:600 calc(24px*var(--w))/1 var(--mono);color:var(--ink)}
+.ex .name{font:700 calc(32px*var(--w))/1.05 var(--head);color:var(--navy)}
+.ex .dose{margin-left:auto;font:400 calc(19px*var(--w))/1.2 var(--mono);color:var(--ink)}
+.cue{font:700 calc(34px*var(--w))/1.15 var(--head);color:var(--cue)}
+.lbl{font:700 calc(17px*var(--w))/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small);margin-bottom:4px}
+.txt{font:400 calc(22px*var(--w))/1.28 var(--body)}
+.foot{flex:0 0 auto;font:400 13px/1 var(--mono);color:var(--muted);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="bar">
+    <div class="rooms">
+      <button class="room on">Neck</button>
+      <button class="room off" disabled>Time</button>
+      <button class="room off" disabled>Play</button>
+      <button class="room off" disabled>Log</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="seg" id="inst">
+      <button data-i="guitar" class="on">Guitar</button>
+      <button data-i="uke">Uke</button>
+    </div>
+    <div class="seg" id="view">
+      <button data-v="one" class="on">One note</button>
+      <button data-v="all">All notes</button>
+    </div>
+  </div>
+
+  <div class="neckwrap">
+    <div class="tuning"><span id="tname">Standard</span><span class="mono" id="tnotes">E A D G B E</span></div>
+    <svg id="neck" preserveAspectRatio="xMidYMid meet" aria-label="Fretboard"></svg>
+  </div>
+
+  <div class="notes" id="notes"></div>
+
+  <div class="words" id="words">
+    <div class="ex"><span class="num">N1</span><span class="name">One note, every string</span><span class="dose">2 min · up and back · then the next note in 4ths</span></div>
+    <div class="cue">Find it, play it, say it.</div>
+    <div><div class="lbl">Feel</div><div class="txt">My fingertip lands just behind the fret. My thumb stays soft behind the neck.</div></div>
+    <div><div class="lbl">Feedback</div><div class="txt">Each one rings clean: the same note, higher or lower. I hear one family.</div></div>
+  </div>
+
+  <div class="foot"><span>Test screen · Neck room · 11-29-26c</span><span id="size"></span></div>
+</div>
+
+<script>
+const P=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+const INST={
+  guitar:{name:"Standard",notes:"E A D G B E",midi:[40,45,50,55,59,64]},
+  uke:{name:"Tenor uke",notes:"G C E A",midi:[67,60,64,69]} // re-entrant high G
+};
+const S={inst:"guitar",view:"one",note:0,frets:12};
+const $=s=>document.querySelector(s);
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function label(n){return P[n%12];}
+function sharpSplit(name){return name.length>1?name[0]+'<tspan class="sh" font-family="-apple-system,Helvetica Neue,sans-serif">'+name.slice(1)+'</tspan>':name;}
+
+/* sound: a short plucked string (Karplus-Strong) */
+var AC=null,BUF={};
+function wake(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==="suspended")AC.resume();
+  const b=AC.createBuffer(1,1,AC.sampleRate),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0);}catch(e){}}
+document.addEventListener("touchstart",wake,{once:true,passive:true});
+document.addEventListener("pointerdown",wake,{once:true});
+function pluck(midi){
+  try{
+    wake();
+    if(BUF[midi]){const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=0.5;s.buffer=BUF[midi];s.connect(g);g.connect(AC.destination);s.start(0);return;}
+    const f=440*Math.pow(2,(midi-69)/12),sr=AC.sampleRate,len=Math.floor(sr*1.6);
+    const buf=AC.createBuffer(1,len,sr),d=buf.getChannelData(0),N=Math.max(2,Math.round(sr/f));
+    const ring=new Float32Array(N);for(let i=0;i<N;i++)ring[i]=Math.random()*2-1;
+    let idx=0;for(let i=0;i<len;i++){const nx=(idx+1)%N;const v=(ring[idx]+ring[nx])*0.4985;d[i]=ring[idx];ring[idx]=v;idx=nx;}
+    BUF[midi]=buf;const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=0.5;s.buffer=buf;s.connect(g);g.connect(AC.destination);s.start(0);
+  }catch(e){}
+}
+
+function draw(){
+  const I=INST[S.inst],strings=I.midi.length,F=S.frets;
+  const svg=$("#neck");svg.innerHTML="";
+  const W=1320,top=30,bot=56,nutX=104,endX=W-14;
+  // the neck grows to the height the screen gives it (strings spread up to a natural limit)
+  const ratio=(svg.clientHeight||600)/(svg.clientWidth||1300);
+  const maxSp=S.inst==="uke"?124:104;
+  const sp=Math.max(58,Math.min(maxSp,(W*ratio-top-bot-24)/(strings-1)));
+  const H=top+sp*(strings-1)+bot+24;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const R=Math.min(36,sp*0.42),FS=Math.round(R*0.95);
+  const fx=k=>nutX+(endX-nutX)*k/F;
+  const mx=k=>k===0?nutX-52:(fx(k-1)+fx(k))/2;
+  const sy=i=>top+12+sp*(strings-1-i);  // high string on top, like tab
+  const bTop=top+12-Math.min(30,R*0.8),bH=sp*(strings-1)+2*Math.min(30,R*0.8);
+  el("rect",{x:nutX,y:bTop,width:endX-nutX,height:bH,rx:6,fill:"var(--board)"},svg);
+  const mid=top+12+sp*(strings-1)/2;
+  [3,5,7,9].forEach(k=>el("circle",{cx:mx(k),cy:mid,r:13,fill:"var(--inlay)",opacity:.55},svg));
+  el("circle",{cx:mx(12),cy:mid-sp,r:13,fill:"var(--inlay)",opacity:.55},svg);
+  el("circle",{cx:mx(12),cy:mid+sp,r:13,fill:"var(--inlay)",opacity:.55},svg);
+  for(let k=1;k<=F;k++)el("line",{x1:fx(k),x2:fx(k),y1:bTop,y2:bTop+bH,stroke:"var(--fret)","stroke-width":3.5},svg);
+  el("rect",{x:nutX-7,y:bTop,width:9,height:bH,fill:"var(--string)"},svg);
+  for(let i=0;i<strings;i++){const w=S.inst==="uke"?2.6:(1.6+(strings-1-i)*0.55);
+    el("line",{x1:nutX,x2:endX,y1:sy(i),y2:sy(i),stroke:"var(--string)","stroke-width":w},svg);}
+  [1,3,5,7,9,12].forEach(k=>{const t=el("text",{x:mx(k),y:H-12,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":32,"font-weight":600,fill:"var(--ink)"},svg);t.textContent=k;});
+  for(let i=0;i<strings;i++){
+    for(let k=0;k<=F;k++){
+      const m=I.midi[i]+k,pc=m%12,isNote=pc===S.note;
+      const natural=P[pc].length===1;
+      const show=S.view==="one"?isNote:(natural||isNote);
+      if(!show){
+        if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);t.innerHTML=sharpSplit(label(m));}
+        continue;}
+      const g=el("g",{style:"cursor:pointer"},svg);
+      el("circle",{cx:mx(k),cy:sy(i),r:R,fill:isNote?"var(--root)":"var(--panel)",stroke:isNote?"#fff":"var(--line)","stroke-width":isNote?3:2},g);
+      const t=el("text",{x:mx(k),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":700,"font-size":FS,fill:isNote?"#fff":"var(--ink)"},g);
+      t.innerHTML=sharpSplit(label(m));
+      g.addEventListener("pointerdown",()=>pluck(m));
+    }
+  }
+}
+
+function noteRow(){
+  const box=$("#notes");box.innerHTML="";
+  P.forEach((n,i)=>{const b=document.createElement("button");b.innerHTML=n.length>1?n[0]+'<span class="sh">'+n[1]+'</span>':n;
+    if(i===S.note)b.className="on";b.onclick=()=>{S.note=i;noteRow();draw();};box.appendChild(b);});
+}
+function seg(id,key){document.querySelectorAll(id+" button").forEach(b=>b.onclick=()=>{
+  S[key]=b.dataset[key==="inst"?"i":"v"];document.querySelectorAll(id+" button").forEach(x=>x.classList.toggle("on",x===b));
+  if(key==="inst"){$("#tname").textContent=INST[S.inst].name;$("#tnotes").textContent=INST[S.inst].notes;}
+  fit();});}
+
+/* fit: measure the real window height (Safari's bar), step the words down before the neck shrinks */
+function fit(){
+  const app=$("#app");app.style.height=window.innerHeight+"px";
+  const root=document.documentElement;
+  // words step down (to 70%) before the neck gets less than its natural height
+  for(const w of [1,.92,.85,.78,.7]){root.style.setProperty("--w",w);
+    const svg=$("#neck"),strings=INST[S.inst].midi.length,need=svg.clientWidth*(22+58*(strings-1)+74)/1320;
+    if(svg.clientHeight>=need)break;}
+  draw();
+  $("#size").textContent=window.innerWidth+"×"+window.innerHeight+" · words "+getComputedStyle(root).getPropertyValue("--w").trim();
+}
+noteRow();seg("#inst","inst");seg("#view","view");
+window.addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);fit();
+</script>
+</body>
+</html>
