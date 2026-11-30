@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="author" content="Dwight Clarke">
-<title>Neck · test screen · 11-29-26c</title>
+<title>Neck · test screen · 11-29-26d</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -55,12 +55,12 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 /* words band */
 .words{flex:0 0 auto;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px 26px;border-top:2px solid var(--line);padding-top:10px}
 .ex{grid-column:1/-1;display:flex;align-items:baseline;gap:16px}
-.ex .num{font:600 calc(24px*var(--w))/1 var(--mono);color:var(--ink)}
-.ex .name{font:700 calc(32px*var(--w))/1.05 var(--head);color:var(--navy)}
-.ex .dose{margin-left:auto;font:400 calc(19px*var(--w))/1.2 var(--mono);color:var(--ink)}
-.cue{font:700 calc(34px*var(--w))/1.15 var(--head);color:var(--cue)}
-.lbl{font:700 calc(17px*var(--w))/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small);margin-bottom:4px}
-.txt{font:400 calc(22px*var(--w))/1.28 var(--body)}
+.ex .num{font:600 calc(28px*var(--w))/1 var(--mono);color:var(--ink)}
+.ex .name{font:700 calc(38px*var(--w))/1.05 var(--head);color:var(--navy)}
+.ex .dose{margin-left:auto;font:600 calc(22px*var(--w))/1.2 var(--mono);color:var(--ink)}
+.cue{font:700 calc(42px*var(--w))/1.1 var(--head);color:var(--cue)}
+.lbl{font:700 calc(21px*var(--w))/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small);margin-bottom:4px}
+.txt{font:600 calc(26px*var(--w))/1.25 var(--body)}
 .foot{flex:0 0 auto;font:400 13px/1 var(--mono);color:var(--muted);display:flex;justify-content:space-between}
 </style>
 </head>
@@ -98,7 +98,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     <div><div class="lbl">Feedback</div><div class="txt">Each one rings clean: the same note, higher or lower. I hear one family.</div></div>
   </div>
 
-  <div class="foot"><span>Test screen · Neck room · 11-29-26c</span><span id="size"></span></div>
+  <div class="foot"><span>Test screen · Neck room · 11-29-26d</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -116,26 +116,31 @@ function sharpSplit(name){return name.length>1?name[0]+'<tspan class="sh" font-f
 
 /* sound: a short plucked string (Karplus-Strong) */
 var AC=null,BUF={};
-function wake(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+function wake(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)({latencyHint:"interactive"});
   if(AC.state==="suspended")AC.resume();
   const b=AC.createBuffer(1,1,AC.sampleRate),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0);}catch(e){}}
-document.addEventListener("touchstart",wake,{once:true,passive:true});
-document.addEventListener("pointerdown",wake,{once:true});
+document.addEventListener("touchstart",()=>{wake();prebuild();},{once:true,passive:true});
+document.addEventListener("mousedown",()=>{wake();prebuild();},{once:true});
+function build(midi){
+  if(!AC||BUF[midi])return;
+  const f=440*Math.pow(2,(midi-69)/12),sr=AC.sampleRate,len=Math.floor(sr*1.4);
+  const buf=AC.createBuffer(1,len,sr),d=buf.getChannelData(0),N=Math.max(2,Math.round(sr/f));
+  const ring=new Float32Array(N);for(let i=0;i<N;i++)ring[i]=Math.random()*2-1;
+  let idx=0;for(let i=0;i<len;i++){const nx=(idx+1)%N;const v=(ring[idx]+ring[nx])*0.4985;d[i]=ring[idx];ring[idx]=v;idx=nx;}
+  BUF[midi]=buf;
+}
+var READY=[];
+function prebuild(){if(!AC)return;const list=READY.slice();let i=0;(function step(){for(let k=0;k<3&&i<list.length;k++,i++)build(list[i]);if(i<list.length)setTimeout(step,0);})();}
 function pluck(midi){
   try{
-    wake();
-    if(BUF[midi]){const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=0.5;s.buffer=BUF[midi];s.connect(g);g.connect(AC.destination);s.start(0);return;}
-    const f=440*Math.pow(2,(midi-69)/12),sr=AC.sampleRate,len=Math.floor(sr*1.6);
-    const buf=AC.createBuffer(1,len,sr),d=buf.getChannelData(0),N=Math.max(2,Math.round(sr/f));
-    const ring=new Float32Array(N);for(let i=0;i<N;i++)ring[i]=Math.random()*2-1;
-    let idx=0;for(let i=0;i<len;i++){const nx=(idx+1)%N;const v=(ring[idx]+ring[nx])*0.4985;d[i]=ring[idx];ring[idx]=v;idx=nx;}
-    BUF[midi]=buf;const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=0.5;s.buffer=buf;s.connect(g);g.connect(AC.destination);s.start(0);
+    wake();build(midi);
+    const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=0.5;s.buffer=BUF[midi];s.connect(g);g.connect(AC.destination);s.start(0);
   }catch(e){}
 }
 
 function draw(){
   const I=INST[S.inst],strings=I.midi.length,F=S.frets;
-  const svg=$("#neck");svg.innerHTML="";
+  const svg=$("#neck");svg.innerHTML="";READY=[];
   const W=1320,top=30,bot=56,nutX=104,endX=W-14;
   // the neck grows to the height the screen gives it (strings spread up to a natural limit)
   const ratio=(svg.clientHeight||600)/(svg.clientWidth||1300);
@@ -170,9 +175,10 @@ function draw(){
       el("circle",{cx:mx(k),cy:sy(i),r:R,fill:isNote?"var(--root)":"var(--panel)",stroke:isNote?"#fff":"var(--line)","stroke-width":isNote?3:2},g);
       const t=el("text",{x:mx(k),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":700,"font-size":FS,fill:isNote?"#fff":"var(--ink)"},g);
       t.innerHTML=sharpSplit(label(m));
-      g.addEventListener("pointerdown",()=>pluck(m));
+      g.addEventListener("touchstart",e=>{e.preventDefault();pluck(m);},{passive:false});g.addEventListener("mousedown",()=>pluck(m));READY.push(m);
     }
   }
+  if(AC)setTimeout(prebuild,0);
 }
 
 function noteRow(){
