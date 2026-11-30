@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="author" content="Dwight Clarke">
-<title>Neck · test screen · 11-29-26</title>
+<title>Neck · test screen · 11-29-26c</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -37,7 +37,7 @@ html,body{height:100%;background:var(--paper);color:var(--ink);font-family:var(-
 .rooms{display:flex;gap:6px}
 .room{font:600 26px/1 var(--head);letter-spacing:.02em;padding:10px 20px;border-radius:10px;border:0;background:var(--chip);color:var(--ink);min-height:48px}
 .room.on{background:var(--chip-on);color:var(--chip-on-ink)}
-.room.off{opacity:.45}
+.room.off{opacity:1}
 .spacer{flex:1}
 .seg{display:flex;background:var(--chip);border-radius:10px;padding:3px}
 .seg button{font:600 22px/1 var(--head);border:0;background:transparent;color:var(--ink);padding:10px 18px;border-radius:8px;min-height:44px}
@@ -45,7 +45,7 @@ html,body{height:100%;background:var(--paper);color:var(--ink);font-family:var(-
 /* neck */
 .neckwrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .tuning{font:600 22px/1.1 var(--head);color:var(--navy);display:flex;gap:14px;align-items:baseline;padding:2px 2px 6px}
-.tuning .mono{font:400 20px/1 var(--mono);color:var(--muted)}
+.tuning .mono{font:600 22px/1 var(--mono);color:var(--ink)}
 svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipulation}
 /* note row */
 .notes{display:flex;gap:6px;flex:0 0 auto}
@@ -55,9 +55,9 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 /* words band */
 .words{flex:0 0 auto;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px 26px;border-top:2px solid var(--line);padding-top:10px}
 .ex{grid-column:1/-1;display:flex;align-items:baseline;gap:16px}
-.ex .num{font:600 calc(24px*var(--w))/1 var(--mono);color:var(--muted)}
+.ex .num{font:600 calc(24px*var(--w))/1 var(--mono);color:var(--ink)}
 .ex .name{font:700 calc(32px*var(--w))/1.05 var(--head);color:var(--navy)}
-.ex .dose{margin-left:auto;font:400 calc(19px*var(--w))/1.2 var(--mono);color:var(--muted)}
+.ex .dose{margin-left:auto;font:400 calc(19px*var(--w))/1.2 var(--mono);color:var(--ink)}
 .cue{font:700 calc(34px*var(--w))/1.15 var(--head);color:var(--cue)}
 .lbl{font:700 calc(17px*var(--w))/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small);margin-bottom:4px}
 .txt{font:400 calc(22px*var(--w))/1.28 var(--body)}
@@ -98,7 +98,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     <div><div class="lbl">Feedback</div><div class="txt">Each one rings clean: the same note, higher or lower. I hear one family.</div></div>
   </div>
 
-  <div class="foot"><span>Test screen · Neck room · 11-29-26</span><span id="size"></span></div>
+  <div class="foot"><span>Test screen · Neck room · 11-29-26c</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -115,16 +115,21 @@ function label(n){return P[n%12];}
 function sharpSplit(name){return name.length>1?name[0]+'<tspan class="sh" font-family="-apple-system,Helvetica Neue,sans-serif">'+name.slice(1)+'</tspan>':name;}
 
 /* sound: a short plucked string (Karplus-Strong) */
-let AC=null;
+var AC=null,BUF={};
+function wake(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==="suspended")AC.resume();
+  const b=AC.createBuffer(1,1,AC.sampleRate),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0);}catch(e){}}
+document.addEventListener("touchstart",wake,{once:true,passive:true});
+document.addEventListener("pointerdown",wake,{once:true});
 function pluck(midi){
   try{
-    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
-    if(AC.state==="suspended")AC.resume();
+    wake();
+    if(BUF[midi]){const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=0.5;s.buffer=BUF[midi];s.connect(g);g.connect(AC.destination);s.start(0);return;}
     const f=440*Math.pow(2,(midi-69)/12),sr=AC.sampleRate,len=Math.floor(sr*1.6);
     const buf=AC.createBuffer(1,len,sr),d=buf.getChannelData(0),N=Math.max(2,Math.round(sr/f));
     const ring=new Float32Array(N);for(let i=0;i<N;i++)ring[i]=Math.random()*2-1;
     let idx=0;for(let i=0;i<len;i++){const nx=(idx+1)%N;const v=(ring[idx]+ring[nx])*0.4985;d[i]=ring[idx];ring[idx]=v;idx=nx;}
-    const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=0.5;s.buffer=buf;s.connect(g);g.connect(AC.destination);s.start();
+    BUF[midi]=buf;const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=0.5;s.buffer=buf;s.connect(g);g.connect(AC.destination);s.start(0);
   }catch(e){}
 }
 
@@ -152,14 +157,14 @@ function draw(){
   el("rect",{x:nutX-7,y:bTop,width:9,height:bH,fill:"var(--string)"},svg);
   for(let i=0;i<strings;i++){const w=S.inst==="uke"?2.6:(1.6+(strings-1-i)*0.55);
     el("line",{x1:nutX,x2:endX,y1:sy(i),y2:sy(i),stroke:"var(--string)","stroke-width":w},svg);}
-  [1,3,5,7,9,12].forEach(k=>{const t=el("text",{x:mx(k),y:H-12,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":28,fill:"var(--muted)"},svg);t.textContent=k;});
+  [1,3,5,7,9,12].forEach(k=>{const t=el("text",{x:mx(k),y:H-12,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":32,"font-weight":600,fill:"var(--ink)"},svg);t.textContent=k;});
   for(let i=0;i<strings;i++){
     for(let k=0;k<=F;k++){
       const m=I.midi[i]+k,pc=m%12,isNote=pc===S.note;
       const natural=P[pc].length===1;
       const show=S.view==="one"?isNote:(natural||isNote);
       if(!show){
-        if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.85,fill:"var(--muted)"},svg);t.innerHTML=sharpSplit(label(m));}
+        if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);t.innerHTML=sharpSplit(label(m));}
         continue;}
       const g=el("g",{style:"cursor:pointer"},svg);
       el("circle",{cx:mx(k),cy:sy(i),r:R,fill:isNote?"var(--root)":"var(--panel)",stroke:isNote?"#fff":"var(--line)","stroke-width":isNote?3:2},g);
