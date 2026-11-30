@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="author" content="Dwight Clarke">
-<title>Neck · Time · Play · test screen · 11-30-26i</title>
+<title>Neck · Time · Play · test screen · 11-30-26j</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -277,7 +277,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     <div class="shead"><span class="stitle2">From my forScore</span><span class="spacer"></span><button id="lClose" class="sbtn">Back</button></div>
     <div id="libList" class="liblist"></div>
   </div>
-  <div class="foot"><span>Test screen · Neck, Time and Play · 11-30-26i</span><span id="size"></span></div>
+  <div class="foot"><span>Test screen · Neck, Time and Play · 11-30-26j</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -525,7 +525,7 @@ function renderPlay(){
       '<span class="pchip"><b>TUNING</b>'+(SONG.inst==="uke"?"Tenor uke":TUN[SONG.tun].name)+'</span></div>'+
       '<div class="sbtns"><a class="bigbtn" id="bSong">Songsterr</a><a class="bigbtn" id="bFs">forScore</a><button class="bigbtn ghost" id="chg">Change song</button></div>';
     c.querySelector(".stitle").textContent=SONG.title;c.querySelector(".sartist").textContent=SONG.artist||"";
-    $("#bSong").href=songsterrUrl();
+    $("#bSong").href=songsterrUrl();if(!SONG.url){$("#bSong").textContent="Find in Songsterr";$("#bSong").classList.add("ghost");}
     const fs=$("#bFs");if(SONG.fs)fs.href="forscore://open?score="+encodeURIComponent(SONG.fs);else fs.classList.add("off");}
   $("#chg").onclick=openSheet;
   $("#hardIn").value=(SONG&&SONG.hard)||"";$(".hard").style.display=SONG?"":"none";$("#psteps").style.display=SONG?"":"none";
