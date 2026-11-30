@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="author" content="Dwight Clarke">
-<title>Neck · Time · test screen · 11-30-26f</title>
+<title>Neck · Time · Play · test screen · 11-30-26g</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -105,6 +105,51 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .mdot.one{border-color:var(--cue)}.mdot.lit{background:var(--navy);border-color:var(--navy)}.mdot.one.lit{background:var(--cue);border-color:var(--cue)}
 .mdot.count{border-style:dashed;border-color:var(--cue)}
 .notes button.next{flex:0 0 auto;min-width:170px;padding:0 14px;background:var(--navy);color:var(--chip-on-ink);font-family:var(--head);font-size:calc(26px*var(--w))}
+/* play room */
+.pmain{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1.45fr 1fr;gap:28px}
+.pleft{display:flex;flex-direction:column;gap:16px;justify-content:center;min-height:0}
+.songcard .stitle{font:700 60px/1 var(--head);color:var(--navy)}
+.songcard .sartist{font:600 30px/1.2 var(--body);color:var(--ink);margin-top:6px}
+.smeta{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pchip{font:700 24px/1 var(--head);background:var(--chip);border-radius:10px;padding:10px 16px;color:var(--ink)}
+.pchip b{color:var(--cue-small);font-weight:700;margin-right:6px;letter-spacing:.04em}
+.sbtns{display:flex;gap:12px;margin-top:16px}
+.bigbtn{font:700 34px/1 var(--head);min-height:80px;padding:0 26px;border-radius:14px;border:0;background:var(--navy);color:var(--chip-on-ink);display:flex;align-items:center;justify-content:center;text-decoration:none;flex:1}
+.bigbtn.ghost{background:var(--chip);color:var(--ink)}
+.bigbtn.off{opacity:.45;pointer-events:none}
+.nosong{font:700 44px/1.1 var(--head);color:var(--navy)}
+.hard{display:flex;align-items:center;gap:14px}
+.hard input{flex:1;font:600 26px/1.2 var(--body);padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);min-height:60px}
+.psteps{display:flex;gap:10px}
+.psteps button{flex:1;font:700 24px/1.1 var(--head);min-height:72px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 8px}
+.psteps button.done{background:#3a8a5a;border-color:#3a8a5a;color:#fff}
+.pright{display:flex;flex-direction:column;gap:10px;justify-content:center;border-left:2px solid var(--line);padding-left:26px;min-height:0}
+.stname{font:700 38px/1.05 var(--head);color:var(--navy)}
+.stcue{font:700 30px/1.15 var(--head);color:var(--cue)}
+.sheetrow{display:flex;align-items:center;gap:12px;font:600 24px/1.25 var(--body)}
+.sheetrow .num{font:600 22px/1 var(--mono)}
+.sheetrow .wait{color:var(--muted)}
+.tunchips{display:flex;gap:8px;flex-wrap:wrap}
+.tunchips span{font:700 22px/1 var(--head);background:var(--chip);border-radius:8px;padding:8px 12px}
+.tunchips span.on{background:var(--chip-on);color:var(--chip-on-ink)}
+.thard{font:600 24px/1.25 var(--body);color:var(--ink)}
+.thard b{font:700 20px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small);margin-right:8px}
+/* song sheet */
+.sheet{position:fixed;inset:0;background:var(--paper);z-index:10;padding:16px 24px;overflow:auto}
+.sheet[hidden]{display:none}
+.shead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.stitle2{font:700 40px/1 var(--head);color:var(--navy)}
+.sbtn{font:700 28px/1 var(--head);min-height:60px;padding:0 28px;border-radius:12px;border:0;background:var(--chip);color:var(--ink)}
+.sbtn.on{background:var(--navy);color:var(--chip-on-ink)}
+.sgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
+.scol{display:flex;flex-direction:column;gap:8px}
+.scol .olbl{margin-top:8px}
+.scol input{font:600 26px/1.2 var(--body);padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);min-height:58px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:700 22px/1 var(--head);min-height:50px;padding:0 14px;border-radius:10px;border:0;background:var(--chip);color:var(--ink)}
+.chips button.on{background:var(--chip-on);color:var(--chip-on-ink)}
+.recent{display:flex;flex-direction:column;gap:8px}
+.recent button{text-align:left;font:600 24px/1.2 var(--body);min-height:56px;padding:8px 14px;border-radius:10px;border:0;background:var(--chip);color:var(--ink)}
 .foot{flex:0 0 auto;font:400 13px/1 var(--mono);color:var(--muted);display:flex;justify-content:space-between}
 </style>
 </head>
@@ -114,10 +159,10 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     <div class="rooms">
       <button class="room on" data-r="neck">Neck</button>
       <button class="room" data-r="time">Time</button>
-      <button class="room off" disabled>Play</button>
+      <button class="room" data-r="play">Play</button>
       <button class="room off" disabled>Log</button>
     </div>
-    <div class="mini neckonly" id="mini">
+    <div class="mini" id="mini">
       <button id="mgo" aria-label="Start the click">▶</button>
       <button id="mbpm"><span id="mbpmn">80</span> <small>bpm</small></button>
       <span id="mdots"></span>
@@ -162,6 +207,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <button id="go" class="go">Start</button>
         <div class="cm"><button id="clean" class="clean">Clean</button><button id="messy" class="messy">Messy</button></div>
         <div class="streak"><span id="dots"></span><span id="msg">Three clean: +5 · Messy: back 10</span></div>
+        <div class="thard" id="thard"></div>
       </div>
     </div>
     <div class="opts">
@@ -178,7 +224,46 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     </div>
   </div>
 
-  <div class="foot"><span>Test screen · Neck and Time · 11-30-26f</span><span id="size"></span></div>
+
+  <div id="playRoom" class="roombox" hidden>
+    <div class="pmain">
+      <div class="pleft">
+        <div class="songcard" id="songcard"></div>
+        <div class="hard"><span class="olbl">Hard bit</span><input id="hardIn" autocomplete="off" placeholder="A phrase or bars, e.g. the G run into the chorus"></div>
+        <div class="psteps" id="psteps"></div>
+      </div>
+      <div class="pright" id="stylebox"></div>
+    </div>
+    <div class="words pw">
+      <div class="ex"><span class="num">P1</span><span class="name">Listen, sing it, play it</span><span class="dose">15 min or more · a phrase at a time, then the whole song</span></div>
+      <div class="cue">Hear it, then play it.</div>
+      <div><div class="lbl">Feel</div><div class="txt">Loose hands. I play softly under the record at first, then let my guitar come up.</div></div>
+      <div><div class="lbl">Feedback</div><div class="txt">I'm with the record: same groove, same pulse. When I drift, I stop and listen again.</div></div>
+    </div>
+  </div>
+
+  <div id="songSheet" class="sheet" hidden>
+    <div class="sheetin">
+      <div class="shead"><span class="stitle2">My song</span><span class="spacer"></span><button id="sCancel" class="sbtn">Cancel</button><button id="sSave" class="sbtn on">Save</button></div>
+      <div class="sgrid">
+        <div class="scol">
+          <label class="olbl">Song</label><input id="fTitle" autocomplete="off" placeholder="e.g. Blackberry Blossom">
+          <label class="olbl">Artist</label><input id="fArtist" autocomplete="off" placeholder="e.g. Doc Watson">
+          <label class="olbl">Style</label><div class="chips" id="fStyle"></div>
+          <label class="olbl">Key</label><div class="chips" id="fKey"></div>
+          <div class="chips" id="fMode"><button data-v="maj" class="on">Major</button><button data-v="min">Minor</button></div>
+          <label class="olbl">Tuning</label><div class="chips" id="fTun"></div>
+        </div>
+        <div class="scol">
+          <label class="olbl">Songsterr link (optional)</label><input id="fUrl" autocomplete="off" placeholder="Paste from Songsterr's Share, or leave blank to search">
+          <label class="olbl">forScore title (optional)</label><input id="fFs" autocomplete="off" placeholder="Exactly as forScore shows it">
+          <label class="olbl">Recent songs</label><div id="fRecent" class="recent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Test screen · Neck, Time and Play · 11-30-26g</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -295,7 +380,8 @@ function store(k,v){try{localStorage.setItem("gt."+k,JSON.stringify(v));}catch(e
 function load(k,d){try{const v=localStorage.getItem("gt."+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
 function showRoom(r){ROOM=r;store("room",r);
   document.querySelectorAll(".room[data-r]").forEach(b=>b.classList.toggle("on",b.dataset.r===r));
-  $("#neckRoom").hidden=r!=="neck";$("#timeRoom").hidden=r!=="time";
+  $("#neckRoom").hidden=r!=="neck";$("#timeRoom").hidden=r!=="time";$("#playRoom").hidden=r!=="play";
+  $("#mini").style.visibility=r==="time"?"hidden":"visible";
   document.querySelectorAll(".neckonly").forEach(x=>x.classList.toggle("hide",r!=="neck"));
   fit();}
 document.querySelectorAll(".room[data-r]").forEach(b=>b.onclick=()=>showRoom(b.dataset.r));
@@ -374,7 +460,100 @@ function opt(id,key,num){const bs=document.querySelectorAll(id+" button");
 opt("#o-count","count",1);opt("#o-beats","beats",1);opt("#o-click","click",0);opt("#o-gap","gap",1);
 setBpm(T.bpm);beatBox();dots();words();
 if(T.clean)say("Clean runs today: "+T.clean);
+
+/* ---------- tunings and styles ---------- */
+const TUN={
+  std:{name:"Standard",notes:"E A D G B E",midi:[40,45,50,55,59,64]},
+  dropd:{name:"Drop D",notes:"D A D G B E",midi:[38,45,50,55,59,64]},
+  dadgad:{name:"DADGAD",notes:"D A D G A D",midi:[38,45,50,55,57,62]},
+  opend:{name:"Open D",notes:"D A D F♯ A D",midi:[38,45,50,54,57,62]},
+  opendm:{name:"Open D minor",notes:"D A D F A D",midi:[38,45,50,53,57,62]},
+  opene:{name:"Open E",notes:"E B E G♯ B E",midi:[40,47,52,56,59,64]},
+  openg:{name:"Open G",notes:"D G D G B D",midi:[38,43,50,55,59,62]},
+  openc:{name:"Open C",notes:"C G C G C E",midi:[36,43,48,55,60,64]},
+  rain:{name:"DGCGCD",notes:"D G C G C D",midi:[38,43,48,55,60,62]}
+};
+const STYLES={
+  bg:{name:"Bluegrass and flatpicking",cue:"Down on the beat, up in between. The pick stays small.",tun:["std"],
+      sheets:[["B1","My bluegrass sheet, from my binder"]]},
+  folk:{name:"Folk, fingerstyle and Celtic",cue:"My thumb keeps the bass. My fingers sing on top.",tun:["std","dropd","dadgad","opend","opendm","openc"],
+      sheets:[["F1","My fingerstyle sheet, from my binder"]]},
+  rock:{name:"Folk rock and acoustic rhythm",cue:"My strumming hand never stops. It just misses the strings.",tun:["std","openg","dropd","rain"],sheets:[]},
+  blues:{name:"Blues and lead",cue:"I hear the note before I bend to it.",tun:["std","opene","openg","opend"],sheets:[]},
+  jazz:{name:"Jazz and chords",cue:"Hear the colour: root, 3rd, 5th, 7th.",tun:["std"],sheets:[]}
+};
+const FLAT={1:"D♭",3:"E♭",6:"G♭",8:"A♭",10:"B♭"};
+const gl=t=>t.length>1?t[0]+'<span class="sh">'+t.slice(1)+"</span>":t;
+function keyName(k,m){ // the names players use: D♭ E♭ F♯ A♭ B♭ major; C♯m E♭m F♯m G♯m B♭m
+  const maj={1:"D♭",3:"E♭",6:"F♯",8:"A♭",10:"B♭"},min={1:"C♯",3:"E♭",6:"F♯",8:"G♯",10:"B♭"};
+  return m==="min"?(min[k]||P[k])+"m":(maj[k]||P[k]);}
+var SONG=load("song",null),RECENT=load("recent",[]);
+function applySong(){
+  const t=TUN[(SONG&&SONG.tun)||"std"];INST.guitar={name:t.name,notes:t.notes,midi:t.midi};
+  if(SONG){S.note=SONG.key;noteRow();}
+  if(S.inst==="guitar"){$("#tname").textContent=t.name;$("#tnotes").textContent=t.notes;}
+}
+function songsterrUrl(){return SONG.url||("https://www.songsterr.com/?pattern="+encodeURIComponent((SONG.title+" "+(SONG.artist||"")).trim()));}
+function renderPlay(){
+  const c=$("#songcard");
+  if(!SONG){c.innerHTML='<div class="nosong">What am I playing?</div><div class="sbtns"><button class="bigbtn" id="chg">Choose my song</button></div>';}
+  else{const st=STYLES[SONG.style];
+    c.innerHTML='<div class="stitle"></div><div class="sartist"></div><div class="smeta">'+
+      '<span class="pchip"><b>KEY</b>'+gl(keyName(SONG.key,SONG.mode))+'</span>'+
+      '<span class="pchip"><b>TUNING</b>'+TUN[SONG.tun].name+'</span></div>'+
+      '<div class="sbtns"><a class="bigbtn" id="bSong">Songsterr</a><a class="bigbtn" id="bFs">forScore</a><button class="bigbtn ghost" id="chg">Change song</button></div>';
+    c.querySelector(".stitle").textContent=SONG.title;c.querySelector(".sartist").textContent=SONG.artist||"";
+    $("#bSong").href=songsterrUrl();
+    const fs=$("#bFs");if(SONG.fs)fs.href="forscore://open?score="+encodeURIComponent(SONG.fs);else fs.classList.add("off");}
+  $("#chg").onclick=openSheet;
+  $("#hardIn").value=(SONG&&SONG.hard)||"";$(".hard").style.display=SONG?"":"none";$("#psteps").style.display=SONG?"":"none";
+  // steps, ticked for today
+  const tk=load("ticks",{});const day=tk.day===TODAY?tk.on:[];
+  const names=["1 Listen","2 Sing it","3 Play along","4 Hard bit","5 Whole song"];
+  const box=$("#psteps");box.innerHTML="";
+  names.forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;if(day.includes(i))b.className="done";
+    b.onclick=()=>{const t=load("ticks",{});let on=t.day===TODAY?t.on:[];on=on.includes(i)?on.filter(x=>x!==i):on.concat(i);store("ticks",{day:TODAY,on});renderPlay();};box.appendChild(b);});
+  // style panel
+  const sb=$("#stylebox");
+  if(!SONG){sb.innerHTML='<div class="lbl">My style</div><div class="txt">My song picks my style, its tunings and its practice sheets.</div>';}
+  else{const st=STYLES[SONG.style];
+    let h='<div class="lbl">My style</div><div class="stname">'+st.name+'</div><div class="stcue">'+st.cue+'</div>';
+    h+='<div class="lbl" style="margin-top:8px">Its tunings</div><div class="tunchips">'+st.tun.map(k=>'<span'+(k===SONG.tun?' class="on"':'')+'>'+TUN[k].name+'</span>').join("")+'</div>';
+    h+='<div class="lbl" style="margin-top:8px">My sheets</div>';
+    h+=st.sheets.length?st.sheets.map(x=>'<div class="sheetrow"><span class="num">'+x[0]+'</span><span>'+x[1]+'<br><span class="wait">Its forScore button comes after my scan</span></span></div>').join(""):'<div class="sheetrow wait">None yet. My song is my practice.</div>';
+    sb.innerHTML=h;}
+  $("#thard").innerHTML=SONG&&SONG.hard?'<b>Hard bit</b>'+SONG.hard.replace(/[<&]/g,c=>c==="<"?"&lt;":"&amp;"):"";
+}
+$("#hardIn").addEventListener("input",()=>{if(!SONG)return;SONG.hard=$("#hardIn").value;store("song",SONG);
+  $("#thard").innerHTML=SONG.hard?'<b>Hard bit</b>'+SONG.hard.replace(/[<&]/g,c=>c==="<"?"&lt;":"&amp;"):"";});
+/* the song sheet */
+var F={};
+function chipSet(id,items,val,onPick){const box=$(id);box.innerHTML="";items.forEach(([v,label])=>{const b=document.createElement("button");b.innerHTML=label;b.dataset.v=v;if(String(v)===String(val))b.className="on";
+  b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));onPick(v);};box.appendChild(b);});}
+function tunChips(){const st=STYLES[F.style];if(!st.tun.includes(F.tun))F.tun=st.tun[0];
+  chipSet("#fTun",st.tun.map(k=>[k,TUN[k].name]),F.tun,v=>F.tun=v);}
+function openSheet(){
+  F=SONG?Object.assign({},SONG):{title:"",artist:"",style:"bg",key:7,mode:"maj",tun:"std",url:"",fs:"",hard:""};
+  $("#fTitle").value=F.title;$("#fArtist").value=F.artist||"";$("#fUrl").value=F.url||"";$("#fFs").value=F.fs||"";
+  chipSet("#fStyle",Object.keys(STYLES).map(k=>[k,STYLES[k].name]),F.style,v=>{F.style=v;tunChips();});
+  chipSet("#fKey",P.map((n,i)=>[i,gl(n)+(FLAT[i]?" / "+gl(FLAT[i]):"")]),F.key,v=>F.key=+v);
+  document.querySelectorAll("#fMode button").forEach(b=>{b.classList.toggle("on",b.dataset.v===F.mode);b.onclick=()=>{F.mode=b.dataset.v;document.querySelectorAll("#fMode button").forEach(x=>x.classList.toggle("on",x===b));};});
+  tunChips();
+  const r=$("#fRecent");r.innerHTML="";
+  if(!RECENT.length)r.innerHTML='<div class="txt" style="color:var(--muted)">My last songs show here.</div>';
+  RECENT.forEach(x=>{const b=document.createElement("button");b.textContent=x.title+(x.artist?" · "+x.artist:"");b.onclick=()=>{SONG=Object.assign({},x);finishSong();};r.appendChild(b);});
+  $("#songSheet").hidden=false;}
+function finishSong(){store("song",SONG);
+  RECENT=[SONG].concat(RECENT.filter(x=>x.title!==SONG.title)).slice(0,5);store("recent",RECENT);
+  $("#songSheet").hidden=true;applySong();renderPlay();fit();}
+$("#sCancel").onclick=()=>{$("#songSheet").hidden=true;};
+$("#sSave").onclick=()=>{F.title=$("#fTitle").value.trim();if(!F.title){$("#fTitle").focus();return;}
+  F.artist=$("#fArtist").value.trim();F.url=$("#fUrl").value.trim();F.fs=$("#fFs").value.trim();
+  if(F.url&&!/^https:\/\/(www\.)?songsterr\.com\//.test(F.url))F.url="";
+  if(!SONG||SONG.title!==F.title)F.hard="";
+  SONG=Object.assign({},F);finishSong();};
 noteRow();seg("#inst","inst");seg("#view","view");
+applySong();renderPlay();
 window.addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);showRoom(load("room","neck"));
 </script>
 </body>
