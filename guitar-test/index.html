@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="author" content="Dwight Clarke">
-<title>Neck · Time · Play · test screen · 11-30-26g</title>
+<title>Neck · Time · Play · test screen · 11-30-26h</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -148,6 +148,8 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{font:700 22px/1 var(--head);min-height:50px;padding:0 14px;border-radius:10px;border:0;background:var(--chip);color:var(--ink)}
 .chips button.on{background:var(--chip-on);color:var(--chip-on-ink)}
+.need{color:#c0392b;text-transform:none;letter-spacing:0}
+.find{display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--navy);color:var(--chip-on-ink);margin-bottom:8px}
 .recent{display:flex;flex-direction:column;gap:8px}
 .recent button{text-align:left;font:600 24px/1.2 var(--body);min-height:56px;padding:8px 14px;border-radius:10px;border:0;background:var(--chip);color:var(--ink)}
 .foot{flex:0 0 auto;font:400 13px/1 var(--mono);color:var(--muted);display:flex;justify-content:space-between}
@@ -247,7 +249,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
       <div class="shead"><span class="stitle2">My song</span><span class="spacer"></span><button id="sCancel" class="sbtn">Cancel</button><button id="sSave" class="sbtn on">Save</button></div>
       <div class="sgrid">
         <div class="scol">
-          <label class="olbl">Song</label><input id="fTitle" autocomplete="off" placeholder="e.g. Blackberry Blossom">
+          <label class="olbl">Song <span id="fNeed" class="need" hidden>· I type the song's name here</span></label><input id="fTitle" autocomplete="off" placeholder="e.g. Blackberry Blossom">
           <label class="olbl">Artist</label><input id="fArtist" autocomplete="off" placeholder="e.g. Doc Watson">
           <label class="olbl">Style</label><div class="chips" id="fStyle"></div>
           <label class="olbl">Key</label><div class="chips" id="fKey"></div>
@@ -255,6 +257,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
           <label class="olbl">Tuning</label><div class="chips" id="fTun"></div>
         </div>
         <div class="scol">
+          <a id="fFind" class="sbtn find" target="_blank" rel="noopener">Find in Songsterr</a>
           <label class="olbl">Songsterr link (optional)</label><input id="fUrl" autocomplete="off" placeholder="Paste from Songsterr's Share, or leave blank to search">
           <label class="olbl">forScore title (optional)</label><input id="fFs" autocomplete="off" placeholder="Exactly as forScore shows it">
           <label class="olbl">Recent songs</label><div id="fRecent" class="recent"></div>
@@ -263,7 +266,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     </div>
   </div>
 
-  <div class="foot"><span>Test screen · Neck, Time and Play · 11-30-26g</span><span id="size"></span></div>
+  <div class="foot"><span>Test screen · Neck, Time and Play · 11-30-26h</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -542,12 +545,16 @@ function openSheet(){
   const r=$("#fRecent");r.innerHTML="";
   if(!RECENT.length)r.innerHTML='<div class="txt" style="color:var(--muted)">My last songs show here.</div>';
   RECENT.forEach(x=>{const b=document.createElement("button");b.textContent=x.title+(x.artist?" · "+x.artist:"");b.onclick=()=>{SONG=Object.assign({},x);finishSong();};r.appendChild(b);});
-  $("#songSheet").hidden=false;}
+  $("#fNeed").hidden=true;findHref();$("#songSheet").hidden=false;}
 function finishSong(){store("song",SONG);
   RECENT=[SONG].concat(RECENT.filter(x=>x.title!==SONG.title)).slice(0,5);store("recent",RECENT);
   $("#songSheet").hidden=true;applySong();renderPlay();fit();}
+
+function findHref(){const q=($("#fTitle").value+" "+$("#fArtist").value).trim();$("#fFind").href="https://www.songsterr.com/?pattern="+encodeURIComponent(q);}
+["#fTitle","#fArtist"].forEach(id=>$(id).addEventListener("input",()=>{findHref();if($("#fTitle").value.trim())$("#fNeed").hidden=true;}));
+document.querySelectorAll("#songSheet input").forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();i.blur();$("#sSave").click();}}));
 $("#sCancel").onclick=()=>{$("#songSheet").hidden=true;};
-$("#sSave").onclick=()=>{F.title=$("#fTitle").value.trim();if(!F.title){$("#fTitle").focus();return;}
+$("#sSave").onclick=()=>{F.title=$("#fTitle").value.trim();if(!F.title){$("#fNeed").hidden=false;$("#fTitle").focus();return;}
   F.artist=$("#fArtist").value.trim();F.url=$("#fUrl").value.trim();F.fs=$("#fFs").value.trim();
   if(F.url&&!/^https:\/\/(www\.)?songsterr\.com\//.test(F.url))F.url="";
   if(!SONG||SONG.title!==F.title)F.hard="";
