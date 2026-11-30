@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="author" content="Dwight Clarke">
-<title>Neck · Time · Play · Log · test screen · 11-30-26k</title>
+<title>Neck · Time · Play · Log · test screen · 11-30-26l</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -261,7 +261,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     <div class="pmain">
       <div class="pleft">
         <div class="songcard" id="songcard"></div>
-        <div class="hard"><span class="olbl">Hard bit</span><input id="hardIn" autocomplete="off" placeholder="A phrase or bars, e.g. the G run into the chorus"></div>
+        <div class="hard"><span class="olbl">Hard bit</span><input enterkeyhint="done" id="hardIn" autocomplete="off" placeholder="A phrase or bars, e.g. the G run into the chorus"></div>
         <div class="psteps" id="psteps"></div>
       </div>
       <div class="pright" id="stylebox"></div>
@@ -286,7 +286,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="lbl" id="lLastLbl">From last time</div>
         <div class="lastbox" id="lLast"></div>
         <div class="lbl">One line for next time</div>
-        <input id="lLine" autocomplete="off" placeholder="Where I start next time, e.g. the B part at 70">
+        <input enterkeyhint="done" id="lLine" autocomplete="off" placeholder="Where I start next time, e.g. the B part at 70">
       </div>
       <div class="lright">
         <div class="lbl">My week · 5 days</div>
@@ -309,8 +309,8 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
       <div class="shead"><span class="stitle2">My song</span><span class="spacer"></span><button id="sCancel" class="sbtn">Cancel</button><button id="sSave" class="sbtn on">Save</button></div>
       <div class="sgrid">
         <div class="scol">
-          <label class="olbl">Song <span id="fNeed" class="need" hidden>· I type the song's name here</span></label><input id="fTitle" autocomplete="off" placeholder="e.g. Blackberry Blossom">
-          <label class="olbl">Artist</label><input id="fArtist" autocomplete="off" placeholder="e.g. Doc Watson">
+          <label class="olbl">Song <span id="fNeed" class="need" hidden>· I type the song's name here</span></label><input enterkeyhint="done" id="fTitle" autocomplete="off" placeholder="e.g. Blackberry Blossom">
+          <label class="olbl">Artist</label><input enterkeyhint="done" id="fArtist" autocomplete="off" placeholder="e.g. Doc Watson">
           <label class="olbl">Style</label><div class="chips" id="fStyle"></div>
           <label class="olbl">Key</label><div class="chips" id="fKey"></div>
           <div class="chips" id="fMode"><button data-v="maj" class="on">Major</button><button data-v="min">Minor</button></div>
@@ -321,8 +321,8 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="scol">
           <button id="fLib" class="sbtn find">From my forScore</button>
           <a id="fFind" class="sbtn find" target="_blank" rel="noopener">Find in Songsterr</a>
-          <label class="olbl">Songsterr link (optional)</label><input id="fUrl" autocomplete="off" placeholder="Paste from Songsterr's Share, or leave blank to search">
-          <label class="olbl">forScore title (optional)</label><input id="fFs" autocomplete="off" placeholder="Exactly as forScore shows it">
+          <label class="olbl">Songsterr link (optional)</label><input enterkeyhint="done" id="fUrl" autocomplete="off" placeholder="Paste from Songsterr's Share, or leave blank to search">
+          <label class="olbl">forScore title (optional)</label><input enterkeyhint="done" id="fFs" autocomplete="off" placeholder="Exactly as forScore shows it">
           <label class="olbl">Recent songs</label><div id="fRecent" class="recent"></div>
         </div>
       </div>
@@ -333,7 +333,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     <div class="shead"><span class="stitle2">From my forScore</span><span class="spacer"></span><button id="lClose" class="sbtn">Back</button></div>
     <div id="libList" class="liblist"></div>
   </div>
-  <div class="foot"><span>Test screen · all four rooms · 11-30-26k</span><span id="size"></span></div>
+  <div class="foot"><span>Test screen · all four rooms · 11-30-26l</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -707,6 +707,13 @@ function fallbackCopy(t,cb){const ta=document.createElement("textarea");ta.value
 $("#lFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{try{const b=JSON.parse(r.result);let n=0;Object.keys(b).forEach(k=>{if(k.startsWith("gt.")){localStorage.setItem(k,b[k]);n++;}});toast("Restored "+n+" items. Reloading.");setTimeout(()=>location.reload(),1200);}catch(err){toast("That file isn't my app's backup.");}};
   r.readAsText(f);});
+
+/* keyboard: Return or Done closes it, a tap off the box closes it, and the page settles back */
+function settle(){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;setTimeout(fit,60);}
+["#hardIn","#lLine"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}}));
+document.addEventListener("touchstart",e=>{const a=document.activeElement;if(a&&a.tagName==="INPUT"&&a.type!=="file"&&e.target!==a&&!(e.target.closest&&e.target.closest("input")))a.blur();},{passive:true});
+document.addEventListener("focusout",e=>{if(e.target.tagName==="INPUT")setTimeout(()=>{if(!document.activeElement||document.activeElement.tagName!=="INPUT")settle();},80);});
+if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(!document.activeElement||document.activeElement.tagName!=="INPUT")settle();});
 noteRow();seg("#inst","inst");seg("#view","view");
 applySong();renderPlay();showLastLine();
 window.addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);showRoom(load("room","neck"));
