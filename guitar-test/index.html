@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="author" content="Dwight Clarke">
-<title>Neck · Time · test screen · 11-30-26e</title>
+<title>Neck · Time · test screen · 11-30-26f</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -95,6 +95,16 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .opt{display:flex;align-items:center;gap:10px}
 .olbl{font:700 20px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small)}
 .toast{color:var(--cue);font-weight:700}
+.mini{display:flex;align-items:center;gap:8px;margin-left:14px;background:var(--chip);border-radius:10px;padding:3px 12px 3px 3px}
+.mini button{border:0;border-radius:8px;min-height:44px;font:700 24px/1 var(--head);color:var(--ink);background:transparent;padding:0 12px}
+#mgo{background:var(--navy);color:var(--chip-on-ink);min-width:56px}
+#mgo.run{background:var(--cue);color:var(--on-cue)}
+#mbpm{font:600 26px/1 var(--mono)}#mbpm small{font:700 18px/1 var(--head);color:var(--muted)}
+#mdots{display:flex;gap:8px}
+.mdot{width:26px;height:26px;border-radius:50%;background:var(--panel);border:2px solid var(--line)}
+.mdot.one{border-color:var(--cue)}.mdot.lit{background:var(--navy);border-color:var(--navy)}.mdot.one.lit{background:var(--cue);border-color:var(--cue)}
+.mdot.count{border-style:dashed;border-color:var(--cue)}
+.notes button.next{flex:0 0 auto;min-width:170px;padding:0 14px;background:var(--navy);color:var(--chip-on-ink);font-family:var(--head);font-size:calc(26px*var(--w))}
 .foot{flex:0 0 auto;font:400 13px/1 var(--mono);color:var(--muted);display:flex;justify-content:space-between}
 </style>
 </head>
@@ -106,6 +116,11 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
       <button class="room" data-r="time">Time</button>
       <button class="room off" disabled>Play</button>
       <button class="room off" disabled>Log</button>
+    </div>
+    <div class="mini neckonly" id="mini">
+      <button id="mgo" aria-label="Start the click">▶</button>
+      <button id="mbpm"><span id="mbpmn">80</span> <small>bpm</small></button>
+      <span id="mdots"></span>
     </div>
     <div class="spacer"></div>
     <div class="seg neckonly" id="inst">
@@ -127,7 +142,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   <div class="notes" id="notes"></div>
 
   <div class="words" id="words">
-    <div class="ex"><span class="num">N1</span><span class="name">One note, every string</span><span class="dose">2 min · up and back · then the next note in 4ths</span></div>
+    <div class="ex"><span class="num">N1</span><span class="name">One note, every string</span><span class="dose">2 min · low string to high and back · then Next note</span></div>
     <div class="cue">Find it, play it, say it.</div>
     <div><div class="lbl">Feel</div><div class="txt">My fingertip lands just behind the fret. My thumb stays soft behind the neck.</div></div>
     <div><div class="lbl">Feedback</div><div class="txt">Each one rings clean: the same note, higher or lower. I hear one family.</div></div>
@@ -163,7 +178,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     </div>
   </div>
 
-  <div class="foot"><span>Test screen · Neck and Time · 11-30-26e</span><span id="size"></span></div>
+  <div class="foot"><span>Test screen · Neck and Time · 11-30-26f</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -250,6 +265,11 @@ function noteRow(){
   const box=$("#notes");box.innerHTML="";
   P.forEach((n,i)=>{const b=document.createElement("button");b.innerHTML=n.length>1?n[0]+'<span class="sh">'+n[1]+'</span>':n;
     if(i===S.note)b.className="on";b.onclick=()=>{S.note=i;noteRow();draw();};box.appendChild(b);});
+  const nx=(S.note+5)%12,FL={1:"D♭",3:"E♭",6:"G♭",8:"A♭",10:"B♭"};
+  const nb=document.createElement("button");nb.className="next";
+  const g=t=>t.length>1?t[0]+'<span class="sh">'+t[1]+"</span>":t;
+  nb.innerHTML="Next: "+g(P[nx])+(FL[nx]?" / "+g(FL[nx]):"");
+  nb.onclick=()=>{S.note=nx;noteRow();draw();};box.appendChild(nb);
 }
 function seg(id,key){document.querySelectorAll(id+" button").forEach(b=>b.onclick=()=>{
   S[key]=b.dataset[key==="inst"?"i":"v"];document.querySelectorAll(id+" button").forEach(x=>x.classList.toggle("on",x===b));
@@ -286,8 +306,9 @@ const T={bpm:load("bpm",80),beats:load("beats",4),count:load("count",1),click:lo
 const TODAY=new Date().toDateString();
 if(load("cleanDay","")===TODAY)T.clean=load("cleanN",0);
 function clampBpm(v){return Math.max(30,Math.min(260,Math.round(v)));}
-function setBpm(v){T.bpm=clampBpm(v);store("bpm",T.bpm);$("#bpm").textContent=T.bpm;}
-function beatBox(){const b=$("#beats");b.innerHTML="";for(let i=0;i<T.beats;i++){const d=document.createElement("div");d.className="beat"+(i===0?" one":"");d.textContent=i+1;b.appendChild(d);}}
+function setBpm(v){T.bpm=clampBpm(v);store("bpm",T.bpm);$("#bpm").textContent=T.bpm;$("#mbpmn").textContent=T.bpm;}
+function beatBox(){const m=$("#mdots");m.innerHTML="";for(let i=0;i<T.beats;i++){const d=document.createElement("span");d.className="mdot"+(i===0?" one":"");m.appendChild(d);}
+  const b=$("#beats");b.innerHTML="";for(let i=0;i<T.beats;i++){const d=document.createElement("div");d.className="beat"+(i===0?" one":"");d.textContent=i+1;b.appendChild(d);}}
 function click(time,kind){ // kind: 1 accent, 2 beat, 3 count-in
   const o=AC.createOscillator(),g=AC.createGain();
   o.frequency.value=kind===1?1760:kind===3?660:1175;o.type=kind===3?"triangle":"square";
@@ -311,10 +332,11 @@ function startT(){wake();if(!AC)return;T.run=true;
   T.beat=0;T.bar=T.count?-1:0;T.next=AC.currentTime+0.08;T.q=[];
   schedule();T.timer=setInterval(schedule,25);
   try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>WL=w).catch(()=>{});}catch(e){}
-  $("#go").textContent="Stop";$("#go").classList.add("run");requestAnimationFrame(paint);}
+  $("#go").textContent="Stop";$("#go").classList.add("run");$("#mgo").textContent="■";$("#mgo").classList.add("run");requestAnimationFrame(paint);}
 function stopT(){T.run=false;clearInterval(T.timer);T.q=[];
   try{WL&&WL.release();}catch(e){}WL=null;
-  $("#go").textContent="Start";$("#go").classList.remove("run");
+  $("#go").textContent="Start";$("#go").classList.remove("run");$("#mgo").textContent="▶";$("#mgo").classList.remove("run");
+  document.querySelectorAll(".mdot").forEach((d,i)=>d.className="mdot"+(i===0?" one":""));
   document.querySelectorAll(".beat").forEach((d,i)=>{d.className="beat"+(i===0?" one":"");d.textContent=i+1;});}
 function paint(){
   if(!T.run)return;
@@ -322,9 +344,12 @@ function paint(){
   if(cur){document.querySelectorAll(".beat").forEach((d,i)=>{
     const count=cur.bar<0,silent=!count&&T.gap&&(cur.bar%4)>=2;
     d.className="beat"+(i===0?" one":"")+(count?" count":"")+(silent?" ghost":"")+(i===cur.beat&&!silent?" lit":"");
-    d.textContent=count?(T.beats-i):(i+1);});}
+    d.textContent=count?(T.beats-i):(i+1);});
+    document.querySelectorAll(".mdot").forEach((d,i)=>{const count=cur.bar<0,silent=!count&&T.gap&&(cur.bar%4)>=2;
+      d.className="mdot"+(i===0?" one":"")+(count?" count":"")+(i===cur.beat&&!silent?" lit":"");});}
   requestAnimationFrame(paint);}
-$("#go").onclick=()=>{T.run?stopT():startT();};
+$("#go").onclick=$("#mgo").onclick=()=>{T.run?stopT():startT();};
+$("#mbpm").onclick=()=>showRoom("time");
 document.querySelectorAll(".steps button[data-d]").forEach(b=>b.onclick=()=>setBpm(T.bpm+ +b.dataset.d));
 $("#tap").onclick=()=>{const n=performance.now();T.taps=T.taps.filter(t=>n-t<2500);T.taps.push(n);
   if(T.taps.length>=2){const d=(T.taps[T.taps.length-1]-T.taps[0])/(T.taps.length-1);setBpm(60000/d);}};
