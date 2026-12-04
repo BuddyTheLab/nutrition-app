@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>My guitar app · 12-01-26b</title>
+<title>My guitar app · 12-03-26</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -144,6 +144,21 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .tunchips span.on{background:var(--chip-on);color:var(--chip-on-ink)}
 .thard{font:600 24px/1.25 var(--body);color:var(--ink)}
 .thard b{font:700 20px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small);margin-right:8px}
+/* my drills */
+.drillbtns{display:flex;flex-direction:column;gap:6px}
+.drillbtn{display:flex;align-items:center;gap:12px;text-align:left;font:700 24px/1.1 var(--head);min-height:56px;padding:0 14px;border-radius:10px;border:0;background:var(--chip);color:var(--ink)}
+.drillbtn .num{font:600 20px/1 var(--mono);color:var(--cue-small)}
+.dnum{font:600 34px/1 var(--mono);color:var(--ink)}
+.dgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;margin-top:8px}
+.dsteps{margin:6px 0 0 1.3em;display:flex;flex-direction:column;gap:14px;font:600 32px/1.28 var(--body)}
+.dsteps li::marker{font:600 28px var(--mono);color:var(--cue-small)}
+.dkit{font:600 28px/1.3 var(--body);color:var(--ink);background:var(--panel);border-left:4px solid var(--cue);padding:10px 14px;margin-top:6px;border-radius:6px}
+.dkit[hidden]{display:none}
+.dright{display:flex;flex-direction:column;gap:18px}
+.dright .dose{font:600 24px/1.2 var(--mono);color:var(--ink)}
+.dright .cue{font-size:54px}
+.dright .txt{font-size:31px}
+.dright .lbl{font-size:23px}
 /* song sheet */
 .sheet{position:fixed;inset:0;background:var(--paper);z-index:10;padding:16px 24px;overflow:auto}
 .sheet[hidden]{display:none}
@@ -231,7 +246,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   <div class="words" id="words">
     <div class="ex"><span class="num">N1</span><span class="name">One note, every string</span><span class="dose">2 min · low string to high and back · then Next note</span></div>
     <div class="cue">Find it, play it, say it.</div>
-    <div><div class="lbl">Feel</div><div class="txt">My fingertip lands just behind the fret. My thumb stays soft behind the neck.</div></div>
+    <div><div class="lbl">Feel</div><div class="txt">My fingertip lands just behind the fret as I pick: hands together. My thumb stays soft behind the neck.</div></div>
     <div><div class="lbl">Feedback</div><div class="txt">Each one rings clean: the same note, higher or lower. I hear one family.</div></div>
   </div>
   </div>
@@ -250,6 +265,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="cm"><button id="clean" class="clean">Clean</button><button id="messy" class="messy">Messy</button></div>
         <div class="streak"><span id="dots"></span><span id="msg">Three clean: +5 · Messy: back 10</span></div>
         <div class="thard" id="thard"></div>
+        <div class="thard"><b>First</b>A minute of egg shaker with my click, so the feel is in my body.</div>
       </div>
     </div>
     <div class="opts">
@@ -343,7 +359,16 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     <div class="shead"><span class="stitle2">From my forScore</span><span class="spacer"></span><button id="lClose" class="sbtn">Back</button></div>
     <div id="libList" class="liblist"></div>
   </div>
-  <div class="foot"><span>My guitar app · 12-01-26b</span><span id="size"></span></div>
+  <div id="drillSheet" class="sheet" hidden>
+    <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
+    <div class="dgrid">
+      <div><div class="lbl">Steps</div><div class="dkit" id="dKit"></div><ol class="dsteps" id="dSteps"></ol></div>
+      <div class="dright"><div class="dose" id="dDose"></div><div class="cue" id="dCue"></div>
+        <div><div class="lbl">Feel</div><div class="txt" id="dFeel"></div></div>
+        <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>My guitar app · 12-03-26</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -564,10 +589,25 @@ const STYLES={
   bg:{name:"Bluegrass and flatpicking",cue:"Down on the beat, up in between. The pick stays small.",tun:["std","dropd","ddropd","opena"],
       sheets:[["B1","My bluegrass sheet, from my binder"]]},
   folk:{name:"Folk, fingerstyle and Celtic",cue:"My thumb keeps the bass. My fingers sing on top.",tun:["std","dropd","ddropd","dadgad","opend","opendm","openc"],
-      sheets:[["F1","My fingerstyle sheet, from my binder"]]},
-  rock:{name:"Folk rock and acoustic rhythm",cue:"My strumming hand never stops. It just misses the strings.",tun:["std","openg","dropd","ddropd","rain","opene"],sheets:[]},
+      sheets:[["F1","My fingerstyle sheet, from my binder"]],drills:["F2","F3","F4"]},
+  rock:{name:"Folk rock and acoustic rhythm",cue:"My strumming hand never stops. It just misses the strings.",tun:["std","openg","dropd","ddropd","rain","opene"],sheets:[],drills:["R1"]},
   blues:{name:"Blues and lead",cue:"I hear the note before I bend to it.",tun:["std","opene","openg","opend"],sheets:[]},
   jazz:{name:"Jazz and chords",cue:"Hear the colour: root, 3rd, 5th, 7th.",tun:["std"],sheets:[]}
+};
+const DRILLS={
+  F2:{name:"Thumb stays steady",cue:"My thumb never stops.",dose:"60 bpm · three clean, +5",
+    steps:["Am chord, my thumb alternating the bass, my palm lightly muting it.","Add the chord with my fingers on beat 1.","Then on 1 and the “and” of 3.","Change chords; my thumb finds each chord’s bass string.","A steady eighth-note thumb on one bass note, a pentatonic melody on top: quarter notes, then eighths, then swung eighths, then triplets."],
+    feel:"My thumb runs on autopilot; my fingers ride on top.",fb:"The bass never stumbles when the melody moves."},
+  F3:{name:"Thumb and index",cue:"Thumb down, index up.",dose:"60 bpm · three clean, +5",
+    steps:["A minute of egg shaker with my click.","My thumb on quarter notes on the open low E; my index adds a two-note chord on the “and” of 2 and 4.","A short lick: my thumb plays the downstrokes, my index the upstrokes, the way my pick does.","A blues shuffle in E: my thumb right on the click, my upper notes a hair behind it.","Now and then a snap: I pull a string slightly away from the body so it clacks back. An accent, not a habit."],
+    feel:"My thumb lands on the click like a kick drum. My index is relaxed and a hair late; my other fingers rest on the guitar.",fb:"The quarter notes never wobble when the lick comes in. The top never pulls ahead of the click."},
+  F4:{name:"Low D drills",cue:"The low D rings under everything.",dose:"Drop D or Double drop D · 60 bpm",
+    steps:["Notes in 4ths on the low D string.","One-finger chords on the low three strings.","A low-D drone under a melody.","Chord-tone targets in D: root, 3rd, 5th, 7th."],
+    feel:"My thumb lets the low D ring; my fretting hand stays light.",fb:"The drone stays steady under the melody, and each target lands where I hear it."},
+  R1:{name:"Drum kit on my guitar",cue:"Kick, hat, snare: one groove.",dose:"60 bpm · counting 1 & 2 & 3 & 4 &",
+    kit:"Kick: the open D string with my thumb. Hi-hat: the D on the B string, 3rd fret, with my middle finger. Snare: a quick downstroke with the backs of my index and middle nails across the top strings on 2 and 4, my fretting hand lying lightly on the strings to mute.",
+    steps:["Hi-hat alone, steady eighths.","Swing them, the downbeats a touch louder; my fretting hand lifts to shorten the offbeats.","Kick alone on 1 and the “and” of 2, kept short.","Hi-hat and kick together.","Add the snare on 2 and 4.","Then over a chord, then under a song."],
+    feel:"My fretting hand mutes, so my picking hand is free to make the groove.",fb:"I hear a backbeat, not a thump; the hi-hat breathes, not ticks."}
 };
 const FLAT={1:"D♭",3:"E♭",6:"G♭",8:"A♭",10:"B♭"};
 const gl=t=>t.length>1?t[0]+'<span class="sh">'+t.slice(1)+"</span>":t;
@@ -611,7 +651,9 @@ function renderPlay(){
     h+='<div class="lbl" style="margin-top:8px">Its tunings</div><div class="tunchips">'+st.tun.map(k=>'<span'+(k===SONG.tun?' class="on"':'')+'>'+TUN[k].name+'</span>').join("")+'</div>';
     h+='<div class="lbl" style="margin-top:8px">My sheets</div>';
     h+=st.sheets.length?st.sheets.map(x=>'<div class="sheetrow"><span class="num">'+x[0]+'</span><span>'+x[1]+'<br><span class="wait">Its forScore button comes after my scan</span></span></div>').join(""):'<div class="sheetrow wait">None yet. My song is my practice.</div>';
-    sb.innerHTML=h;}
+    if(st.drills){h+='<div class="lbl" style="margin-top:8px">My drills</div><div class="drillbtns">'+st.drills.map(k=>'<button class="drillbtn" data-d="'+k+'"><span class="num">'+k+'</span>'+DRILLS[k].name+'</button>').join("")+'</div>';}
+    sb.innerHTML=h;
+    sb.querySelectorAll(".drillbtn").forEach(b=>b.onclick=()=>openDrill(b.dataset.d));}
   $("#thard").innerHTML=SONG&&SONG.hard?'<b>Hard bit</b>'+SONG.hard.replace(/[<&]/g,c=>c==="<"?"&lt;":"&amp;"):"";
 }
 $("#hardIn").addEventListener("input",()=>{if(!SONG)return;SONG.hard=$("#hardIn").value;store("song",SONG);
@@ -657,6 +699,11 @@ function openLib(){const box=$("#libList");box.innerHTML="";let last="";
       if(x.key!==undefined)F.key=x.key;F.tun=x.tun||"std";F.url="";fillSheet();$("#libSheet").hidden=true;};
     box.appendChild(b);});
   $("#libSheet").hidden=false;}
+function openDrill(k){const d=DRILLS[k];$("#dNum").textContent=k;$("#dName").textContent=d.name;$("#dDose").textContent=d.dose;$("#dCue").textContent=d.cue;
+  $("#dKit").textContent=d.kit||"";$("#dKit").hidden=!d.kit;$("#dSteps").innerHTML=d.steps.map(x=>"<li>"+x+"</li>").join("");
+  $("#dFeel").textContent=d.feel;$("#dFb").textContent=d.fb;$("#drillSheet").hidden=false;$("#drillSheet").scrollTop=0;}
+$("#dClose").onclick=()=>{$("#drillSheet").hidden=true;};
+$("#dClick").onclick=()=>{$("#drillSheet").hidden=true;setBpm(60);showRoom("time");};
 $("#fLib").onclick=openLib;$("#lClose").onclick=()=>{$("#libSheet").hidden=true;};
 $("#sCancel").onclick=()=>{$("#songSheet").hidden=true;};
 $("#sSave").onclick=()=>{F.title=$("#fTitle").value.trim();if(!F.title){$("#fNeed").hidden=false;$("#fTitle").focus();return;}
