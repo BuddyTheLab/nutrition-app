@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>Golf · Dwight Clarke · v2026-12-03b</title>
+<title>Golf · Dwight Clarke · v2026-12-03c</title>
 <style>
 :root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1D2421;--muted:#5b6675;--line:#e2dccd;--navy:#1F3864;--good:#3f7a3a;--soft:#efe9dc;--warn:#9c6b14;--rust:#B4532A;--rustText:#A34A25;--golf:#2F6B3F;--four:#f3ece0}
 @media (prefers-color-scheme:dark){:root{--bg:#14181e;--card:#1d232b;--ink:#eef1f4;--muted:#9aa5b2;--line:#2e3742;--navy:#8fb3e0;--good:#7cc072;--soft:#252d37;--warn:#e0b25c;--rust:#e58a5f;--rustText:#e58a5f;--golf:#3f7d5e;--four:#2a2520}}
@@ -196,7 +196,7 @@ body.screen .one .nh{font-size:1.05rem}body.screen .tapz{min-height:0}
 <nav id="nav"></nav>
 <script>
 'use strict';
-const VERSION = 'v2026-12-03b';
+const VERSION = 'v2026-12-03c';
 const KEY = 'golfPractice.v1';
 
 // ================= MY DRILLS =================
@@ -241,7 +241,7 @@ const DR = {
     log:[R('w','Wedge',5),R('8','8-iron',5),R('6','6-iron',5)],
     contrast:'With the 8-iron: 2 too early, 2 too late, then the middle.'},
   setup:{name:'5 · Setup Station', coach:'Setup Checklist', dose:'2 min · my checklist once, in order', img:'setup3d', cue:'Face to my spot, then my feet.',
-    steps:['Align the face, then my feet; lead foot flared a touch.','Hands at the inside of my left thigh; grip it up, set it down at 6–7/10.','Tall, butt back a fist; armpits over the balls of my feet, toes relaxed; right shoulder a touch lower.'],
+    steps:['Align the face, then my feet; lead foot flared a touch.','Hands at the inside of my left thigh; grip it up, set it down at 6–7/10.','Tall, butt back a fist; armpits over the balls of my feet, toes relaxed; right shoulder a touch lower: none for wedges, most for driver.'],
     start:'When I sole the club, the face goes first.',
     feel:'Balanced on the balls of my feet, toes relaxed, arms hang.', feedback:'Hands inside my left thigh; armpits over the balls of my feet.',
     q:'Would I feel the same standing up?', video:true},
@@ -277,13 +277,13 @@ const DR = {
     start:'When my eyes are still on the ball, I go.',
     feel:'A still look, then a smooth throw of the putter.', feedback:'Clean through the gate; I count how many.',
     q:'Did I roll it over my spot, or steer it?', log:[R('g','Clean through',15)]},
-  puttLadder:{name:'6 · Putting · ladder + quiet eye', coach:'Gary Christian', dose:'6 min · 4 ft to 10 ft on the carpet, three ladders', img:'p_ladder',
+  puttLadder:{name:'6 · Putting · ladder + quiet eye', coach:'Gary Christian', dose:'6 min · 4 ft to 10 ft on the carpet, three ladders', img:'ladder_carpet',
     cue:'Each ball just past the last.',
     steps:['First ball just past a tee at 4 ft.','Each next ball just past the one before, all short of a club at 10 ft.','Quiet eye on every putt: a still look at the ball, then roll it.'],
     start:'When a ball goes past the club, I start the ladder again.',
     feel:'The stroke grows a touch longer each time; same rhythm.', feedback:'I count how many fit between 4 and 10 ft.',
     q:'Did the length of my stroke set the speed, or did my hands hit at it?', log:[R('n','How many fit',0)]},
-  puttEyes:{name:'6 · Putting · eyes on target', coach:'Putting Card', dose:'6 min · 3 balls × 5 rounds to a tee at 10–15 ft', img:'p_speed',
+  puttEyes:{name:'6 · Putting · eyes on target', coach:'Putting Card', dose:'6 min · 3 balls × 5 rounds to a tee at 10–15 ft', img:'eyes_target',
     cue:'The ball rolls to my target.',
     steps:['Ball 1: eyes on the target as I stroke.','Ball 2: I take the target, then close my eyes and roll it.','Ball 3: my normal rhythm with quiet eye.'],
     start:'When I’ve taken the target, I trust it and go.',
@@ -353,7 +353,7 @@ const DR = {
     start:'When the club feels heavy at the top, I throw it.',
     feel:'Steady pressure on the shaft from my index finger.', feedback:'A compressed sound; a finish I hold.',
     q:'Did the club do the work, or my body?', log:[R('h','Held finishes',10)]},
-  twoHands:{name:'Two Hands, Same Feel', coach:'Randy Joyner · step 5', dose:'10 balls · 8-iron then 7-iron, slow', img:'impact3d',
+  twoHands:{name:'Two Hands, Same Feel', coach:'Randy Joyner · step 5', dose:'10 balls · 8-iron then 7-iron, slow', img:'land3d',
     cue:'The club lands just in front of the ball.',
     steps:['Two hands, the same throw; left arm a rope.','Slow; shaft L back, L through.'],
     start:'When I set it, I throw it.',
@@ -380,7 +380,7 @@ const DR = {
     q:'Did the ball land where I pictured it?', logHead:'Same strike',
     log:[R('lr','Low runner',5),R('hd','Hinge & Drop',5)],
     contrast:'2 too steep, 2 too shallow, then the middle.'},
-  lies:{name:'Lie variation', coach:'Greenside & Lie Quick-Guide', dose:'5 balls each: tight, fluffy, rough, uphill, downhill', img:'towel_top',
+  lies:{name:'Lie variation', coach:'Greenside & Lie Quick-Guide', dose:'5 balls each: tight, fluffy, rough, uphill, downhill', img:'lies',
     cue:'Read the lie, then the shot.',
     steps:['I apply the matching adjustment at address.','56° from greenside rough; tight lie: closer, grip a touch higher.'],
     start:'When I walk to the ball, I read the lie first.',
@@ -393,13 +393,13 @@ const DR = {
     start:'When I tee it, same peg mark.',
     feel:'Settled, wide and balanced.', feedback:'Same look every rep, checked at address.',
     q:'Did my setup look the same on every ball?', log:[R('s','Same look',10)]},
-  channel:{name:'Channel drill', coach:'Practice Protocol', dose:'10 balls · driver', img:'finish3d',
+  channel:{name:'Channel drill', coach:'Practice Protocol', dose:'10 balls · driver', img:'driverfin3d',
     cue:'The ball flies through my channel.',
     steps:['Two sticks downrange as my channel.','I swing down through it; my eyes follow the ball.'],
     start:'When I see the channel, I throw it there.',
     feel:'One swing, the same as my irons.', feedback:'I see the ball pass through the channel.',
     q:'Did I swing to the channel, or at the ball?', log:[R('c','Through the channel',10)]},
-  fullRoutine:{name:'Play It · full-routine drivers', coach:'Practice Protocol', dose:'10 balls · driver', img:'finish3d', num:'h',
+  fullRoutine:{name:'Play It · full-routine drivers', coach:'Practice Protocol', dose:'10 balls · driver', img:'driverfin3d', num:'h',
     cue:'See it, feel it, set it, throw it.',
     steps:['Full routine every ball.','A new start every ball; a word after.'],
     start:'When I tee it, my routine starts.',
@@ -418,7 +418,7 @@ const DR = {
     start:'When I tee the first ball, I only notice.',
     feel:'Each swing a little different on purpose; I just notice.', feedback:'My start line.',
     q:'Which five felt most like my normal swing?', log:[R('l','On my start line',25)]},
-  recoil:{name:'Recoil after the ball', coach:'Woods week', dose:'10 balls · driver · 5 normal, then 5 after recoil rehearsals', img:'finish3d',
+  recoil:{name:'Recoil after the ball', coach:'Woods week', dose:'10 balls · driver · 5 normal, then 5 after recoil rehearsals', img:'release3d',
     cue:'Let it go, then let it come back.',
     steps:['5 normal drivers.','A few recoil rehearsals: a free release, then the club rebounds.','5 more drivers; ball speed and strike to my Running Log.'],
     start:'When I pick up my driver, 5 normal first.',
@@ -617,8 +617,8 @@ function drillCard(id, opts){
   return h + `</div>`;
 }
 // Picture first: each figure as tight panels, each caption as real text under its own panel (word for word from the picture).
-const PICS = {"rope3d": {"cap": ["P4 · the top: the rope wraps under my right armpit", "P10 · the finish: it wraps under my left armpit"], "ar": [0.4707, 0.4608]}, "hinge3d": {"cap": ["P3 · hinge it: the club rests on my taped index-finger pad", "P7 · throw it: the club brushes the mat just past my tee"], "ar": [0.4736, 0.3844]}, "load3d": {"cap": ["P1 · feet together, weight even", "P3 · trail foot steps out; I sit into my trail heel", "P3 · down the line: my right side keeps the chair"], "ar": [0.3112, 0.4357, 0.6361]}, "balance3d": {"cap": ["P9 · feet together, half and ¾ swings", "P10 · held for 3: lead heel, trail toe, chest to target"], "ar": [0.4666, 0.3265]}, "setup3d": {"cap": ["Face-on · arrows: my inside edges push out", "Down the line · dashed: my tush line and armpit line"], "ar": [0.4616, 0.651]}, "impact3d": {"cap": ["Face-on", "Down the line · dashed: my tush line"], "ar": [0.4594, 0.6533]}, "finish3d": {"cap": ["Face-on", "Down the line"], "ar": [0.3636, 0.7002]}, "onehand3d": {"cap": ["1 · Wrist", "2 · Elbow folds", "3 · Shoulder", "4 · Two hands, same feel"], "ar": [1.0086, 0.9079, 0.7875, 0.7961], "cols": 2}, "towel3d": {"cap": ["face-on, chest height", "from behind the ball"], "ar": [0.3787, 0.4137], "title": "P7 · impact · my 56° lands past the towel"}};
-const DIAG = {"10ball": 1.7712, "carpet": 1.7712, "dots": 1.7712, "p_gate": 1.7768, "p_kenyon": 1.7768, "p_ladder": 1.7768, "p_speed": 1.7768, "par18_top": 1.7778, "toptracer": 1.7712, "towel_top": 1.7778};
+const PICS = {"rope3d": {"cap": ["P4 · the top: the rope wraps under my right armpit", "P10 · the finish: it wraps under my left armpit"], "ar": [0.4435, 0.4568]}, "hinge3d": {"cap": ["P3 · hinge it: the club rests on my taped index-finger pad", "P7 · throw it: the club brushes the mat just past my tee"], "ar": [0.5109, 0.3705]}, "load3d": {"cap": ["P1 · feet together, weight even", "P3 · trail foot steps out; I sit into my trail heel", "P3 · down the line: my right side keeps the chair"], "ar": [0.3285, 0.5109, 0.5326]}, "balance3d": {"cap": ["P9 · feet together, half and ¾ swings", "P10 · held for 3: lead heel, trail toe, chest to target"], "ar": [0.4652, 0.4021]}, "setup3d": {"cap": ["Face-on · arrows: my inside edges push out", "Down the line · dashed: my tush line and armpit line"], "ar": [0.4674, 0.6493]}, "impact3d": {"cap": ["Face-on", "Down the line · dashed: my tush line"], "ar": [0.4585, 0.6533]}, "onehand3d": {"cap": ["1 · Wrist", "2 · Elbow folds", "3 · Shoulder", "4 · Two hands, same feel"], "ar": [0.9881, 0.8865, 0.7288, 0.8507], "cols": 2}, "towel3d": {"cap": ["face-on, chest height", "from behind the ball"], "ar": [0.3559, 0.3858], "title": "P7 · impact · my 56° lands past the towel"}, "land3d": {"cap": ["4 · Two hands, same feel", "The club lands just in front of where my ball sat"], "ar": [0.527, 0.4582]}, "driverfin3d": {"cap": ["Face-on · my driver, held finish", "Down the line"], "ar": [0.5052, 0.699]}, "release3d": {"cap": ["The free release, just past the ball"], "ar": [0.6141]}};
+const DIAG = {"10ball": 1.7712, "carpet": 1.7712, "dots": 1.7712, "p_kenyon": 1.7768, "par18_top": 1.7778, "toptracer": 1.7712, "ladder_carpet": 1.7778, "eyes_target": 1.7778, "lies": 1.7778};
 // The figure's width for a picture height h (px), so all panels share one height.
 function picAR(img){ const P = PICS[img]; if(!P) return DIAG[img] || 1.77; const c = P.cols || P.ar.length, rows = Math.ceil(P.ar.length / c); let w = 0; for(let r = 0; r < rows; r++) w = Math.max(w, P.ar.slice(r*c, r*c+c).reduce((a,b)=>a+b,0)); return w / rows; }
 function fig(img, opts){
