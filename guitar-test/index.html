@@ -225,7 +225,8 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .bbeats{display:flex;gap:12px}.bbeat{width:52px;height:52px;border-radius:50%;background:var(--chip);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 26px/1 var(--head);color:var(--muted)}
 .bbeat.one{border-color:var(--cue)}.bbeat.lit{background:var(--navy);border-color:var(--navy);color:var(--chip-on-ink)}.bbeat.one.lit{background:var(--cue);border-color:var(--cue);color:var(--on-cue)}.bbeat.count{background:transparent;border-style:dashed;border-color:var(--cue);color:var(--cue)}
 .bfcrow .bgo{background:var(--navy);color:var(--chip-on-ink);min-width:150px;font-size:30px}.bfcrow .bgo.run{background:var(--cue);color:var(--on-cue)}
-#bfcWhere{margin-right:14px}
+.wpick{display:flex;flex-direction:column;gap:4px;margin-right:16px}.wpick .olbl{font-size:16px}
+#bfcPlace button{font-size:26px;min-height:50px;padding:0 22px}
 .bfcgrid{flex:0 0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:34px;border-top:2px solid var(--line);padding-top:10px}
 .bfch{font:700 34px/1.1 var(--head);color:var(--navy);margin-bottom:6px}.bfch.cue{color:var(--cue)}
 .bfcgrid ol{margin:0 0 0 1.2em;display:flex;flex-direction:column;gap:4px;font:600 24px/1.25 var(--body)}
@@ -299,7 +300,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 <div id="app">
   <div class="bar">
     <div class="rooms">
-      <button class="room where" id="where"><small>WHERE I AM</small><span id="wname">Stand</span></button>
+      <button class="room where" id="where"><small>WHERE I AM</small><span id="wname">Home</span></button>
       <button class="room on" data-r="neck">Neck</button>
       <button class="room" data-r="time">Time</button>
       <button class="room" data-r="play">Play</button>
@@ -444,7 +445,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     <div id="libList" class="liblist"></div>
   </div>
   <div id="bfcSheet" class="sheet" hidden>
-    <div class="shead"><button class="room where" id="bfcWhere"><small>WHERE I AM</small><span id="bfcWname">Stand</span></button><span class="num dnum">W1</span><span class="stitle2">Breakfast of Champions</span><span class="spacer"></span><button id="bfcSkip" class="sbtn">Not now</button><button id="bfcDone" class="sbtn on">Done</button></div>
+    <div class="shead"><span class="wpick"><span class="olbl">Where I am</span><span class="seg" id="bfcPlace"><button data-w="home" class="on">Home</button><button data-w="class">Class</button></span></span><span class="num dnum">W1</span><span class="stitle2">Breakfast of Champions</span><span class="spacer"></span><button id="bfcSkip" class="sbtn">Not now</button><button id="bfcDone" class="sbtn on">Done</button></div>
     <div class="bfcsub">Dan's warm-up, before every practice · <b class="bfcway">up the strings 1 2 3 4, down 4 3 2 1</b></div>
     <div class="bfcrow"><span class="olbl">Start fret</span><button id="bfcMinus">◀</button><span class="pos" id="bfcFret">1</span><button id="bfcPlus">▶</button><span class="gap" style="width:30px"></span><span class="olbl">Picks per note</span><span id="bfcPicks"></span></div>
     <div class="bfcrow" id="bfcClickBox"><span class="olbl">My click</span><span id="bfcBeats" class="bbeats"></span><span class="spacer"></span>
@@ -711,8 +712,8 @@ function fit(){
 var ROOM="neck";
 function store(k,v){try{localStorage.setItem("gt."+k,JSON.stringify(v));}catch(e){}}
 function load(k,d){try{const v=localStorage.getItem("gt."+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
-const PLACES={stand:["neck","time","play","log"],sofa:["neck","play","log"],class:["play","log"]},PLACE_NAME={stand:"Stand",sofa:"Sofa",class:"Class"};
-var WHERE=load("where","stand");if(!PLACES[WHERE])WHERE="stand";
+const PLACES={home:["neck","time","play","log"],class:["play","log"]},PLACE_NAME={home:"Home",class:"Class"};
+var WHERE="home"; /* my app opens at Home every time; I pick Class on W1 */
 function setWhere(w){WHERE=w;store("where",w);$("#wname").textContent=PLACE_NAME[w];
   document.querySelectorAll(".room[data-r]").forEach(b=>b.classList.toggle("gone",!PLACES[w].includes(b.dataset.r)));
   if(!PLACES[w].includes("time")&&typeof T!=="undefined"&&T.run&&typeof stopT==="function")stopT();
@@ -1063,10 +1064,10 @@ function bfcTripEnd(){const nx={4:3,3:2,2:1}[BF.picks];
   if(nx){BF.picks=nx;store("bfcPicks",nx);drawBfc();bfcRun();}else{stopT();bfcClickLbl();toast("Breakfast done. Tap Done.");}}
 function bfcFolLbl(){$("#bfcFol").textContent=BF.fol?"Follow on":"Follow off";$("#bfcFol").classList.toggle("on",BF.fol);}
 function bfcClickLbl(){bfcFolLbl();$("#bfcBpm").textContent=T.bpm+" bpm";$("#bfcGo").textContent=T.run?"Stop":"Start";$("#bfcGo").classList.toggle("run",T.run);$("#bfcAcc").textContent=BF.acc?"Accent on":"Accent off";$("#bfcAcc").classList.toggle("on",BF.acc);}
-function bfcWhere(){$("#bfcWname").textContent=PLACE_NAME[WHERE];$("#bfcClickBox").style.display=WHERE==="class"?"none":"";if(WHERE==="class"&&T.run)stopT();bfcClickLbl();}
+function bfcWhere(){document.querySelectorAll("#bfcPlace button").forEach(b=>b.classList.toggle("on",b.dataset.w===WHERE));$("#bfcClickBox").style.display=WHERE==="class"?"none":"";if(WHERE==="class"&&T.run)stopT();bfcClickLbl();}
 $("#bfcGo").onclick=()=>{if(T.run)stopT();else bfcRun();bfcClickLbl();};
 $("#bfcFol").onclick=()=>{BF.fol=!BF.fol;store("bfcFol",BF.fol);bfcFolLbl();bfcPaint();};
-$("#bfcWhere").onclick=()=>{const k=Object.keys(PLACES),r=T.run;WHERE=k[(k.indexOf(WHERE)+1)%k.length];store("where",WHERE);$("#wname").textContent=PLACE_NAME[WHERE];bfcWhere();};
+document.querySelectorAll("#bfcPlace button").forEach(b=>b.onclick=()=>{WHERE=b.dataset.w;store("where",WHERE);$("#wname").textContent=PLACE_NAME[WHERE];bfcWhere();});
 $("#bfcSlow").onclick=()=>{setBpm(T.bpm-5);bfcClickLbl();};$("#bfcFast").onclick=()=>{setBpm(T.bpm+5);bfcClickLbl();};
 $("#bfcAcc").onclick=()=>{BF.acc=!BF.acc;store("bfcAcc",BF.acc);T.flat=!BF.acc;bfcDots();bfcClickLbl();};
 /* ---------- Follow: one engine for W1 and Neck. My click walks a path: picks per note on each step, the accent where I land ---------- */
@@ -1146,7 +1147,8 @@ NFREADY=true;nfRender();
 
 bfcWhere();bfcDots();
 $("#bfcSheet").hidden=false;drawBfc();
-$("#where").onclick=()=>{const k=Object.keys(PLACES);setWhere(k[(k.indexOf(WHERE)+1)%k.length]);};
+/* the label in my rooms: a tap opens W1 again, where I change my place; Not now brings me back */
+$("#where").onclick=()=>{if(T.run)stopT();$("#songSheet").hidden=$("#libSheet").hidden=$("#drillSheet").hidden=true;bfcWhere();bfcDots();drawBfc();$("#bfcSheet").hidden=false;};
 /* test copy: no service worker, no manifest */
 </script>
 </body>
