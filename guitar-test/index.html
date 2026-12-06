@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-06-26 · test b · not my log</title>
+<title>My guitar app · 12-06-26 · test b2 · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -209,6 +209,23 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .dright .cue{font-size:54px}
 .dright .txt{font-size:31px}
 .dright .lbl{font-size:23px}
+/* Breakfast for Champions: Dan's warm-up, my first page every time */
+#bfcSheet{display:flex;flex-direction:column;gap:12px}
+#bfcSheet[hidden]{display:none}
+.bfcsub{font:600 22px/1.2 var(--body);color:var(--muted);margin-left:14px}
+.bfcrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bfcrow .olbl{margin-right:2px}
+.bfcrow button{font:700 26px/1 var(--head);min-height:52px;min-width:58px;padding:0 14px;border-radius:10px;border:2px solid transparent;background:var(--chip);color:var(--muted)}
+.bfcrow button.on{background:var(--panel);color:var(--navy);border:3px solid var(--navy)}
+.bfcway{font:700 26px/1 var(--head);color:var(--cue)}
+.bfcrow .pos{font:600 30px/1 var(--mono);min-width:150px;text-align:center}
+#bfcNeck{width:100%;height:390px;display:block}
+.bfcgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:34px}
+.bfcgrid ol{margin:0 0 0 1.2em;display:flex;flex-direction:column;gap:8px;font:600 25px/1.28 var(--body)}
+.bfcgrid ol li::marker{font:600 22px var(--mono);color:var(--cue-small)}
+.bfcgrid .cue{font:700 44px/1.05 var(--head);color:var(--cue)}
+.bfcgrid .txt{font:600 25px/1.3 var(--body)}
+#bfcDone{font-size:30px;min-height:64px;padding:0 34px}
 /* song sheet */
 .sheet{position:fixed;inset:0;background:var(--paper);z-index:10;padding:16px 24px;overflow:auto}
 .sheet[hidden]{display:none}
@@ -399,6 +416,23 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     <div class="shead"><span class="stitle2">From my forScore</span><span class="spacer"></span><button id="lClose" class="sbtn">Back</button></div>
     <div id="libList" class="liblist"></div>
   </div>
+  <div id="bfcSheet" class="sheet" hidden>
+    <div class="shead"><span class="num dnum">W1</span><span class="stitle2">Breakfast for Champions</span><span class="bfcsub">Dan's warm-up, before every practice</span><span class="spacer"></span><button id="bfcClick" class="sbtn">My click</button><button id="bfcSkip" class="sbtn">Not now</button><button id="bfcDone" class="sbtn on">Done</button></div>
+    <div class="bfcrow"><span class="olbl">Start fret</span><button id="bfcMinus">◀</button><span class="pos" id="bfcFret">1</span><button id="bfcPlus">▶</button><span class="gap" style="width:30px"></span><span class="olbl">Picks a note</span><span id="bfcPicks"></span><span class="gap" style="width:30px"></span><span class="bfcway">Up the strings 1 2 3 4 · down 4 3 2 1</span></div>
+    <svg id="bfcNeck" preserveAspectRatio="xMidYMid meet" aria-label="Breakfast for Champions on the neck"></svg>
+    <div class="bfcgrid">
+      <div><div class="lbl">Steps</div><ol>
+        <li>My foot taps every note. My click is optional.</li>
+        <li>6th string at my start fret: fingers 1, 2, 3, 4 on four frets in a row, each finger staying down as the next one lands.</li>
+        <li>Then the 5th string, back at my start fret, and on up to the 1st string.</li>
+        <li>From the 1st string I come back down, pinky first: 4, 3, 2, 1, string by string to the 6th.</li>
+        <li>Alternate picking, down-up; some days up-down.</li>
+        <li>The first trip up and back is 4 picks a note, then 3, then 2, then 1.</li></ol></div>
+      <div style="display:flex;flex-direction:column;gap:14px"><div class="dose" style="font:600 24px/1.2 var(--mono)">5 min · a new start fret every day</div><div class="cue">Tap, pick, hold.</div>
+        <div><div class="lbl">Feel</div><div class="txt">My foot taps every note. Each finger stays down as the next one lands, and my pick swings down-up with my foot.</div></div>
+        <div><div class="lbl">Feedback</div><div class="txt">Every note rings clean and even with my foot, no buzz as my fingers stack and lift.</div></div></div>
+    </div>
+  </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
     <div class="dgrid">
@@ -408,7 +442,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-06-26 · test b · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-06-26 · test b2 · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -882,7 +916,7 @@ function toast(t){let el=$("#toast");if(!el){el=document.createElement("div");el
   el.textContent=t;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=0,2600);}
 function lastLine(){const D=days();const k=Object.keys(D).filter(x=>x<TD&&D[x].line).sort().pop();return k?{d:k,line:D[k].line}:null;}
 function showLastLine(){const l=lastLine();$("#lastline").textContent=l?"Last time: "+l.line:"";}
-function playedOn(){const D=days(),set=new Set(Object.keys(D).filter(k=>D[k].clean||D[k].line||(D[k].steps||0)>0));
+function playedOn(){const D=days(),set=new Set(Object.keys(D).filter(k=>D[k].clean||D[k].line||D[k].bfc||(D[k].steps||0)>0));
   const o=oldApp();if(o){(o.daylog||[]).forEach(x=>set.add(x.d));(o.log||[]).forEach(x=>set.add(x.d));}return set;}
 function renderLog(){
   const D=days(),t=D[TD]||{};
@@ -890,7 +924,7 @@ function renderLog(){
   $("#lSong").innerHTML=SONG?'':'<small>No song chosen yet</small>';
   const tk=load("ticks",{}),n=tk.day===TODAY?tk.on.length:0;
   $("#lSteps").innerHTML='<b>'+n+'<small> of 5</small></b><span>steps</span><div class="sdots">'+[0,1,2,3,4].map(i=>'<i'+(i<n?' class="on"':'')+'></i>').join("")+'</div>';
-  if(SONG){$("#lSong").textContent=SONG.title;const sm=document.createElement("small");sm.textContent=SONG.artist||"";$("#lSong").appendChild(sm);}
+  if(SONG){$("#lSong").textContent=SONG.title;const sm=document.createElement("small");sm.textContent=(SONG.artist||"")+(t.bfc?(SONG.artist?" · ":"")+"Breakfast for Champions from fret "+t.bfc:"");$("#lSong").appendChild(sm);}
   const l=lastLine();$("#lLast").innerHTML=l?esc(l.line)+'<small>last time, '+mdy(l.d)+'</small>':"Nothing yet. Tonight's line shows here next time.";
   $("#lLine").value=t.line||"";
   // week, Monday first
@@ -902,7 +936,7 @@ function renderLog(){
   $("#lWeekLbl").textContent="My week · "+cnt+(cnt===1?" day":" days")+" · my goal 5";
   // recent days
   const keys=Object.keys(D).sort().reverse().slice(0,5);
-  $("#lDays").innerHTML=keys.length?keys.map(k=>{const x=D[k];return '<span class="m">'+mdy(k)+'</span><span>'+esc(x.song||"")+'</span><span>'+(x.clean?x.clean+' clean':'')+'</span><span><em>'+esc(x.line||"")+'</em></span>';}).join(""):'<span style="grid-column:1/-1;color:var(--muted)">My days show here.</span>';
+  $("#lDays").innerHTML=keys.length?keys.map(k=>{const x=D[k];return '<span class="m">'+mdy(k)+'</span><span>'+esc(x.song||"")+(x.bfc?' <em>· B</em>':'')+'</span><span>'+(x.clean?x.clean+' clean':'')+'</span><span><em>'+esc(x.line||"")+'</em></span>';}).join(""):'<span style="grid-column:1/-1;color:var(--muted)">My days show here.</span>';
   const o=oldApp();
   if(o&&((o.daylog||[]).length||(o.log||[]).length)){const dl=o.daylog||[],lg=o.log||[];
     const mins=dl.reduce((a,x)=>a+(x.min||0),0)||lg.reduce((a,x)=>a+(x.min||0),0);const all=[...new Set(dl.map(x=>x.d).concat(lg.map(x=>x.d)))].sort();
@@ -916,7 +950,7 @@ function renderLog(){
 function esc(t){return String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
 $("#lLine").addEventListener("input",()=>{touchDay({line:$("#lLine").value.trim()});});
 $("#lCopy").onclick=()=>{const D=days();let txt="My guitar log · copied "+mdy(TD)+"\n";
-  Object.keys(D).sort().reverse().forEach(k=>{const x=D[k];txt+=mdy(k)+" · "+(x.song?x.song+(x.artist?" ("+x.artist+")":""):"no song")+" · "+(x.clean||0)+" clean runs"+(x.steps?" · "+x.steps+" of 5 steps":"")+(x.line?" · Next: "+x.line:"")+"\n";});
+  Object.keys(D).sort().reverse().forEach(k=>{const x=D[k];txt+=mdy(k)+" · "+(x.song?x.song+(x.artist?" ("+x.artist+")":""):"no song")+" · "+(x.clean||0)+" clean runs"+(x.steps?" · "+x.steps+" of 5 steps":"")+(x.bfc?" · Breakfast for Champions from fret "+x.bfc:"")+(x.line?" · Next: "+x.line:"")+"\n";});
   const o=oldApp();if(o){if((o.daylog||[]).length){txt+="\nFrom my old app (days):\n";o.daylog.slice().reverse().forEach(x=>txt+=mdy(x.d)+" · "+x.min+" min · "+(x.place||"")+"\n");}
     if((o.tnotes||[]).length){txt+="\nMy teacher notes:\n";o.tnotes.forEach(x=>txt+=mdy(x.d)+" · "+x.txt+"\n");}}
   const done=()=>toast("Copied. I paste it to Claude.");
@@ -934,7 +968,33 @@ document.addEventListener("focusout",e=>{if(e.target.tagName==="INPUT")setTimeou
 if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(!document.activeElement||document.activeElement.tagName!=="INPUT")settle();});
 noteRow();seg("#inst","inst");seg("#view","view");
 applySong();renderPlay();showLastLine();
-window.addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);ROOM=load("room","neck");setWhere(WHERE);
+window.addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);ROOM="neck";setWhere(WHERE);
+/* Breakfast for Champions: my first page every time I open my app; Done or Not now, then Neck (Play at Class) */
+const BF={fret:1,picks:load("bfcPicks",4)};
+(function(){const day=Math.floor(new Date(TD+"T12:00:00").getTime()/864e5),last=load("bfcDay",""),lf=load("bfcFret",1);
+  BF.fret=last===TD?lf:((day*5)%12)+1;if(last!==TD&&BF.fret===lf)BF.fret=lf%12+1;if(last!==TD)BF.picks=4;})();
+function drawBfc(){const svg=$("#bfcNeck");svg.innerHTML="";const I=INST.guitar,F=BF.fret>9?15:12,W=1320,strings=6,nutX=104,endX=W-14,top=24,sp=56,H=top+sp*5+96;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);const fx=k=>nutX+(endX-nutX)*k/F,mx=k=>k===0?nutX-52:(fx(k-1)+fx(k))/2,sy=i=>top+12+sp*(5-i);
+  const bTop=top-6,bH=sp*5+36;el("rect",{x:nutX,y:bTop,width:endX-nutX,height:bH,rx:6,fill:"var(--board)"},svg);
+  for(let k=1;k<=F;k++)el("line",{x1:fx(k),x2:fx(k),y1:bTop,y2:bTop+bH,stroke:"var(--fret)","stroke-width":3.5},svg);
+  el("rect",{x:nutX-7,y:bTop,width:9,height:bH,fill:"var(--string)"},svg);
+  for(let i=0;i<strings;i++)el("line",{x1:nutX,x2:endX,y1:sy(i),y2:sy(i),stroke:"var(--string)","stroke-width":1.6+(5-i)*0.55},svg);
+  const a=fx(BF.fret-1),b=fx(BF.fret+3);el("rect",{x:a,y:bTop-6,width:b-a,height:bH+12,rx:10,fill:"none",stroke:"var(--cue)","stroke-width":5},svg);
+  for(let i=0;i<strings;i++){const t=el("text",{x:mx(0),y:sy(i)+9,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":26,"font-weight":600,fill:"var(--ink)"},svg);t.textContent=P[I.midi[i]%12].replace("♯","#");
+    for(let f=0;f<4;f++){const k=BF.fret+f;el("circle",{cx:mx(k),cy:sy(i),r:23,fill:"var(--panel)",stroke:"#fff","stroke-width":2},svg);
+      const n=el("text",{x:mx(k),y:sy(i)+8,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":27,"font-weight":600,fill:"var(--ink)"},svg);n.textContent=f+1;}}
+  for(let k=0;k<=F;k++){const t=el("text",{x:mx(k),y:H-14,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":28,"font-weight":600,fill:[0,3,5,7,9,12,15].includes(k)?"var(--ink)":"var(--muted)"},svg);t.textContent=k;}
+  $("#bfcFret").textContent=BF.fret;
+  $("#bfcPicks").innerHTML=[4,3,2,1].map(n=>'<button data-n="'+n+'"'+(n===BF.picks?' class="on"':'')+'>'+n+'</button>').join(" ");
+  $("#bfcPicks").querySelectorAll("button").forEach(x=>x.onclick=()=>{BF.picks=+x.dataset.n;store("bfcPicks",BF.picks);drawBfc();});}
+function closeBfc(done){if(T.run)stopT();if(done){store("bfcDay",TD);store("bfcFret",BF.fret);touchDay({bfc:BF.fret});}
+  $("#bfcSheet").hidden=true;setWhere(WHERE);showRoom(PLACES[WHERE].includes("neck")?"neck":PLACES[WHERE][0]);}
+$("#bfcMinus").onclick=()=>{BF.fret=Math.max(1,BF.fret-1);drawBfc();};$("#bfcPlus").onclick=()=>{BF.fret=Math.min(12,BF.fret+1);drawBfc();};
+$("#bfcDone").onclick=()=>closeBfc(true);$("#bfcSkip").onclick=()=>closeBfc(false);
+function bfcClickLbl(){$("#bfcClick").textContent=T.run?"Stop my click · "+T.bpm:"My click · "+T.bpm;}
+$("#bfcClick").onclick=()=>{T.run?stopT():startT();bfcClickLbl();};
+$("#bfcClick").hidden=!PLACES[WHERE].includes("time");bfcClickLbl();
+$("#bfcSheet").hidden=false;drawBfc();
 $("#where").onclick=()=>{const k=Object.keys(PLACES);setWhere(k[(k.indexOf(WHERE)+1)%k.length]);};
 /* test copy: no service worker */
 </script>
