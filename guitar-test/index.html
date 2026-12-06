@@ -243,8 +243,8 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .bfcgrid ol li::marker{font:600 22px var(--mono);color:var(--cue-small)}
 .bfcff{font:600 24px/1.25 var(--body);margin-top:4px}.bfcff b{font:700 19px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small);margin-right:8px}
 .bfcdose{font:600 20px/1.2 var(--mono);color:var(--muted);margin-top:8px}
-#bfcSheet{overflow:hidden;height:100vh;box-sizing:border-box}
-#bfcDone{font-size:30px;min-height:64px;padding:0 34px}
+#bfcSheet{overflow:hidden;height:100vh;height:100dvh;box-sizing:border-box}
+#bfcSheet .shead .sbtn{font-size:26px;min-height:52px;padding:0 22px;border-radius:10px}
 /* song sheet */
 .sheet{position:fixed;inset:0;background:var(--paper);z-index:10;padding:16px 24px;overflow:auto}
 .sheet[hidden]{display:none}
@@ -753,7 +753,7 @@ function seg(id,key){document.querySelectorAll(id+" button").forEach(b=>b.onclic
 
 /* fit: measure the real window height (Safari's bar), step the words down before the neck shrinks */
 function fit(){
-  const app=$("#app");app.style.height=window.innerHeight+"px";
+  const app=$("#app");app.style.height=window.innerHeight+"px";$("#bfcSheet").style.height=window.innerHeight+"px";
   const root=document.documentElement;
   // words step down (to 70%) before the neck gets less than its natural height
   if(ROOM!=="neck"){$("#size").textContent=window.innerWidth+"×"+window.innerHeight;return;}
