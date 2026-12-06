@@ -235,6 +235,8 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .bfcrow .bgo{background:var(--navy);color:var(--chip-on-ink);min-width:150px;font-size:30px}.bfcrow .bgo.run{background:var(--cue);color:var(--on-cue)}
 .wpick{display:flex;flex-direction:column;gap:4px;margin-right:16px}.wpick .olbl{font-size:16px}
 #bfcPlace button{font-size:26px;min-height:50px;padding:0 22px}
+.wtop{display:flex;flex-direction:column;gap:2px;margin-right:6px}.wtop small{font:700 13px/1 var(--head);letter-spacing:.06em;color:var(--cue-small)}
+#wseg button{font-size:22px;min-height:42px;padding:0 16px}
 .bfcgrid{flex:0 0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:34px;border-top:2px solid var(--line);padding-top:10px}
 .bfch{font:700 34px/1.1 var(--head);color:var(--navy);margin-bottom:6px}.bfch.cue{color:var(--cue)}
 .bfcgrid ol{margin:0 0 0 1.2em;display:flex;flex-direction:column;gap:4px;font:600 24px/1.25 var(--body)}
@@ -308,7 +310,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 <div id="app">
   <div class="bar">
     <div class="rooms">
-      <button class="room where" id="where"><small>WHERE I AM</small><span id="wname">Home</span></button>
+      <span class="wtop"><small>WHERE I AM</small><span class="seg" id="wseg"><button data-w="home" class="on">Home</button><button data-w="class">Class</button></span></span><span id="wname" hidden>Home</span>
       <button class="room on" data-r="neck">Neck</button>
       <button class="room" data-r="time">Time</button>
       <button class="room" data-r="play">Play</button>
@@ -768,7 +770,8 @@ function store(k,v){try{localStorage.setItem("gt."+k,JSON.stringify(v));}catch(e
 function load(k,d){try{const v=localStorage.getItem("gt."+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
 const PLACES={home:["neck","time","play","log"],class:["play","log"]},PLACE_NAME={home:"Home",class:"Class"};
 var WHERE="home"; /* my app opens at Home every time; I pick Class on W1 */
-function setWhere(w){WHERE=w;store("where",w);$("#wname").textContent=PLACE_NAME[w];
+function wsegOn(){document.querySelectorAll("#wseg button").forEach(b=>b.classList.toggle("on",b.dataset.w===WHERE));}
+function setWhere(w){WHERE=w;store("where",w);$("#wname").textContent=PLACE_NAME[w];wsegOn();
   document.querySelectorAll(".room[data-r]").forEach(b=>b.classList.toggle("gone",!PLACES[w].includes(b.dataset.r)));
   if(!PLACES[w].includes("time")&&typeof T!=="undefined"&&T.run&&typeof stopT==="function")stopT();
   showRoom(PLACES[w].includes(ROOM)?ROOM:PLACES[w][0]);}
@@ -1121,7 +1124,7 @@ function bfcClickLbl(){bfcFolLbl();$("#bfcBpm").textContent=T.bpm+" bpm";$("#bfc
 function bfcWhere(){document.querySelectorAll("#bfcPlace button").forEach(b=>b.classList.toggle("on",b.dataset.w===WHERE));$("#bfcClickBox").style.display=WHERE==="class"?"none":"";if(WHERE==="class"&&T.run)stopT();bfcClickLbl();}
 $("#bfcGo").onclick=()=>{if(T.run)stopT();else bfcRun();bfcClickLbl();};
 $("#bfcFol").onclick=()=>{BF.fol=!BF.fol;store("bfcFol",BF.fol);bfcFolLbl();bfcPaint();};
-document.querySelectorAll("#bfcPlace button").forEach(b=>b.onclick=()=>{WHERE=b.dataset.w;store("where",WHERE);$("#wname").textContent=PLACE_NAME[WHERE];bfcWhere();});
+document.querySelectorAll("#bfcPlace button").forEach(b=>b.onclick=()=>{WHERE=b.dataset.w;store("where",WHERE);$("#wname").textContent=PLACE_NAME[WHERE];wsegOn();bfcWhere();});
 $("#bfcSlow").onclick=()=>{setBpm(T.bpm-5);bfcClickLbl();};$("#bfcFast").onclick=()=>{setBpm(T.bpm+5);bfcClickLbl();};
 $("#bfcAcc").onclick=()=>{BF.acc=!BF.acc;store("bfcAcc",BF.acc);T.flat=!BF.acc;bfcDots();bfcClickLbl();};
 /* ---------- Follow: one engine for W1 and Neck. My click walks a path: picks per note on each step, the accent where I land ---------- */
@@ -1203,7 +1206,8 @@ bfcWhere();bfcDots();
 $("#bfcSheet").hidden=false;drawBfc();
 $("#stdBtn").onclick=()=>{S.std=!S.std;store("scalestd",S.std);fit();};
 /* the label in my rooms: a tap opens W1 again, where I change my place; Not now brings me back */
-$("#where").onclick=()=>{if(T.run)stopT();$("#songSheet").hidden=$("#libSheet").hidden=$("#drillSheet").hidden=true;bfcWhere();bfcDots();drawBfc();$("#bfcSheet").hidden=false;};
+/* Home · Class in the top bar: one tap from any room */
+document.querySelectorAll("#wseg button").forEach(b=>b.onclick=()=>setWhere(b.dataset.w));
 /* test copy: no service worker, no manifest */
 </script>
 </body>
