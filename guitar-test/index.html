@@ -85,6 +85,9 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .ckey .sbar button.on{background:var(--panel);color:var(--navy);border:3px solid var(--navy)}
 .ckey .sbar .pos{font:600 22px/1 var(--mono);min-width:130px;text-align:center}
 .ckey .gap{width:14px}
+.ckey .kch{flex-basis:100%;display:flex;gap:18px;align-items:baseline;font:700 25px/1 var(--head);color:var(--navy)}
+.ckey .kch b{font:700 18px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small);margin-right:4px}
+.ckey .kch small{font:600 17px/1 var(--head);color:var(--muted);margin-right:5px}.ckey .kch .home{color:var(--root)}
 .ckey.two{flex-wrap:wrap;row-gap:8px}.ckey.two .sbar{margin-left:0;flex-basis:100%}.ckey.two .sbar .grow{flex:1}
 .beats.eight{gap:14px}.beats.eight .beat{width:74px;height:74px;font-size:36px}
 #mdots.eight{display:grid;grid-template-columns:repeat(4,17px);gap:4px 5px}#mdots.eight .mdot{width:17px;height:17px}
@@ -561,15 +564,20 @@ function pluck(midi){
 const LET="CDEFGAB",LPC=[0,2,4,5,7,9,11];
 function chordMode(){return (typeof SONG!=="undefined"&&SONG&&SONG.mode==="min")?"min":"maj";}
 function rolesFor(md){return md==="min"?{0:"root",3:"third",7:"fifth",10:"seventh"}:{0:"root",4:"third",7:"fifth",10:"seventh"};}
-function rootName(n,md){return (md==="min"?{1:"C♯",3:"E♭",6:"F♯",8:"G♯",10:"B♭"}:{1:"D♭",3:"E♭",6:"F♯",8:"A♭",10:"B♭"})[n]||P[n];}
+function rootName(n,md){return (md==="min"?{1:"C♯",3:"E♭",6:"F♯",8:"G♯",10:"B♭"}:{1:"D♭",3:"E♭",6:"G♭",8:"A♭",10:"B♭"})[n]||P[n];}
 function spell(n,md,iv){const rn=rootName(n,md),steps={0:0,3:2,4:2,7:4,10:6}[iv],L=LET[(LET.indexOf(rn[0])+steps)%7];
   let d=(((n+iv)%12-LPC[LET.indexOf(L)])%12+12)%12;if(d>6)d-=12;return L+(d===1?"♯":d===-1?"♭":d===2?"♯♯":d===-2?"♭♭":"");}
 function spellScale(n,sc,iv){const s=SCALES[sc],rn=rootName(n,s.md),L=LET[(LET.indexOf(rn[0])+s.steps[iv])%7];
   let d=(((n+iv)%12-LPC[LET.indexOf(L)])%12+12)%12;if(d>6)d-=12;return L+(d===1?"♯":d===-1?"♭":"");}
+/* chords in my key, Dan's order: major I ii iii IV V vi vii; minor (natural) i ii III iv v VI VII */
+const KCH={maj:{sc:"major",ivs:[0,2,4,5,7,9,11],q:["","m","m","","","m","dim"],rn:["I","ii","iii","IV","V","vi","vii"]},
+  min:{sc:"natmin",ivs:[0,2,3,5,7,8,10],q:["m","dim","","m","m","",""],rn:["i","ii","III","iv","v","VI","VII"]}};
+function chordsLine(n,md){const K=KCH[md];
+  return '<span class="kch"><b>Chords in '+rootName(n,md)+(md==="min"?" minor":" major")+'</b>'+K.ivs.map((iv,x)=>'<span class="kc'+(x===0?' home':'')+'"><small>'+K.rn[x]+'</small>'+spellScale(n,K.sc,iv)+K.q[x]+'</span>').join("")+'</span>';}
 function scaleKey(box){const s=SCALES[S.scale],ivs=Object.keys(s.roles).map(Number);box.classList.add("two");
   const posTxt=S.pos<0?"Whole neck":"Position "+fretName(S.pos),ct=ivs.filter(iv=>scaleRole(iv)!=="quiet"),rest=ivs.filter(iv=>scaleRole(iv)==="quiet");
   box.innerHTML='<span class="cn">'+rootName(S.note,s.md)+" "+s.name+'</span><span class="also">'+(s.md==="min"?"minor":"major")+' chord</span>'+ct.map(iv=>'<span><i style="background:var(--'+scaleRole(iv)+')"></i>'+spellScale(S.note,S.scale,iv)+'</span>').join("")+
-   '<span class="also"><i style="background:var(--quiet)"></i>also in the scale '+rest.map(iv=>spellScale(S.note,S.scale,iv)).join(" ")+'</span>'+
+   '<span class="also"><i style="background:var(--quiet)"></i>also in the scale '+rest.map(iv=>spellScale(S.note,S.scale,iv)).join(" ")+'</span>'+chordsLine(S.note,s.md)+
    '<span class="sbar">'+Object.keys(SCALES).map(k=>'<button data-sc="'+k+'"'+(S.scale===k?' class="on"':"")+'>'+SCALES[k].btn+'</button>').join("")+'<span class="grow"></span>'+
    (S.inst==="guitar"&&(INST.guitar.name!=="Standard"||S.capo)?'<button data-std="1"'+(S.std?' class="on"':"")+'>Standard</button><span class="gap"></span>':"")+
    '<button data-pos="-">◀</button><span class="pos">'+posTxt+'</span><button data-pos="+">▶</button>'+(S.inst==="guitar"?'<button data-move="1"'+(boxMoving()?' class="on"':"")+'>Move my box</button>':"")+'<button data-pos="all"'+(S.pos<0?' class="on"':"")+'>Whole neck</button></span>';}
@@ -887,8 +895,8 @@ const DRILLS={
 };
 const FLAT={1:"D♭",3:"E♭",6:"G♭",8:"A♭",10:"B♭"};
 const gl=t=>t.length>1?t[0]+'<span class="sh">'+t.slice(1)+"</span>":t;
-function keyName(k,m){ // the names players use: D♭ E♭ F♯ A♭ B♭ major; C♯m E♭m F♯m G♯m B♭m
-  const maj={1:"D♭",3:"E♭",6:"F♯",8:"A♭",10:"B♭"},min={1:"C♯",3:"E♭",6:"F♯",8:"G♯",10:"B♭"};
+function keyName(k,m){ // the names players use (Dan's sheet): D♭ E♭ G♭ A♭ B♭ major; C♯m E♭m F♯m G♯m B♭m
+  const maj={1:"D♭",3:"E♭",6:"G♭",8:"A♭",10:"B♭"},min={1:"C♯",3:"E♭",6:"F♯",8:"G♯",10:"B♭"};
   return m==="min"?(min[k]||P[k])+"m":(maj[k]||P[k]);}
 var SONG=load("song",null),RECENT=load("recent",[]);
 function applySong(){
