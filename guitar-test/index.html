@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-06-26 · test b3 · not my log</title>
+<title>My guitar app · 12-06-26 · test b4 · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -219,9 +219,13 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .bfcrow button{font:700 26px/1 var(--head);min-height:52px;min-width:58px;padding:0 14px;border-radius:10px;border:2px solid transparent;background:var(--chip);color:var(--muted)}
 .bfcrow button.on{background:var(--panel);color:var(--navy);border:3px solid var(--navy)}
 .bfcway{font:700 24px/1 var(--head);color:var(--cue)}
-.bfcclick{display:flex;gap:8px;align-items:center}.bfcclick .sbtn{font-size:24px;min-height:52px;padding:0 16px}.bfcclick .sbtn.on{background:var(--panel);color:var(--navy);border:3px solid var(--navy)}
+
 .bfcrow .pos{font:600 30px/1 var(--mono);min-width:150px;text-align:center}
-#bfcNeck{width:100%;height:390px;display:block}
+#bfcNeck{width:100%;height:340px;display:block}
+.bbeats{display:flex;gap:12px}.bbeat{width:52px;height:52px;border-radius:50%;background:var(--chip);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 26px/1 var(--head);color:var(--muted)}
+.bbeat.one{border-color:var(--cue)}.bbeat.lit{background:var(--navy);border-color:var(--navy);color:var(--chip-on-ink)}.bbeat.one.lit{background:var(--cue);border-color:var(--cue);color:var(--on-cue)}.bbeat.count{background:transparent;border-style:dashed;border-color:var(--cue);color:var(--cue)}
+.bfcrow .bgo{background:var(--navy);color:var(--chip-on-ink);min-width:150px;font-size:30px}.bfcrow .bgo.run{background:var(--cue);color:var(--on-cue)}
+#bfcWhere{margin-right:14px}
 .bfcgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:34px}
 .bfcgrid ol{margin:0 0 0 1.2em;display:flex;flex-direction:column;gap:8px;font:600 25px/1.28 var(--body)}
 .bfcgrid ol li::marker{font:600 22px var(--mono);color:var(--cue-small)}
@@ -419,9 +423,11 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     <div id="libList" class="liblist"></div>
   </div>
   <div id="bfcSheet" class="sheet" hidden>
-    <div class="shead"><span class="num dnum">W1</span><span class="stitle2">Breakfast of Champions</span><span class="spacer"></span><button id="bfcSkip" class="sbtn">Not now</button><button id="bfcDone" class="sbtn on">Done</button></div>
+    <div class="shead"><button class="room where" id="bfcWhere"><small>WHERE I AM</small><span id="bfcWname">Stand</span></button><span class="num dnum">W1</span><span class="stitle2">Breakfast of Champions</span><span class="spacer"></span><button id="bfcSkip" class="sbtn">Not now</button><button id="bfcDone" class="sbtn on">Done</button></div>
     <div class="bfcsub">Dan's warm-up, before every practice · <b class="bfcway">up the strings 1 2 3 4, down 4 3 2 1</b></div>
-    <div class="bfcrow"><span class="olbl">Start fret</span><button id="bfcMinus">◀</button><span class="pos" id="bfcFret">1</span><button id="bfcPlus">▶</button><span class="gap" style="width:30px"></span><span class="olbl">Picks per note</span><span id="bfcPicks"></span><span class="spacer"></span><span id="bfcClickBox" class="bfcclick"><button id="bfcSlow" class="sbtn">−5</button><button id="bfcClick" class="sbtn">My click</button><button id="bfcFast" class="sbtn">+5</button><button id="bfcAcc" class="sbtn">Accent</button></span></div>
+    <div class="bfcrow"><span class="olbl">Start fret</span><button id="bfcMinus">◀</button><span class="pos" id="bfcFret">1</span><button id="bfcPlus">▶</button><span class="gap" style="width:30px"></span><span class="olbl">Picks per note</span><span id="bfcPicks"></span></div>
+    <div class="bfcrow" id="bfcClickBox"><span class="olbl">My click</span><span id="bfcBeats" class="bbeats"></span><span class="spacer"></span>
+      <button id="bfcSlow">−5</button><span class="pos" id="bfcBpm">80</span><button id="bfcFast">+5</button><button id="bfcAcc">Accent on</button><button id="bfcGo" class="bgo">Start</button></div>
     <svg id="bfcNeck" preserveAspectRatio="xMidYMid meet" aria-label="Breakfast of Champions on the neck"></svg>
     <div class="bfcgrid">
       <div><div class="lbl">Steps</div><ol>
@@ -445,7 +451,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-06-26 · test b3 · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-06-26 · test b4 · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -721,7 +727,8 @@ function stopT(){T.run=false;clearInterval(T.timer);T.q=[];
   try{WL&&WL.release();}catch(e){}WL=null;
   $("#go").textContent="Start";$("#go").classList.remove("run");$("#mgo").textContent="▶";$("#mgo").classList.remove("run");
   document.querySelectorAll(".mdot").forEach((d,i)=>d.className="mdot"+(i===0?" one":""));
-  document.querySelectorAll(".beat").forEach((d,i)=>{d.className="beat"+(i===0?" one":"");d.textContent=i+1;});}
+  document.querySelectorAll(".beat").forEach((d,i)=>{d.className="beat"+(i===0?" one":"");d.textContent=i+1;});
+  document.querySelectorAll(".bbeat").forEach((d,i)=>{d.className="bbeat"+(i===0&&!T.flat?" one":"");d.textContent=i+1;});if(typeof bfcClickLbl==="function"&&$("#bfcGo"))bfcClickLbl();}
 function paint(){
   if(!T.run)return;
   let cur=null;while(T.q.length&&T.q[0].t<=AC.currentTime){cur=T.q.shift();}
@@ -730,7 +737,8 @@ function paint(){
     d.className="beat"+(i===0?" one":"")+(count?" count":"")+(silent?" ghost":"")+(i===cur.beat&&!silent?" lit":"");
     d.textContent=count?(T.beats-i):(i+1);});
     document.querySelectorAll(".mdot").forEach((d,i)=>{const count=cur.bar<0,silent=!count&&T.gap&&(cur.bar%4)>=2;
-      d.className="mdot"+(i===0?" one":"")+(count?" count":"")+(i===cur.beat&&!silent?" lit":"");});}
+      d.className="mdot"+(i===0?" one":"")+(count?" count":"")+(i===cur.beat&&!silent?" lit":"");});
+    document.querySelectorAll(".bbeat").forEach((d,i)=>{const count=cur.bar<0;d.className="bbeat"+(i===0&&!T.flat?" one":"")+(count?" count":"")+(i===cur.beat?" lit":"");d.textContent=count?(T.beats-i):(i+1);});}
   requestAnimationFrame(paint);}
 $("#go").onclick=$("#mgo").onclick=()=>{T.run?stopT():startT();};
 $("#mbpm").onclick=()=>showRoom("time");
@@ -989,19 +997,22 @@ function drawBfc(){const svg=$("#bfcNeck");svg.innerHTML="";const I=INST.guitar,
   for(let k=0;k<=F;k++){const t=el("text",{x:mx(k),y:H-14,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":28,"font-weight":600,fill:[0,3,5,7,9,12,15].includes(k)?"var(--ink)":"var(--muted)"},svg);t.textContent=k;}
   $("#bfcFret").textContent=BF.fret;
   $("#bfcPicks").innerHTML=[4,3,2,1].map(n=>'<button data-n="'+n+'"'+(n===BF.picks?' class="on"':'')+'>'+n+'</button>').join(" ");
-  $("#bfcPicks").querySelectorAll("button").forEach(x=>x.onclick=()=>{BF.picks=+x.dataset.n;store("bfcPicks",BF.picks);if(T.run)bfcClickSet();drawBfc();});}
-function closeBfc(done){if(T.run)stopT();T.beats=TB.beats;T.flat=false;beatBox();if(done){store("bfcDay",TD);store("bfcFret",BF.fret);touchDay({bfc:BF.fret});}
+  $("#bfcPicks").querySelectorAll("button").forEach(x=>x.onclick=()=>{BF.picks=+x.dataset.n;store("bfcPicks",BF.picks);if(T.run)bfcClickSet();else bfcDots();drawBfc();});}
+function closeBfc(done){if(T.run)stopT();T.beats=TB.beats;T.flat=false;beatBox();bfcClickLbl();if(done){store("bfcDay",TD);store("bfcFret",BF.fret);touchDay({bfc:BF.fret});}
   $("#bfcSheet").hidden=true;setWhere(WHERE);showRoom(PLACES[WHERE].includes("neck")?"neck":PLACES[WHERE][0]);}
 $("#bfcMinus").onclick=()=>{BF.fret=Math.max(1,BF.fret-1);drawBfc();};$("#bfcPlus").onclick=()=>{BF.fret=Math.min(12,BF.fret+1);drawBfc();};
 $("#bfcDone").onclick=()=>closeBfc(true);$("#bfcSkip").onclick=()=>closeBfc(false);
 /* my click here: one click per pick, an accent when the next finger lands (picks per note sets the beats); Accent off makes every click the same */
 const TB={beats:T.beats};BF.acc=load("bfcAcc",true);
-function bfcClickSet(){const r=T.run;if(r)stopT();T.beats=BF.picks;T.flat=!BF.acc;beatBox();if(r)startT();}
-function bfcClickLbl(){$("#bfcClick").textContent=T.run?"Stop · "+T.bpm+" bpm":"My click · "+T.bpm+" bpm";$("#bfcAcc").textContent=BF.acc?"Accent on":"Accent off";$("#bfcAcc").classList.toggle("on",BF.acc);}
-$("#bfcClick").onclick=()=>{if(T.run)stopT();else{bfcClickSet();startT();}bfcClickLbl();};
+function bfcDots(){const b=$("#bfcBeats");b.innerHTML="";for(let i=0;i<BF.picks;i++){const d=document.createElement("span");d.className="bbeat"+(i===0&&BF.acc?" one":"");d.textContent=i+1;b.appendChild(d);}}
+function bfcClickSet(){const r=T.run;if(r)stopT();T.beats=BF.picks;T.flat=!BF.acc;beatBox();bfcDots();if(r)startT();}
+function bfcClickLbl(){$("#bfcBpm").textContent=T.bpm+" bpm";$("#bfcGo").textContent=T.run?"Stop":"Start";$("#bfcGo").classList.toggle("run",T.run);$("#bfcAcc").textContent=BF.acc?"Accent on":"Accent off";$("#bfcAcc").classList.toggle("on",BF.acc);}
+function bfcWhere(){$("#bfcWname").textContent=PLACE_NAME[WHERE];$("#bfcClickBox").style.display=WHERE==="class"?"none":"";if(WHERE==="class"&&T.run)stopT();bfcClickLbl();}
+$("#bfcGo").onclick=()=>{if(T.run)stopT();else{bfcClickSet();startT();}bfcClickLbl();};
+$("#bfcWhere").onclick=()=>{const k=Object.keys(PLACES),r=T.run;WHERE=k[(k.indexOf(WHERE)+1)%k.length];store("where",WHERE);$("#wname").textContent=PLACE_NAME[WHERE];bfcWhere();};
 $("#bfcSlow").onclick=()=>{setBpm(T.bpm-5);bfcClickLbl();};$("#bfcFast").onclick=()=>{setBpm(T.bpm+5);bfcClickLbl();};
-$("#bfcAcc").onclick=()=>{BF.acc=!BF.acc;store("bfcAcc",BF.acc);T.flat=!BF.acc;bfcClickLbl();};
-$("#bfcClickBox").style.display=PLACES[WHERE].includes("time")?"":"none";bfcClickLbl();
+$("#bfcAcc").onclick=()=>{BF.acc=!BF.acc;store("bfcAcc",BF.acc);T.flat=!BF.acc;bfcDots();bfcClickLbl();};
+bfcWhere();bfcDots();
 $("#bfcSheet").hidden=false;drawBfc();
 $("#where").onclick=()=>{const k=Object.keys(PLACES);setWhere(k[(k.indexOf(WHERE)+1)%k.length]);};
 /* test copy: no service worker */
