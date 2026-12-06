@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>My guitar app · 12-06-26b</title>
+<title>My guitar app · 12-06-26c</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -25,7 +25,7 @@
   --paper:#F5F3EE;--panel:#FAFBFB;--ink:#1D2421;--muted:#56635D;--line:#C9D1CB;
   --navy:#1F3864;--cue:#B4532A;--cue-small:#A34A25;--chip:#E6E9E6;--chip-on:#1F3864;--chip-on-ink:#fff;
   --board:#4b2d22;--fret:#cfc8b8;--string:#e3dccd;--inlay:#d9cdb0;
-  --root:#d4433a;--on-cue:#fff;--other:#76837D;--other-ink:#fff;--third:#e3a233;--fifth:#3d7cc4;--seventh:#8657c0;--quiet:#B3BCB7;--quiet-ink:#1D2421;--fname:rgba(227,220,205,.62);
+  --root:#d4433a;--on-cue:#fff;--other:#76837D;--other-ink:#fff;--third:#e3a233;--fifth:#3d7cc4;--seventh:#8657c0;--quiet:#B3BCB7;--quiet-ink:#1D2421;--fname:rgba(240,234,220,.9);
   --head:"HS Head","Barlow Condensed",-apple-system,sans-serif;
   --body:"HS Body","Source Sans 3",-apple-system,sans-serif;
   --mono:"HS Mono","IBM Plex Mono",ui-monospace,monospace;
@@ -97,7 +97,9 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .ckey,.nfrow,.tuning,.tunff{flex:none}
 #ckey{min-height:79px;box-sizing:content-box}
 #nfRow{min-height:50px}
-#words{min-height:calc(246px*var(--w))}
+#words{min-height:calc(170px*var(--w));gap:4px 24px;padding-top:8px}
+#words .ex .num{font-size:calc(21px*var(--w))}#words .ex .name{font-size:calc(27px*var(--w))}#words .ex .dose{font-size:calc(18px*var(--w))}
+#words .cue{font-size:calc(28px*var(--w))}#words .lbl{font-size:calc(17px*var(--w));margin-bottom:3px}#words .txt{font-size:calc(21px*var(--w));line-height:1.25}
 .beats.eight{gap:14px}.beats.eight .beat{width:74px;height:74px;font-size:36px}
 #mdots.eight{display:grid;grid-template-columns:repeat(4,17px);gap:4px 5px}#mdots.eight .mdot{width:17px;height:17px}
 .songcard .srig{font:600 26px/1.25 var(--body);color:var(--ink);margin-top:10px}.songcard .srig b{font:700 20px/1 var(--head);color:var(--cue-small);letter-spacing:.04em;margin-right:8px}
@@ -476,7 +478,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-06-26b</span></div>
+    <div class="foot"><span>My guitar app · 12-06-26c</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -487,7 +489,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-06-26b</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-06-26c</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -544,7 +546,7 @@ function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.set
 function label(n){return P[n%12];}
 /* every fret named, quietly, flats for the in-between notes */
 const FNAME=["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"];
-function fretName2(svg,x,y,m,R,dim){const t=el("text",{x,y:y+R*0.22,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":600,"font-size":Math.round(R*0.7),fill:"var(--fname)",stroke:"var(--board)","stroke-width":5,"paint-order":"stroke",opacity:dim?.35:1,"class":"fname","pointer-events":"none"},svg);t.innerHTML=sharpSplit(FNAME[m%12]);}
+function fretName2(svg,x,y,m,R,dim){const t=el("text",{x,y:y+R*0.22,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":700,"font-size":Math.round(R*0.78),fill:"var(--fname)",stroke:"var(--board)","stroke-width":9,"paint-order":"stroke",opacity:dim?.35:1,"class":"fname","pointer-events":"none"},svg);t.innerHTML=sharpSplit(FNAME[m%12]);}
 function sharpSplit(name){return name.length>1?name[0]+'<tspan class="sh" font-family="-apple-system,Helvetica Neue,sans-serif">'+name.slice(1)+'</tspan>':name;}
 
 /* sound: a short plucked string (Karplus-Strong) */
@@ -701,7 +703,7 @@ function draw(){
 var NKP={cells:[],shapes:[],pairs:[],geo:null},NFREADY=false;
 /* the words band follows the view: N1 for my notes, S1 in my Scale view */
 var N1WORDS=null;
-const S1WORDS='<div class="ex"><span class="num">S1</span><span class="name">My scale, one position</span><span class="dose">3 min · low root to the top and back · then ▶</span></div>'+
+const S1WORDS='<div class="ex"><span class="num">S1</span><span class="name">My scale, one position</span><span class="dose">3 min · red root up to the top, back down · then ▶ to the next position</span></div>'+
  '<div class="cue">Land on red, say the letter.</div>'+
  '<div><div class="lbl">Feel</div><div class="txt">One finger per fret, my index at the position\'s fret. My fingertip lands just behind the fret as I pick: hands together.</div></div>'+
  '<div><div class="lbl">Feedback</div><div class="txt">Every red note sounds like home. Each note rings clean and even, no buzz.</div></div>';
