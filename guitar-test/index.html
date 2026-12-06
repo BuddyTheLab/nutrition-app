@@ -502,14 +502,22 @@ function lowMidi(){return (S.std&&S.inst==="guitar"?TUN.std:INST[S.inst]).midi[0
 function boxKey(p){return (lowMidi()+p)%12;}
 function boxFor(n){const f=((n-lowMidi())%12+12)%12;return f===0?12:f;}
 /* Dan's pentatonic boxes: from a scale note on the 6th string, the next twelve scale notes, two on every string */
-function isPent(){return (S.scale==="maj"||S.scale==="min")&&S.inst==="guitar";}
+function isPent(){return S.inst==="guitar"&&!!SCALES[S.scale];} /* all four scales use Dan's positions: pentatonic boxes, and CAGED for major and natural minor */
+const CAGED_BASE={major:"maj",natmin:"min"};
 function curMidi(){return (S.std?TUN.std:INST.guitar).midi;}
-function scaleIvs(){return Object.keys(SCALES[S.scale].roles).map(Number).sort((a,b)=>a-b);}
-function boxesFor(midi,note){const ivs=scaleIvs(),inS=m=>ivs.includes(((m-note)%12+12)%12),out=[];
+function scaleIvs(sc){return Object.keys(SCALES[sc||S.scale].roles).map(Number).sort((a,b)=>a-b);}
+function boxesFor(midi,note){const base=CAGED_BASE[S.scale];if(!base)return pentBoxes(midi,note,S.scale);
+  const full=scaleIvs(),inF=m=>full.includes(((m-note)%12+12)%12);
+  return pentBoxes(midi,note,base).map(b=>{const ps=b.cells.map(([st,k])=>({st,k,m:midi[st]+k})).sort((x,y)=>x.m-y.m),cells=[];
+    for(let q=0;q<ps.length;q++){cells.push([ps[q].st,ps[q].k]);if(q===ps.length-1)break;
+      for(let m=ps[q].m+1;m<ps[q+1].m;m++){if(!inF(m))continue;const fa=m-midi[ps[q].st],fb=m-midi[ps[q+1].st];
+        cells.push(fa<=b.max||fb<b.min-1||fb<0?[ps[q].st,fa]:[ps[q+1].st,fb]);}}
+    const ks=cells.map(c=>c[1]);return {j:b.j,min:b.min,lo:Math.min(...ks),max:Math.max(...ks),cells,set:new Set(cells.map(c=>c[0]+","+c[1]))};});}
+function pentBoxes(midi,note,sc){const ivs=scaleIvs(sc),inS=m=>ivs.includes(((m-note)%12+12)%12),out=[];
   for(let f0=0;f0<=15;f0++){const m0=midi[0]+f0;if(!inS(m0))continue;const cells=[[0,f0]];let m=m0,ok=true;
     for(let st=0;st<6&&ok;st++)for(let n=st===0?1:0;n<2;n++){m++;while(!inS(m))m++;const k=m-midi[st];if(k<0||k>17){ok=false;break;}cells.push([st,k]);}
     if(!ok)continue;const ks=cells.map(c=>c[1]),min=Math.min(...ks),max=Math.max(...ks);if(max>15||min>12)continue;
-    out.push({j:ivs.indexOf(((m0-note)%12+12)%12),min,max,cells,set:new Set(cells.map(c=>c[0]+","+c[1]))});}
+    out.push({j:ivs.indexOf(((m0-note)%12+12)%12),min,lo:min,max,cells,set:new Set(cells.map(c=>c[0]+","+c[1]))});}
   return out.sort((a,b)=>a.min-b.min);}
 function boxAt(midi,note,pos){const L=boxesFor(midi,note);if(!L.length)return null;
   return L.reduce((b,x)=>Math.abs(x.min-pos)<Math.abs(b.min-pos)?x:b,L[0]);}
@@ -619,7 +627,7 @@ function draw(){
     el("rect",{x:cx-9,y:bTop-10,width:18,height:bH+20,rx:9,fill:"#8a949a",stroke:"#5c656b","stroke-width":2},svg);
     const ct=el("text",{x:cx,y:bTop-14,"text-anchor":"middle","font-family":"'HS Head','Barlow Condensed',sans-serif","font-size":26,"font-weight":700,fill:"var(--cue)"},svg);ct.textContent="Capo "+CAP;}
   if(F>12)el("circle",{cx:mx(15),cy:mid,r:13,fill:"var(--inlay)",opacity:.55},svg);
-  if(S.view==="scale"&&S.pos>=0){const lo=BOX?BOX.min:S.pos,hi=BOX?BOX.max:(S.pos===0?3:S.pos+3),a=lo===0?nutX-90:fx(lo-1),b=fx(Math.min(F,Math.max(hi,lo===0?1:hi)));
+  if(S.view==="scale"&&S.pos>=0){const lo=BOX?BOX.lo:S.pos,hi=BOX?BOX.max:(S.pos===0?3:S.pos+3),a=lo===0?nutX-90:fx(lo-1),b=fx(Math.min(F,Math.max(hi,lo===0?1:hi)));
     el("rect",{x:a,y:bTop-6,width:b-a,height:bH+12,rx:10,fill:"none",stroke:"var(--cue)","stroke-width":5},svg);}
   for(let k=0;k<=F;k++){const t=el("text",{x:mx(k),y:H-12,"text-anchor":"middle","font-family":FRETS==="roman"?"'HS Head','Barlow Condensed',sans-serif":"'HS Mono','IBM Plex Mono',monospace","font-size":FRETS==="roman"?31:30,"font-weight":600,fill:[0,3,5,7,9,12,15].includes(k)?"var(--ink)":"var(--muted)"},svg);t.textContent=fretName(k);}
   /* my Power view: root on the 6th and 5th strings, the 5th and the octave on the next two strings, each shape boxed */
