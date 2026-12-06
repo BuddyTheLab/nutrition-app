@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-05-26 · test a · not my log</title>
+<title>My guitar app · 12-05-26 · test b · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -382,7 +382,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-05-26 · test a · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-05-26 · test b · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -393,7 +393,7 @@ const INST={
 };
 const S={inst:"guitar",view:"one",note:0,frets:12,capo:0};
 /* my Scale view: minor and major pentatonic, any key, whole neck or Position 0 to 12 (index finger at that fret) */
-S.scale=load("scale","maj");S.pos=load("pos",-1);
+S.scale=load("scale","maj");S.pos=load("pos",-1);S.std=load("scalestd",false);
 const SCALES={maj:{name:"major pentatonic",md:"maj",roles:{0:"root",2:"other",4:"third",7:"fifth",9:"other"},steps:{0:0,2:1,4:2,7:4,9:5},deg:{0:"1",2:"2",4:"3",7:"5",9:"6"}},
   min:{name:"minor pentatonic",md:"min",roles:{0:"root",3:"third",5:"other",7:"fifth",10:"seventh"},steps:{0:0,3:2,5:3,7:4,10:6},deg:{0:"1",3:"♭3",5:"4",7:"5",10:"♭7"}}};
 function inPos(k){return S.pos<0||(S.pos===0?k<=3:(k>=S.pos&&k<=S.pos+3));}
@@ -440,6 +440,7 @@ function scaleKey(box){const s=SCALES[S.scale],ivs=Object.keys(s.roles).map(Numb
   const posTxt=S.pos<0?"Whole neck":"Position "+S.pos;
   box.innerHTML='<span class="cn">'+rootName(S.note,s.md)+" "+s.name+'</span>'+ivs.map(iv=>'<span><i style="background:var(--'+s.roles[iv]+')"></i>'+spellScale(S.note,S.scale,iv)+'</span>').join("")+
    '<span class="sbar"><button data-sc="maj"'+(S.scale==="maj"?' class="on"':"")+'>Major</button><button data-sc="min"'+(S.scale==="min"?' class="on"':"")+'>Minor</button><span class="gap"></span>'+
+   (S.inst==="guitar"&&(INST.guitar.name!=="Standard"||S.capo)?'<button data-std="1"'+(S.std?' class="on"':"")+'>Standard</button><span class="gap"></span>':"")+
    '<button data-pos="-">◀</button><span class="pos">'+posTxt+'</span><button data-pos="+">▶</button><button data-pos="all"'+(S.pos<0?' class="on"':"")+'>Whole neck</button></span>';}
 function chordKey(){const box=$("#ckey");if(!box)return;const md=chordMode(),RO=rolesFor(md);
   if(S.view==="scale"){scaleKey(box);return;}
@@ -447,9 +448,10 @@ function chordKey(){const box=$("#ckey");if(!box)return;const md=chordMode(),RO=
   const nm={root:"root",third:"3rd",fifth:"5th",seventh:"7th"};
   box.innerHTML='<span class="cn">'+rootName(S.note,md)+(md==="min"?"m7":"7")+'</span>'+Object.keys(RO).map(iv=>'<span><i style="background:var(--'+RO[iv]+')"></i>'+spell(S.note,md,+iv)+' '+nm[RO[iv]]+'</span>').join("");}
 function draw(){
-  const I=INST[S.inst],strings=I.midi.length,F=(S.view==="scale"&&S.pos>9)?15:S.frets;
+  const STD=S.view==="scale"&&S.std&&S.inst==="guitar",I=STD?{midi:TUN.std.midi}:INST[S.inst],CAP=STD?0:S.capo,strings=I.midi.length,F=(S.view==="scale"&&S.pos>9)?15:S.frets;
+  if(S.inst==="guitar"){const tb=STD?TUN.std:INST.guitar;$("#tname").textContent=tb.name;$("#tnotes").textContent=tb.notes;}
   const svg=$("#neck");svg.innerHTML="";READY=[];
-  const W=1320,top=S.capo?62:30,bot=56,nutX=104,endX=W-14;
+  const W=1320,top=CAP?62:30,bot=56,nutX=104,endX=W-14;
   // the neck grows to the height the screen gives it (strings spread up to a natural limit)
   const ratio=(svg.clientHeight||600)/(svg.clientWidth||1300);
   const maxSp=S.inst==="uke"?124:104;
@@ -470,10 +472,10 @@ function draw(){
   el("rect",{x:nutX-7,y:bTop,width:9,height:bH,fill:"var(--string)"},svg);
   for(let i=0;i<strings;i++){const w=S.inst==="uke"?2.6:(1.6+(strings-1-i)*0.55);
     el("line",{x1:nutX,x2:endX,y1:sy(i),y2:sy(i),stroke:"var(--string)","stroke-width":w},svg);}
-  if(S.capo){const cx=fx(S.capo)-12;
+  if(CAP){const cx=fx(CAP)-12;
     el("rect",{x:nutX,y:bTop,width:cx-nutX,height:bH,fill:"var(--paper)",opacity:.55},svg);
     el("rect",{x:cx-9,y:bTop-10,width:18,height:bH+20,rx:9,fill:"#8a949a",stroke:"#5c656b","stroke-width":2},svg);
-    const ct=el("text",{x:cx,y:bTop-14,"text-anchor":"middle","font-family":"'HS Head','Barlow Condensed',sans-serif","font-size":26,"font-weight":700,fill:"var(--cue)"},svg);ct.textContent="Capo "+S.capo;}
+    const ct=el("text",{x:cx,y:bTop-14,"text-anchor":"middle","font-family":"'HS Head','Barlow Condensed',sans-serif","font-size":26,"font-weight":700,fill:"var(--cue)"},svg);ct.textContent="Capo "+CAP;}
   if(F>12)el("circle",{cx:mx(15),cy:mid,r:13,fill:"var(--inlay)",opacity:.55},svg);
   if(S.view==="scale"&&S.pos>=0){const a=S.pos===0?nutX-90:fx(S.pos-1),b=S.pos===0?fx(3):fx(Math.min(F,S.pos+3));
     el("rect",{x:a,y:bTop-6,width:b-a,height:bH+12,rx:10,fill:"none",stroke:"var(--cue)","stroke-width":5},svg);}
@@ -486,7 +488,7 @@ function draw(){
       if(!show){
         if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);t.innerHTML=sharpSplit(label(m));}
         continue;}
-      const g=el("g",{style:"cursor:pointer",opacity:S.capo&&k<S.capo?.35:1},svg);
+      const g=el("g",{style:"cursor:pointer",opacity:CAP&&k<CAP?.35:1},svg);
       el("circle",{cx:mx(k),cy:sy(i),r:R,fill:role?"var(--"+role+")":"var(--panel)",stroke:role?"#fff":"var(--line)","stroke-width":role?3:2,"data-role":role||""},g);
       const t=el("text",{x:mx(k),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":700,"font-size":FS,fill:role==="third"?"#1D2421":role==="other"?"var(--other-ink)":role?"#fff":"var(--ink)"},g);
       t.innerHTML=sharpSplit(SC?spellScale(S.note,S.scale,iv):role?spell(S.note,md,iv):label(m));
@@ -505,6 +507,7 @@ const S1WORDS='<div class="ex"><span class="num">S1</span><span class="name">My 
 function neckWords(){const w=$("#words");if(!w)return;if(N1WORDS===null)N1WORDS=w.innerHTML;const want=S.view==="scale"?S1WORDS:N1WORDS;if(w.innerHTML!==want)w.innerHTML=want;}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#ckey .sbar button");if(!b)return;
   if(b.dataset.sc){S.scale=b.dataset.sc;store("scale",S.scale);}
+  else if(b.dataset.std){S.std=!S.std;store("scalestd",S.std);}
   else if(b.dataset.pos==="all"){S.pos=-1;}
   else if(b.dataset.pos==="+"){S.pos=S.pos<0?0:Math.min(12,S.pos+1);}
   else if(b.dataset.pos==="-"){S.pos=S.pos<0?12:Math.max(0,S.pos-1);}
@@ -726,8 +729,8 @@ function chipSet(id,items,val,onPick){const box=$(id);box.innerHTML="";items.for
 function tunChips(){if(F.inst==="uke"){chipSet("#fTun",[["uke","Tenor uke · G C E A"]],"uke",()=>{});return;}
   const st=STYLES[F.style];if(!st.tun.includes(F.tun))F.tun=st.tun[0];
   chipSet("#fTun",st.tun.map(k=>[k,TUN[k].name]),F.tun,v=>F.tun=v);}
-function openSheet(){
-  F=SONG?Object.assign({inst:"guitar",capo:0},SONG):{title:"",artist:"",style:"bg",key:7,mode:"maj",tun:"std",inst:"guitar",capo:0,url:"",fs:"",hard:""};
+function openSheet(){ /* opens blank, ready to type or search; my current song is first in Recent songs */
+  F={title:"",artist:"",style:SONG&&SONG.style||"bg",key:7,mode:"maj",tun:"std",inst:SONG&&SONG.inst||"guitar",capo:0,url:"",fs:"",hard:""};
   fillSheet();}
 function fillSheet(){
   $("#fTitle").value=F.title;$("#fArtist").value=F.artist||"";$("#fUrl").value=F.url||"";$("#fFs").value=F.fs||"";
@@ -738,8 +741,11 @@ function fillSheet(){
   document.querySelectorAll("#fInst button").forEach(b=>{b.classList.toggle("on",b.dataset.v===F.inst);b.onclick=()=>{F.inst=b.dataset.v;document.querySelectorAll("#fInst button").forEach(x=>x.classList.toggle("on",x===b));tunChips();};});
   chipSet("#fCapo",[0,1,2,3,4,5,6,7].map(n=>[n,n?String(n):"None"]),F.capo,v=>F.capo=+v);
   const r=$("#fRecent");r.innerHTML="";
-  if(!RECENT.length)r.innerHTML='<div class="txt" style="color:var(--muted)">My last songs show here.</div>';
-  RECENT.forEach(x=>{const b=document.createElement("button");b.textContent=x.title+(x.artist?" · "+x.artist:"");b.onclick=()=>{SONG=Object.assign({},x);finishSong();};r.appendChild(b);});
+  if(!RECENT.length&&!SONG)r.innerHTML='<div class="txt" style="color:var(--muted)">My last songs show here.</div>';
+  const cur=SONG&&SONG.title,list=SONG?[SONG].concat(RECENT.filter(x=>x.title!==cur)):RECENT;
+  list.forEach(x=>{const b=document.createElement("button");const isCur=x.title===cur;
+    b.textContent=x.title+(x.artist?" · "+x.artist:"")+(isCur?" · now · edit":"");
+    b.onclick=isCur?()=>{F=Object.assign({inst:"guitar",capo:0},SONG);fillSheet();}:()=>{SONG=Object.assign({},x);finishSong();};r.appendChild(b);});
   $("#fNeed").hidden=true;findHref();$("#songSheet").hidden=false;}
 function finishSong(){store("song",SONG);touchDay({song:SONG.title,artist:SONG.artist||""});
   RECENT=[SONG].concat(RECENT.filter(x=>x.title!==SONG.title)).slice(0,5);store("recent",RECENT);
