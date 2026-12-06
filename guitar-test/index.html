@@ -88,7 +88,9 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .ckey .kch{flex-basis:100%;display:flex;gap:18px;align-items:baseline;font:700 25px/1 var(--head);color:var(--navy)}
 .ckey .kch b{font:700 18px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small);margin-right:4px}
 .ckey .kch small{font:600 17px/1 var(--head);color:var(--muted);margin-right:5px}.ckey .kch .home{color:var(--root)}
-.ckey.two{flex-wrap:wrap;row-gap:8px}.ckey.two .sbar{margin-left:0;flex-basis:100%}.ckey.two .sbar .grow{flex:1}
+.ckey.two{flex-direction:column;align-items:stretch;gap:8px}.ckey.two .sbar{margin-left:0}.ckey.two .sbar .grow{flex:1}
+.ckey .krow{display:flex;gap:22px;align-items:center}
+.ckey,.nfrow,.tuning,.tunff{flex:none}
 .beats.eight{gap:14px}.beats.eight .beat{width:74px;height:74px;font-size:36px}
 #mdots.eight{display:grid;grid-template-columns:repeat(4,17px);gap:4px 5px}#mdots.eight .mdot{width:17px;height:17px}
 .songcard .srig{font:600 26px/1.25 var(--body);color:var(--ink);margin-top:10px}.songcard .srig b{font:700 20px/1 var(--head);color:var(--cue-small);letter-spacing:.04em;margin-right:8px}
@@ -285,15 +287,15 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 /* Follow on Neck: one control row, the neck stays the centerpiece */
 .nfrow{flex:0 0 auto;gap:9px;padding:0 2px 6px;flex-wrap:nowrap}
 .nfrow[hidden],.nfrow [hidden]{display:none!important}
-.nfrow button{font-size:23px;min-height:48px;min-width:50px;padding:0 12px}
+.nfrow button{font:600 21px/1 var(--head);min-height:44px;min-width:50px;padding:0 13px;border-radius:10px}
 .nfrow .olbl{font-size:18px}
 .nfrow .pos{font-size:24px;min-width:118px}
-.nfrow .bbeats{gap:8px}.nfrow .bbeat{width:44px;height:44px;font-size:22px}
-.nfrow .bgo{min-width:128px;font-size:27px}
+.nfrow .bbeats{gap:8px}.nfrow .bbeat{width:40px;height:40px;font-size:20px}
+.nfrow .bgo{min-width:120px;font-size:24px;font-weight:700}
 .nfrow .nfhint{font:600 21px/1.2 var(--body);color:var(--muted)}
 .nfrow .nfper{font:700 22px/1 var(--head);color:var(--muted)}
 .nfrow .nfcm{display:flex;align-items:center;gap:9px}.nfrow .nfcm[hidden]{display:none}
-.nfrow .nfcm button{min-width:118px;font-size:26px;border-width:3px;background:var(--panel);color:var(--ink)}.nfrow .nfcm .clean{border-color:#3a8a5a}.nfrow .nfcm .messy{border-color:var(--cue)}
+.nfrow .nfcm button{min-width:110px;font-size:22px;border-width:3px;background:var(--panel);color:var(--ink)}.nfrow .nfcm .clean{border-color:#3a8a5a}.nfrow .nfcm .messy{border-color:var(--cue)}
 .nfrow .nfcm .sdot{width:20px;height:20px;margin:0 2px}
 .lfol{font:600 22px/1.3 var(--body);color:var(--ink);margin-top:8px}.lfol:empty{display:none}.lfol b{font:700 19px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small);margin-right:8px}
 #bfcSheet .foot{margin-top:auto}
@@ -596,9 +598,12 @@ function powerKey(box){box.classList.add("two");const md=chordMode(),r=rootName(
   if(S.pw==="3rds"||S.pw==="6ths"){const L=PAIRS[S.inst==="uke"?"uke":"guitar"][S.pw],cur=Math.min(S.pair[S.pw]||0,L.length-1);
     h+=L.map((x,n)=>'<button data-pair="'+n+'"'+(n===cur?' class="on"':"")+'>'+x[2]+'</button>').join("");}
   box.innerHTML=h+'</span>';}
+/* one row per line, so no browser has to work out where the line wraps */
+function krows(box){const r=document.createElement("div");r.className="krow";
+  [...box.childNodes].forEach(n=>{if(!(n.classList&&(n.classList.contains("kch")||n.classList.contains("sbar"))))r.appendChild(n);});box.insertBefore(r,box.firstChild);}
 function chordKey(){const box=$("#ckey");if(!box)return;const md=chordMode(),RO=rolesFor(md);box.classList.remove("two");
-  if(S.view==="scale"){scaleKey(box);return;}
-  if(S.view==="power"){powerKey(box);return;}
+  if(S.view==="scale"){scaleKey(box);krows(box);return;}
+  if(S.view==="power"){powerKey(box);krows(box);return;}
   if(S.view==="one"){box.innerHTML="";return;}
   const nm={root:"root",third:"3rd",fifth:"5th",seventh:"7th"};
   box.innerHTML='<span class="cn">'+rootName(S.note,md)+(md==="min"?"m7":"7")+'</span>'+Object.keys(RO).map(iv=>'<span><i style="background:var(--'+RO[iv]+')"></i>'+spell(S.note,md,+iv)+' '+nm[RO[iv]]+'</span>').join("");}
