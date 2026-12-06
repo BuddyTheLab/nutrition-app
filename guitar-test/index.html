@@ -496,11 +496,25 @@ function scaleRole(iv){const r=SCALES[S.scale].roles[iv];return r===undefined?nu
 const FRETS="num",ROMAN=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"];
 function fretName(k){return FRETS==="roman"?ROMAN[k]:String(k);}
 function inBox(k){return S.pos===0?k<=3:(k>=S.pos&&k<=S.pos+3);}
-function inPos(k){return S.pos<0||S.move||inBox(k);}
+function inPos(k,i){return S.pos<0||boxMoving()||inBoxC(i,k);}
 /* Move my box: the key is the 6th-string note under my index finger */
 function lowMidi(){return (S.std&&S.inst==="guitar"?TUN.std:INST[S.inst]).midi[0];}
 function boxKey(p){return (lowMidi()+p)%12;}
 function boxFor(n){const f=((n-lowMidi())%12+12)%12;return f===0?12:f;}
+/* Dan's pentatonic boxes: from a scale note on the 6th string, the next twelve scale notes, two on every string */
+function isPent(){return (S.scale==="maj"||S.scale==="min")&&S.inst==="guitar";}
+function curMidi(){return (S.std?TUN.std:INST.guitar).midi;}
+function scaleIvs(){return Object.keys(SCALES[S.scale].roles).map(Number).sort((a,b)=>a-b);}
+function boxesFor(midi,note){const ivs=scaleIvs(),inS=m=>ivs.includes(((m-note)%12+12)%12),out=[];
+  for(let f0=0;f0<=15;f0++){const m0=midi[0]+f0;if(!inS(m0))continue;const cells=[[0,f0]];let m=m0,ok=true;
+    for(let st=0;st<6&&ok;st++)for(let n=st===0?1:0;n<2;n++){m++;while(!inS(m))m++;const k=m-midi[st];if(k<0||k>17){ok=false;break;}cells.push([st,k]);}
+    if(!ok)continue;const ks=cells.map(c=>c[1]),min=Math.min(...ks),max=Math.max(...ks);if(max>15||min>12)continue;
+    out.push({j:ivs.indexOf(((m0-note)%12+12)%12),min,max,cells,set:new Set(cells.map(c=>c[0]+","+c[1]))});}
+  return out.sort((a,b)=>a.min-b.min);}
+function boxAt(midi,note,pos){const L=boxesFor(midi,note);if(!L.length)return null;
+  return L.reduce((b,x)=>Math.abs(x.min-pos)<Math.abs(b.min-pos)?x:b,L[0]);}
+var BOX=null;
+function inBoxC(i,k){return BOX?BOX.set.has(i+","+k):inBox(k);}
 function boxMoving(){return S.view==="scale"&&S.move&&S.inst==="guitar"&&S.pos>=0;}
 const $=s=>document.querySelector(s);
 const NS="http://www.w3.org/2000/svg";
@@ -573,7 +587,9 @@ function chordKey(){const box=$("#ckey");if(!box)return;const md=chordMode(),RO=
   const nm={root:"root",third:"3rd",fifth:"5th",seventh:"7th"};
   box.innerHTML='<span class="cn">'+rootName(S.note,md)+(md==="min"?"m7":"7")+'</span>'+Object.keys(RO).map(iv=>'<span><i style="background:var(--'+RO[iv]+')"></i>'+spell(S.note,md,+iv)+' '+nm[RO[iv]]+'</span>').join("");}
 function draw(){
-  const STD=S.view==="scale"&&S.std&&S.inst==="guitar",I=STD?{midi:TUN.std.midi}:INST[S.inst],CAP=STD?0:S.capo,strings=I.midi.length,F=(S.view==="scale"&&(S.pos>9||boxMoving()))?15:S.frets;
+  const STD=S.view==="scale"&&S.std&&S.inst==="guitar",I=STD?{midi:TUN.std.midi}:INST[S.inst],CAP=STD?0:S.capo,strings=I.midi.length;
+  BOX=null;if(S.view==="scale"&&S.pos>=0&&isPent()){BOX=boxAt(I.midi,S.note,S.pos);if(BOX&&BOX.min!==S.pos){S.pos=BOX.min;store("pos",S.pos);}}
+  const F=(S.view==="scale"&&(S.pos>9||boxMoving()||(BOX&&BOX.max>12)))?15:S.frets;
   if(S.inst==="guitar"){const tb=STD?TUN.std:INST.guitar;$("#tname").textContent=tb.name;$("#tnotes").textContent=tb.notes;}
   const svg=$("#neck");svg.innerHTML="";READY=[];NKP={cells:[],shapes:[],pairs:[],geo:null};
   const W=1320,top=CAP?62:30,bot=72,nutX=104,endX=W-14;
@@ -603,7 +619,7 @@ function draw(){
     el("rect",{x:cx-9,y:bTop-10,width:18,height:bH+20,rx:9,fill:"#8a949a",stroke:"#5c656b","stroke-width":2},svg);
     const ct=el("text",{x:cx,y:bTop-14,"text-anchor":"middle","font-family":"'HS Head','Barlow Condensed',sans-serif","font-size":26,"font-weight":700,fill:"var(--cue)"},svg);ct.textContent="Capo "+CAP;}
   if(F>12)el("circle",{cx:mx(15),cy:mid,r:13,fill:"var(--inlay)",opacity:.55},svg);
-  if(S.view==="scale"&&S.pos>=0){const a=S.pos===0?nutX-90:fx(S.pos-1),b=S.pos===0?fx(3):fx(Math.min(F,S.pos+3));
+  if(S.view==="scale"&&S.pos>=0){const lo=BOX?BOX.min:S.pos,hi=BOX?BOX.max:(S.pos===0?3:S.pos+3),a=lo===0?nutX-90:fx(lo-1),b=fx(Math.min(F,Math.max(hi,lo===0?1:hi)));
     el("rect",{x:a,y:bTop-6,width:b-a,height:bH+12,rx:10,fill:"none",stroke:"var(--cue)","stroke-width":5},svg);}
   for(let k=0;k<=F;k++){const t=el("text",{x:mx(k),y:H-12,"text-anchor":"middle","font-family":FRETS==="roman"?"'HS Head','Barlow Condensed',sans-serif":"'HS Mono','IBM Plex Mono',monospace","font-size":FRETS==="roman"?31:30,"font-weight":600,fill:[0,3,5,7,9,12,15].includes(k)?"var(--ink)":"var(--muted)"},svg);t.textContent=fretName(k);}
   /* my Power view: root on the 6th and 5th strings, the 5th and the octave on the next two strings, each shape boxed */
@@ -631,15 +647,15 @@ function draw(){
         const t=el("text",{x:mx(k),y:sy(i)+fs*0.35,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":q?600:700,"font-size":fs,fill:q?"var(--quiet-ink)":r==="third"?"#1D2421":"#fff"},g);
         t.innerHTML=sharpSplit(DS?spellScale(S.note,chordMode()==="min"?"natmin":"major",(m%12-S.note+12)%12):r==="fifth"?spell(S.note,"maj",7):rootName(S.note,"maj"));
         g.addEventListener("touchstart",e=>{e.preventDefault();pluck(m);},{passive:false});g.addEventListener("mousedown",()=>pluck(m));READY.push(m);continue;}
-      const role=SC?(inPos(k)?scaleRole(iv):null):S.view==="one"?(isNote?"root":null):rolesFor(md)[iv];
+      const role=SC?(inPos(k,i)?scaleRole(iv):null):S.view==="one"?(isNote?"root":null):rolesFor(md)[iv];
       const natural=P[pc].length===1;
       const show=SC?!!role:S.view==="one"?isNote:S.view==="chord"?!!role:(natural||!!role);
       if(!show){
         if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP);
         if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);t.innerHTML=sharpSplit(label(m));}
         continue;}
-      if(!(CAP&&k<CAP)&&((S.view==="one"&&isNote)||(SC&&S.pos>=0&&inBox(k))))NKP.cells.push({c:[[i,k]],i,k,m,root:iv===0});
-      const g=el("g",{style:"cursor:pointer",opacity:CAP&&k<CAP?.35:(SC&&boxMoving()&&!inBox(k))?.45:1},svg);
+      if(!(CAP&&k<CAP)&&((S.view==="one"&&isNote)||(SC&&S.pos>=0&&inBoxC(i,k))))NKP.cells.push({c:[[i,k]],i,k,m,root:iv===0});
+      const g=el("g",{style:"cursor:pointer",opacity:CAP&&k<CAP?.35:(SC&&boxMoving()&&!inBoxC(i,k))?.45:1},svg);
       const q=role==="quiet",big=SC&&role&&!q,rr=q?R*0.82:big?R*1.06:R,fs=q?FS*0.85:FS;
       el("circle",{cx:mx(k),cy:sy(i),r:rr,fill:role?"var(--"+role+")":"var(--panel)",stroke:q?"none":role?"#fff":"var(--line)","stroke-width":q?0:big?4.5:role?3:2,"data-role":role||""},g);
       const t=el("text",{x:mx(k),y:sy(i)+fs*0.35,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":q?600:700,"font-size":fs,fill:role==="third"?"#1D2421":q?"var(--quiet-ink)":role==="other"?"var(--other-ink)":role?"#fff":"var(--ink)"},g);
@@ -676,6 +692,12 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   else if(b.dataset.pair!==undefined){S.pair[S.pw]=+b.dataset.pair;store("pair",S.pair);}
   else if(b.dataset.sc){S.scale=b.dataset.sc;store("scale",S.scale);}
   else if(b.dataset.std){S.std=!S.std;store("scalestd",S.std);}
+  else if(isPent()&&(b.dataset.move||b.dataset.pos==="+"||b.dataset.pos==="-")){const M=curMidi(),d=b.dataset.pos==="+"?1:b.dataset.pos==="-"?-1:0;
+    if(b.dataset.move){S.move=!S.move;store("scalemove",S.move);if(S.move&&S.pos<0){const L=boxesFor(M,S.note);S.pos=(L.find(x=>x.j===0&&x.min>=1)||L[0]).min;}}
+    else if(boxMoving()){const cur=boxAt(M,S.note,S.pos),nn=(S.note+d+12)%12,t=cur&&boxesFor(M,nn).find(x=>x.j===cur.j&&x.min===cur.min+d);
+      if(t){S.note=nn;S.pos=t.min;noteRow();if(NFREADY)NF.carry=true;}}
+    else{const L=boxesFor(M,S.note).map(x=>x.min);if(S.pos<0)S.pos=d>0?L[0]:L[L.length-1];
+      else{const n=d>0?L.find(x=>x>S.pos):L.filter(x=>x<S.pos).pop();if(n!==undefined)S.pos=n;}}}
   else if(b.dataset.move){S.move=!S.move;store("scalemove",S.move);if(S.move){if(S.pos<0)S.pos=boxFor(S.note);S.note=boxKey(S.pos);noteRow();}}
   else if(b.dataset.pos==="all"){S.pos=-1;S.move=false;store("scalemove",false);}
   else if(b.dataset.pos==="+"){S.pos=S.pos<0?0:Math.min(12,S.pos+1);if(boxMoving()){S.note=boxKey(S.pos);noteRow();if(NFREADY)NF.carry=true;}}
@@ -693,7 +715,11 @@ function noteRow(){
   nb.onclick=()=>pickNote(nx);box.appendChild(nb);
 }
 /* picking a note while my box moves takes the box to that note on the 6th string */
-function pickNote(n){S.note=n;if(boxMoving()){S.pos=boxFor(n);store("pos",S.pos);if(NFREADY)NF.carry=true;}noteRow();draw();}
+function pickNote(n){
+  if(boxMoving()&&isPent()){const M=curMidi(),cur=boxAt(M,S.note,S.pos),L=cur?boxesFor(M,n).filter(x=>x.j===cur.j):[];
+    if(L.length){S.pos=L.reduce((b,x)=>Math.abs(x.min-cur.min)<Math.abs(b.min-cur.min)?x:b,L[0]).min;store("pos",S.pos);if(NFREADY)NF.carry=true;}S.note=n;}
+  else{S.note=n;if(boxMoving()){S.pos=boxFor(n);store("pos",S.pos);if(NFREADY)NF.carry=true;}}
+  noteRow();draw();}
 function seg(id,key){document.querySelectorAll(id+" button").forEach(b=>b.onclick=()=>{
   S[key]=b.dataset[key==="inst"?"i":"v"];document.querySelectorAll(id+" button").forEach(x=>x.classList.toggle("on",x===b));
   if(key==="inst"){$("#tname").textContent=INST[S.inst].name;$("#tnotes").textContent=INST[S.inst].notes;}
