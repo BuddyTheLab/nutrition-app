@@ -1075,7 +1075,7 @@ function folStopped(){const o=FOL.owner;clearTimeout(FOL.endT);FOL.owner=null;FO
   if(typeof nfRender==="function"&&o==="neck"){nfPaint();nfRender();}}
 
 /* Follow on Neck: Scale at a Position, One note, Power 2 and 3, 3rds and 6ths. Clean or Messy after each trip sets my tempo */
-const NF={on:load("nfFol",true),picks:load("nfPicks",1),acc:load("nfAcc",true),wait:false,sig:"",lbl:"",path:[]};
+const NF={on:load("nfFol",true),picks:load("nfPicks",4),start:load("nfPicks",4),acc:load("nfAcc",true),wait:false,sig:"",lbl:"",path:[]};
 function nfShown(){return ROOM==="neck"&&PLACES[WHERE].includes("time")&&["one","scale","power"].includes(S.view);}
 function nfBar(){return S.view==="power"&&(S.pw==="2"||S.pw==="3");}
 function nfBeatsPer(){return nfBar()?TB.beats:NF.picks;}
@@ -1112,7 +1112,7 @@ function nfRender(){const row=$("#nfRow");if(!row)return;const shown=nfShown();r
   $("#nfHint").hidden=on;if(on&&nfBar()){$("#nfPerLbl").hidden=true;$("#nfPicks").hidden=true;}$("#nfPer").hidden=!(on&&nfBar());
   $("#nfCM").hidden=!(on&&NF.wait);if(on&&NF.wait)$("#nfBeats").hidden=true;
   $("#nfPicks").innerHTML=[4,3,2,1].map(n=>'<button data-n="'+n+'"'+(n===NF.picks?' class="on"':'')+'>'+n+'</button>').join("");
-  $("#nfPicks").querySelectorAll("button").forEach(x=>x.onclick=()=>{NF.picks=+x.dataset.n;store("nfPicks",NF.picks);if(run){stopT();nfStart();}else nfRender();});
+  $("#nfPicks").querySelectorAll("button").forEach(x=>x.onclick=()=>{NF.picks=NF.start=+x.dataset.n;store("nfPicks",NF.picks);NF.wait=false;if(run){stopT();nfStart();}else nfRender();});
   $("#nfStreak").innerHTML=[0,1,2].map(i=>'<span class="sdot'+(i<T.streak?" on":"")+'"></span>').join("");
   nfDots();$("#nfBpm").textContent=T.bpm+" bpm";
   $("#nfAcc").textContent=NF.acc?"Accent on":"Accent off";$("#nfAcc").classList.toggle("on",NF.acc);
@@ -1125,9 +1125,11 @@ $("#nfFol").onclick=()=>{NF.on=!NF.on;store("nfFol",NF.on);if(!NF.on&&FOL.owner=
 $("#nfAcc").onclick=()=>{NF.acc=!NF.acc;store("nfAcc",NF.acc);if(FOL.owner==="neck")T.flat=!NF.acc;nfRender();};
 $("#nfSlow").onclick=()=>{setBpm(T.bpm-5);nfRender();};$("#nfFast").onclick=()=>{setBpm(T.bpm+5);nfRender();};
 /* my Practice Card rule: three clean +5, messy back 10; clean runs land in my Log with what I followed */
-$("#nfClean").onclick=()=>{const D=days(),fol=Object.assign({},(D[TD]||{}).fol||{}),k=NF.lbl+"|"+T.bpm,was=T.bpm;fol[k]=(fol[k]||0)+1;touchDay({fol});
-  $("#clean").onclick();NF.wait=false;nfRender();toast(T.bpm>was?"Three clean: up to "+T.bpm+".":"Clean: "+T.streak+" of 3.");};
-$("#nfMessy").onclick=()=>{$("#messy").onclick();NF.wait=false;nfRender();toast("Back 10 to "+T.bpm+". Slow is clean.");};
+/* picks per note step down like W1: a clean trip moves me to the next count (4 3 2 1), a messy one goes again at that count; after 1, the round is done */
+$("#nfClean").onclick=()=>{const D=days(),fol=Object.assign({},(D[TD]||{}).fol||{}),k=NF.lbl+"|"+T.bpm,was=T.bpm,last=nfBar()||NF.picks<=1;fol[k]=(fol[k]||0)+1;touchDay({fol});
+  $("#clean").onclick();NF.wait=false;const up=T.bpm>was?"Three clean: up to "+T.bpm+". ":"Clean: "+T.streak+" of 3. ";
+  if(last){NF.picks=NF.start;nfRender();toast(up+(nfBar()?"":"4 3 2 1 done."));}else{NF.picks--;toast(up+"Now "+NF.picks+" per note.");nfStart();}};
+$("#nfMessy").onclick=()=>{$("#messy").onclick();NF.wait=false;toast("Back 10 to "+T.bpm+". Again at "+(nfBar()?"one per bar":NF.picks+" per note")+".");nfStart();};
 NFREADY=true;nfRender();
 
 bfcWhere();bfcDots();
