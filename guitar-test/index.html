@@ -454,7 +454,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
       <div><div class="bfch">Steps</div><ol>
         <li>My foot taps every note.</li>
         <li>Up: 6th string to 1st, fingers 1 2 3 4, each one stays down.</li>
-        <li>Down: 1st string to 6th, pinky first, 4 3 2 1.</li>
+        <li>Down: 1st string to 6th, all four fingers down, then lift 4 3 2 1.</li>
         <li>Down-up picking: 4 picks per note, then 3, 2, 1.</li></ol></div>
       <div><div class="bfch cue">Tap, pick, hold.</div>
         <div class="bfcff"><b>Feel</b>My foot and my pick land together; each finger stays down.</div>
@@ -1015,7 +1015,7 @@ applySong();renderPlay();showLastLine();
 window.addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);ROOM="neck";setWhere(WHERE);
 /* Breakfast of Champions: my first page every time I open my app; Done or Not now, then Neck (Play at Class) */
 const BF={fret:1,picks:load("bfcPicks",4),fol:load("bfcFol",true),step:-1};
-/* Dan's path: up 6th to 1st string, fingers 1 2 3 4; down 1st to 6th, pinky first 4 3 2 1 */
+/* Dan's path: up 6th to 1st string, fingers 1 2 3 4; down 1st to 6th, all four down, then lift 4 3 2 1 */
 const BPATH=(()=>{const a=[];for(let i=0;i<6;i++)for(let f=0;f<4;f++)a.push([i,f]);for(let i=5;i>=0;i--)for(let f=3;f>=0;f--)a.push([i,f]);return a;})();
 (function(){const day=Math.floor(new Date(TD+"T12:00:00").getTime()/864e5),last=load("bfcDay",""),lf=load("bfcFret",1);
   BF.fret=last===TD?lf:((day*5)%12)+1;if(last!==TD&&BF.fret===lf)BF.fret=lf%12+1;if(last!==TD)BF.picks=4;})();
