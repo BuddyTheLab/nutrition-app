@@ -24,7 +24,7 @@
   --paper:#F5F3EE;--panel:#FAFBFB;--ink:#1D2421;--muted:#56635D;--line:#C9D1CB;
   --navy:#1F3864;--cue:#B4532A;--cue-small:#A34A25;--chip:#E6E9E6;--chip-on:#1F3864;--chip-on-ink:#fff;
   --board:#4b2d22;--fret:#cfc8b8;--string:#e3dccd;--inlay:#d9cdb0;
-  --root:#d4433a;--on-cue:#fff;--other:#76837D;--other-ink:#fff;--third:#e3a233;--fifth:#3d7cc4;--seventh:#8657c0;--quiet:#B3BCB7;--quiet-ink:#1D2421;
+  --root:#d4433a;--on-cue:#fff;--other:#76837D;--other-ink:#fff;--third:#e3a233;--fifth:#3d7cc4;--seventh:#8657c0;--quiet:#B3BCB7;--quiet-ink:#1D2421;--fname:rgba(227,220,205,.62);
   --head:"HS Head","Barlow Condensed",-apple-system,sans-serif;
   --body:"HS Body","Source Sans 3",-apple-system,sans-serif;
   --mono:"HS Mono","IBM Plex Mono",ui-monospace,monospace;
@@ -506,6 +506,9 @@ const $=s=>document.querySelector(s);
 const NS="http://www.w3.org/2000/svg";
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
 function label(n){return P[n%12];}
+/* every fret named, quietly, flats for the in-between notes */
+const FNAME=["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"];
+function fretName2(svg,x,y,m,R,dim){const t=el("text",{x,y:y+R*0.22,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":600,"font-size":Math.round(R*0.7),fill:"var(--fname)",stroke:"var(--board)","stroke-width":5,"paint-order":"stroke",opacity:dim?.35:1,"class":"fname","pointer-events":"none"},svg);t.innerHTML=sharpSplit(FNAME[m%12]);}
 function sharpSplit(name){return name.length>1?name[0]+'<tspan class="sh" font-family="-apple-system,Helvetica Neue,sans-serif">'+name.slice(1)+'</tspan>':name;}
 
 /* sound: a short plucked string (Karplus-Strong) */
@@ -621,7 +624,7 @@ function draw(){
   for(let i=0;i<strings;i++){
     for(let k=0;k<=F;k++){
       const m=I.midi[i]+k,pc=m%12,isNote=pc===S.note,md=chordMode(),iv=(pc-S.note+12)%12,SC=S.view==="scale",PW=S.view==="power";
-      if(PW){const r=PWR[i+","+k];if(!r){if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);t.innerHTML=sharpSplit(label(m));}continue;}
+      if(PW){const r=PWR[i+","+k];if(!r){if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP);if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);t.innerHTML=sharpSplit(label(m));}continue;}
         const g=el("g",{style:"cursor:pointer",opacity:CAP&&k<CAP?.35:1},svg);
         const q=r==="quiet",rr=q?R*0.82:R,fs=q?FS*0.85:FS;
         el("circle",{cx:mx(k),cy:sy(i),r:rr,fill:"var(--"+r+")",stroke:q?"none":"#fff","stroke-width":q?0:4,"data-role":r},g);
@@ -632,6 +635,7 @@ function draw(){
       const natural=P[pc].length===1;
       const show=SC?!!role:S.view==="one"?isNote:S.view==="chord"?!!role:(natural||!!role);
       if(!show){
+        if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP);
         if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);t.innerHTML=sharpSplit(label(m));}
         continue;}
       if(!(CAP&&k<CAP)&&((S.view==="one"&&isNote)||(SC&&S.pos>=0&&inBox(k))))NKP.cells.push({c:[[i,k]],i,k,m,root:iv===0});
