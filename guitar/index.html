@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>My guitar app · 12-08-26</title>
+<title>My guitar app · 12-08-26b</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -311,6 +311,9 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .nfrow .nfcm .sdot{width:20px;height:20px;margin:0 2px}
 .lfol{font:600 22px/1.3 var(--body);color:var(--ink);margin-top:8px}.lfol:empty{display:none}.lfol b{font:700 19px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small);margin-right:8px}
 #bfcSheet .foot{margin-top:auto}
+/* Start hides the words at the bottom (W1: Steps, Feel, Feedback; Neck: my words band) and the neck takes the room; Stop brings them back */
+#app.min #words{display:none!important}
+#bfcSheet.min .bfcgrid{display:none!important}
 </style>
 </head>
 <body>
@@ -463,7 +466,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   <div id="bfcSheet" class="sheet" hidden>
     <div class="shead"><span class="wpick"><span class="olbl">Where I am</span><span class="seg" id="bfcPlace"><button data-w="home" class="on">Home</button><button data-w="class">Class</button></span></span><span class="num dnum">W1</span><span class="stitle2">Breakfast of Champions</span><span class="spacer"></span><button id="bfcSkip" class="sbtn">Not now</button><button id="bfcDone" class="sbtn on">Done</button></div>
     <div class="bfcsub">Dan's warm-up, before every practice · <b class="bfcway">up the strings 1 2 3 4, down 4 3 2 1</b></div>
-    <div class="bfcrow"><span class="olbl">Start fret</span><button id="bfcMinus">◀</button><span class="pos" id="bfcFret">1</span><button id="bfcPlus">▶</button><span class="gap" style="width:30px"></span><span class="olbl">Picks per note</span><span id="bfcPicks"></span></div>
+    <div class="bfcrow" id="bfcFretRow"><span class="olbl">Start fret</span><button id="bfcMinus">◀</button><span class="pos" id="bfcFret">1</span><button id="bfcPlus">▶</button><span class="gap" style="width:30px"></span><span class="olbl">Picks per note</span><span id="bfcPicks"></span></div>
     <div class="bfcrow" id="bfcClickBox"><span class="olbl">My click</span><span id="bfcBeats" class="bbeats"></span><span class="spacer"></span>
       <button id="bfcSlow">−5</button><span class="pos" id="bfcBpm">80</span><button id="bfcFast">+5</button><button id="bfcAcc">Accent on</button><button id="bfcFol">Follow on</button><button id="bfcGo" class="bgo">Start</button></div>
     <svg id="bfcNeck" preserveAspectRatio="xMidYMid meet" aria-label="Breakfast of Champions on the neck"></svg>
@@ -478,7 +481,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-08-26</span></div>
+    <div class="foot"><span>My guitar app · 12-08-26b</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -489,7 +492,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-08-26</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-08-26b</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -628,15 +631,15 @@ function draw(){
   const W=1320,top=CAP?62:30,bot=72,nutX=104,endX=W-14;
   // the neck grows to the height the screen gives it (strings spread up to a natural limit)
   const ratio=(svg.clientHeight||600)/(svg.clientWidth||1300);
-  const maxSp=S.inst==="uke"?124:104;
+  const MIN=$("#app").classList.contains("min"),maxSp=S.inst==="uke"?(MIN?140:124):(MIN?124:104);
   const sp=Math.max(58,Math.min(maxSp,(W*ratio-top-bot-24)/(strings-1)));
   const H=top+sp*(strings-1)+bot+24;
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
-  const R=S.inst==="uke"?Math.min(31,sp*0.36):Math.min(41,sp*0.47),FS=Math.round(R*0.95);
+  const R=S.inst==="uke"?Math.min(31,sp*0.36):Math.min(MIN?Math.min(48,(endX-nutX)/F*0.45):41,sp*0.47),FS=Math.round(R*0.95);
   const fx=k=>nutX+(endX-nutX)*k/F;
   const mx=k=>k===0?nutX-52:(fx(k-1)+fx(k))/2;
   const sy=i=>top+12+sp*(strings-1-i);  // high string on top, like tab
-  NKP.geo={mx,sy,R:S.inst==="uke"?Math.min(31,sp*0.36):Math.min(41,sp*0.47)};
+  NKP.geo={mx,sy,R:S.inst==="uke"?Math.min(31,sp*0.36):Math.min(MIN?Math.min(48,(endX-nutX)/F*0.45):41,sp*0.47)};
   const bTop=top+12-Math.min(30,R*0.8),bH=sp*(strings-1)+2*Math.min(30,R*0.8);
   el("rect",{x:nutX,y:bTop,width:endX-nutX,height:bH,rx:6,fill:"var(--board)",stroke:"var(--fret)","stroke-width":1.5},svg);
   const mid=top+12+sp*(strings-1)/2;
@@ -761,6 +764,7 @@ function seg(id,key){document.querySelectorAll(id+" button").forEach(b=>b.onclic
 /* fit: measure the real window height (Safari's bar), step the words down before the neck shrinks */
 function fit(){
   const app=$("#app");app.style.height=window.innerHeight+"px";$("#bfcSheet").style.height=window.innerHeight+"px";
+  if(typeof minApply==="function")minApply();if(MINB&&!$("#bfcSheet").hidden)drawBfc();
   const root=document.documentElement;
   // words step down (to 70%) before the neck gets less than its natural height
   if(ROOM!=="neck"){$("#size").textContent=window.innerWidth+"×"+window.innerHeight;return;}
@@ -782,7 +786,7 @@ function setWhere(w){WHERE=w;store("where",w);$("#wname").textContent=PLACE_NAME
   document.querySelectorAll(".room[data-r]").forEach(b=>b.classList.toggle("gone",!PLACES[w].includes(b.dataset.r)));
   if(!PLACES[w].includes("time")&&typeof T!=="undefined"&&T.run&&typeof stopT==="function")stopT();
   showRoom(PLACES[w].includes(ROOM)?ROOM:PLACES[w][0]);}
-function showRoom(r){if(!PLACES[WHERE].includes(r))r=PLACES[WHERE][0];if(r!=="neck"&&NFREADY&&FOL.owner==="neck"&&T.run)stopT();ROOM=r;store("room",r);
+function showRoom(r){if(!PLACES[WHERE].includes(r))r=PLACES[WHERE][0];if(r!=="neck")MINN=false;if(r!=="neck"&&NFREADY&&FOL.owner==="neck"&&T.run)stopT();ROOM=r;store("room",r);
   document.querySelectorAll(".room[data-r]").forEach(b=>b.classList.toggle("on",b.dataset.r===r));
   $("#neckRoom").hidden=r!=="neck";$("#timeRoom").hidden=r!=="time";$("#playRoom").hidden=r!=="play";
   $("#logRoom").hidden=r!=="log";if(r==="log")renderLog();
@@ -1099,9 +1103,11 @@ const BPATH=(()=>{const a=[];for(let i=0;i<6;i++)for(let f=0;f<4;f++)a.push([i,f
 function bfcState(i,f){if(!BF.fol||BF.step<0)return null;const [ci,cf]=BPATH[BF.step],up=BF.step<24;
   if(i===ci&&f===cf)return "now";if(i===ci&&(up?f<cf:f<=cf))return "held";return null;}
 function bfcPaint(){document.querySelectorAll("#bfcNeck [data-bfc]").forEach(c=>{const [i,f]=c.dataset.bfc.split(",").map(Number),st=bfcState(i,f);
-  c.setAttribute("fill",st==="now"?"var(--cue)":st==="held"?"var(--navy)":"var(--panel)");c.setAttribute("r",st==="now"?33:29);c.setAttribute("stroke-width",st==="now"?4:2);
+  c.setAttribute("fill",st==="now"?"var(--cue)":st==="held"?"var(--navy)":"var(--panel)");c.setAttribute("r",(st==="now"?33:29)*(BF.k||1));c.setAttribute("stroke-width",st==="now"?4:2);
   const t=document.querySelector('#bfcNeck [data-bfct="'+i+','+f+'"]');t.setAttribute("fill",st?"#fff":"var(--ink)");});}
-function drawBfc(){const svg=$("#bfcNeck");svg.innerHTML="";const I=INST.guitar,F=BF.fret>9?15:12,W=1320,strings=6,nutX=104,endX=W-14,top=30,sp=74,H=top+sp*5+104;
+function drawBfc(){const svg=$("#bfcNeck");svg.innerHTML="";const I=INST.guitar,F=BF.fret>9?15:12,W=1320,strings=6,nutX=104,endX=W-14,top=30;
+  /* Minimal: the neck takes the room the words gave up */
+  const sp=MINB?Math.max(74,Math.min(112,(W*(svg.clientHeight||600)/(svg.clientWidth||1300)-top-104)/5)):74,H=top+sp*5+104;BF.k=Math.min(sp/74,((endX-nutX)/F)*0.46/29);
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);const fx=k=>nutX+(endX-nutX)*k/F,mx=k=>k===0?nutX-52:(fx(k-1)+fx(k))/2,sy=i=>top+12+sp*(5-i);
   const bTop=top-6,bH=sp*5+36;el("rect",{x:nutX,y:bTop,width:endX-nutX,height:bH,rx:6,fill:"var(--board)",stroke:"var(--fret)","stroke-width":1.5},svg);
   for(let k=1;k<=F;k++)el("line",{x1:fx(k),x2:fx(k),y1:bTop,y2:bTop+bH,stroke:"var(--fret)","stroke-width":3.5},svg);
@@ -1110,14 +1116,14 @@ function drawBfc(){const svg=$("#bfcNeck");svg.innerHTML="";const I=INST.guitar,
   const a=fx(BF.fret-1),b=fx(BF.fret+3);el("rect",{x:a,y:bTop-6,width:b-a,height:bH+12,rx:10,fill:"none",stroke:"var(--cue)","stroke-width":5},svg);
   for(let i=0;i<strings;i++){const t=el("text",{x:mx(0),y:sy(i)+9,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":26,"font-weight":600,fill:"var(--ink)"},svg);t.textContent=P[I.midi[i]%12].replace("♯","#");
     for(let f=0;f<4;f++){const k=BF.fret+f,st=bfcState(i,f),fill=st==="now"?"var(--cue)":st==="held"?"var(--navy)":"var(--panel)",ink=st?"#fff":"var(--ink)";
-      el("circle",{cx:mx(k),cy:sy(i),r:st==="now"?33:29,fill,stroke:"#fff","stroke-width":st==="now"?4:2,"data-bfc":i+","+f},svg);
-      const n=el("text",{x:mx(k),y:sy(i)+11,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":33,"font-weight":600,fill:ink,"data-bfct":i+","+f},svg);n.textContent=f+1;}}
+      el("circle",{cx:mx(k),cy:sy(i),r:(st==="now"?33:29)*(BF.k||1),fill,stroke:"#fff","stroke-width":st==="now"?4:2,"data-bfc":i+","+f},svg);
+      const n=el("text",{x:mx(k),y:sy(i)+Math.round(11*(BF.k||1)),"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":Math.round(33*(BF.k||1)),"font-weight":600,fill:ink,"data-bfct":i+","+f},svg);n.textContent=f+1;}}
   for(let k=0;k<=F;k++){const t=el("text",{x:mx(k),y:H-14,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":28,"font-weight":600,fill:[0,3,5,7,9,12,15].includes(k)?"var(--ink)":"var(--muted)"},svg);t.textContent=k;}
   $("#bfcFret").textContent=BF.fret;
   $("#bfcPicks").innerHTML=[4,3,2,1].map(n=>'<button data-n="'+n+'"'+(n===BF.picks?' class="on"':'')+'>'+n+'</button>').join(" ");
   $("#bfcPicks").querySelectorAll("button").forEach(x=>x.onclick=()=>{BF.picks=+x.dataset.n;store("bfcPicks",BF.picks);if(T.run)bfcClickSet();else bfcDots();drawBfc();});}
 function closeBfc(done){if(T.run)stopT();T.beats=TB.beats;T.flat=false;beatBox();bfcClickLbl();if(done){store("bfcDay",TD);store("bfcFret",BF.fret);touchDay({bfc:BF.fret});}
-  $("#bfcSheet").hidden=true;setWhere(WHERE);showRoom(PLACES[WHERE].includes("neck")?"neck":PLACES[WHERE][0]);}
+  if(MINB)setMinB(false);$("#bfcSheet").hidden=true;setWhere(WHERE);showRoom(PLACES[WHERE].includes("neck")?"neck":PLACES[WHERE][0]);}
 $("#bfcMinus").onclick=()=>{BF.fret=Math.max(1,BF.fret-1);drawBfc();};$("#bfcPlus").onclick=()=>{BF.fret=Math.min(12,BF.fret+1);drawBfc();};
 $("#bfcDone").onclick=()=>closeBfc(true);$("#bfcSkip").onclick=()=>closeBfc(false);
 /* my click here: one click per pick, an accent when the next finger lands (picks per note sets the beats); Accent off makes every click the same */
@@ -1127,15 +1133,20 @@ function bfcClickSet(){if(T.run&&FOL.owner==="bfc"){stopT();bfcRun();return;}T.b
 /* W1 on the shared Follow: Dan's path, picks per note on each note; after a full trip the next count, after 1 it stops */
 function bfcRun(){BF.step=-1;T.flat=!BF.acc;folStart({owner:"bfc",path:BPATH,beatsPer:BF.picks,accOn:BF.acc,onStep:s=>{BF.step=s;bfcPaint();},onEnd:bfcTripEnd});bfcDots();bfcClickLbl();}
 function bfcTripEnd(){const nx={4:3,3:2,2:1}[BF.picks];
-  if(nx){BF.picks=nx;store("bfcPicks",nx);drawBfc();bfcRun();}else{stopT();bfcClickLbl();toast("Breakfast done. Tap Done.");}}
+  if(nx){BF.picks=nx;store("bfcPicks",nx);drawBfc();bfcRun();}else{stopT();setMinB(false);bfcClickLbl();toast("Breakfast done. Tap Done.");}}
 function bfcFolLbl(){$("#bfcFol").textContent=BF.fol?"Follow on":"Follow off";$("#bfcFol").classList.toggle("on",BF.fol);}
 function bfcClickLbl(){bfcFolLbl();$("#bfcBpm").textContent=T.bpm+" bpm";$("#bfcGo").textContent=T.run?"Stop":"Start";$("#bfcGo").classList.toggle("run",T.run);$("#bfcAcc").textContent=BF.acc?"Accent on":"Accent off";$("#bfcAcc").classList.toggle("on",BF.acc);}
-function bfcWhere(){document.querySelectorAll("#bfcPlace button").forEach(b=>b.classList.toggle("on",b.dataset.w===WHERE));$("#bfcClickBox").style.display=WHERE==="class"?"none":"";if(WHERE==="class"&&T.run)stopT();bfcClickLbl();}
-$("#bfcGo").onclick=()=>{if(T.run)stopT();else bfcRun();bfcClickLbl();};
+function bfcWhere(){document.querySelectorAll("#bfcPlace button").forEach(b=>b.classList.toggle("on",b.dataset.w===WHERE));$("#bfcClickBox").style.display=WHERE==="class"?"none":"";if(WHERE==="class"&&T.run)stopT();if(WHERE==="class")setMinB(false);bfcClickLbl();}
+$("#bfcGo").onclick=()=>{if(T.run){stopT();setMinB(false);}else{bfcRun();setMinB(true);}bfcClickLbl();};
 $("#bfcFol").onclick=()=>{BF.fol=!BF.fol;store("bfcFol",BF.fol);bfcFolLbl();bfcPaint();};
 document.querySelectorAll("#bfcPlace button").forEach(b=>b.onclick=()=>{WHERE=b.dataset.w;store("where",WHERE);$("#wname").textContent=PLACE_NAME[WHERE];wsegOn();bfcWhere();});
 $("#bfcSlow").onclick=()=>{setBpm(T.bpm-5);bfcClickLbl();};$("#bfcFast").onclick=()=>{setBpm(T.bpm+5);bfcClickLbl();};
 $("#bfcAcc").onclick=()=>{BF.acc=!BF.acc;store("bfcAcc",BF.acc);T.flat=!BF.acc;bfcDots();bfcClickLbl();};
+/* Start hides the words at the bottom; Stop brings them back */
+var MINB=false,MINN=false;
+function setMinB(on){if(MINB===on)return;MINB=on;$("#bfcSheet").classList.toggle("min",on);drawBfc();}
+function setMinN(on){if(MINN===on)return;MINN=on;fit();}
+function minApply(){const on=MINN&&ROOM==="neck"&&typeof nfShown==="function"&&nfShown();$("#app").classList.toggle("min",on);}
 /* ---------- Follow: one engine for W1 and Neck. My click walks a path: picks per note on each step, the accent where I land ---------- */
 const FOL={owner:null,path:[],step:-1,onStep:null,onEnd:null,stopAt:false,ended:false,endT:null};
 function folStart(o){if(T.run)stopT();
@@ -1193,21 +1204,21 @@ function nfRender(){const row=$("#nfRow");if(!row)return;const shown=nfShown();r
   nfDots();$("#nfBpm").textContent=T.bpm+" bpm";
   $("#nfAcc").textContent=NF.acc?"Accent on":"Accent off";$("#nfAcc").classList.toggle("on",NF.acc);
   $("#nfFol").textContent=on?"Follow on":"Follow off";$("#nfFol").classList.toggle("on",on);
-  $("#nfGo").textContent=run?"Stop":"Start";$("#nfGo").classList.toggle("run",run);}
+  $("#nfGo").textContent=run||NF.wait?"Stop":"Start";$("#nfGo").classList.toggle("run",run||NF.wait);}
 function nfAfterDraw(){
   /* my box moved while Follow runs: the walk carries on from the same spot at the new fret */
   if(NF.carry){NF.carry=false;if(FOL.owner==="neck"&&T.run){const np=nfPath();if(np.length===FOL.path.length){FOL.path=NF.path=np;NF.sig=nfSig();NF.lbl=nfLabel();}}}
-  if(FOL.owner==="neck"&&T.run&&nfSig()!==NF.sig){stopT();}
+  if(FOL.owner==="neck"&&T.run&&nfSig()!==NF.sig){stopT();MINN=false;minApply();}
   if(NF.wait&&nfSig()!==NF.sig)NF.wait=false;nfRender();nfPaint();}
-$("#nfGo").onclick=()=>{if(T.run&&FOL.owner==="neck")stopT();else nfStart();nfRender();};
-$("#nfFol").onclick=()=>{NF.on=!NF.on;store("nfFol",NF.on);if(!NF.on&&FOL.owner==="neck"&&T.run)stopT();NF.wait=false;fit();};
+$("#nfGo").onclick=()=>{if(T.run&&FOL.owner==="neck"){stopT();setMinN(false);}else if(NF.wait){NF.wait=false;setMinN(false);}else{nfStart();if(FOL.owner==="neck")setMinN(true);}nfRender();};
+$("#nfFol").onclick=()=>{NF.on=!NF.on;store("nfFol",NF.on);if(!NF.on&&FOL.owner==="neck"&&T.run)stopT();NF.wait=false;MINN=false;fit();};
 $("#nfAcc").onclick=()=>{NF.acc=!NF.acc;store("nfAcc",NF.acc);if(FOL.owner==="neck")T.flat=!NF.acc;nfRender();};
 $("#nfSlow").onclick=()=>{setBpm(T.bpm-5);nfRender();};$("#nfFast").onclick=()=>{setBpm(T.bpm+5);nfRender();};
 /* my Practice Card rule: three clean +5, messy back 10; clean runs land in my Log with what I followed */
 /* picks per note step down like W1: a clean trip moves me to the next count (4 3 2 1), a messy one goes again at that count; after 1, the round is done */
 $("#nfClean").onclick=()=>{const D=days(),fol=Object.assign({},(D[TD]||{}).fol||{}),k=NF.lbl+"|"+T.bpm,was=T.bpm,last=nfBar()||NF.picks<=1;fol[k]=(fol[k]||0)+1;touchDay({fol});
   $("#clean").onclick();NF.wait=false;const up=T.bpm>was?"Three clean: up to "+T.bpm+". ":"Clean: "+T.streak+" of 3. ";
-  if(last){NF.picks=NF.start;nfRender();toast(up+(nfBar()?"":"4 3 2 1 done."));}else{NF.picks--;toast(up+"Now "+NF.picks+" per note.");nfStart();}};
+  if(last){NF.picks=NF.start;nfRender();setMinN(false);toast(up+(nfBar()?"":"4 3 2 1 done."));}else{NF.picks--;toast(up+"Now "+NF.picks+" per note.");nfStart();}};
 $("#nfMessy").onclick=()=>{$("#messy").onclick();NF.wait=false;toast("Back 10 to "+T.bpm+". Again at "+(nfBar()?"one per bar":NF.picks+" per note")+".");nfStart();};
 NFREADY=true;nfRender();
 
