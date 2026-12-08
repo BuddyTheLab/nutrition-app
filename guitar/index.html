@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>My guitar app · 12-06-26c</title>
+<title>My guitar app · 12-08-26</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -24,8 +24,8 @@
 :root{
   --paper:#F5F3EE;--panel:#FAFBFB;--ink:#1D2421;--muted:#56635D;--line:#C9D1CB;
   --navy:#1F3864;--cue:#B4532A;--cue-small:#A34A25;--chip:#E6E9E6;--chip-on:#1F3864;--chip-on-ink:#fff;
-  --board:#4b2d22;--fret:#cfc8b8;--string:#e3dccd;--inlay:#d9cdb0;
-  --root:#d4433a;--on-cue:#fff;--other:#76837D;--other-ink:#fff;--third:#e3a233;--fifth:#3d7cc4;--seventh:#8657c0;--quiet:#B3BCB7;--quiet-ink:#1D2421;--fname:rgba(240,234,220,.9);
+  --board:#141414;--fret:#cfc8b8;--string:#e3dccd;--inlay:#e8e4da;
+  --root:#d4433a;--on-cue:#fff;--other:#76837D;--other-ink:#fff;--third:#e3a233;--fifth:#3d7cc4;--seventh:#9466cc;--quiet:#B3BCB7;--quiet-ink:#1D2421;--fname:rgba(240,234,220,.9);
   --head:"HS Head","Barlow Condensed",-apple-system,sans-serif;
   --body:"HS Body","Source Sans 3",-apple-system,sans-serif;
   --mono:"HS Mono","IBM Plex Mono",ui-monospace,monospace;
@@ -478,7 +478,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-06-26c</span></div>
+    <div class="foot"><span>My guitar app · 12-08-26</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -489,7 +489,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-06-26c</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-08-26</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -638,7 +638,7 @@ function draw(){
   const sy=i=>top+12+sp*(strings-1-i);  // high string on top, like tab
   NKP.geo={mx,sy,R:S.inst==="uke"?Math.min(31,sp*0.36):Math.min(41,sp*0.47)};
   const bTop=top+12-Math.min(30,R*0.8),bH=sp*(strings-1)+2*Math.min(30,R*0.8);
-  el("rect",{x:nutX,y:bTop,width:endX-nutX,height:bH,rx:6,fill:"var(--board)"},svg);
+  el("rect",{x:nutX,y:bTop,width:endX-nutX,height:bH,rx:6,fill:"var(--board)",stroke:"var(--fret)","stroke-width":1.5},svg);
   const mid=top+12+sp*(strings-1)/2;
   [3,5,7,9].forEach(k=>el("circle",{cx:mx(k),cy:mid,r:13,fill:"var(--inlay)",opacity:.55},svg));
   el("circle",{cx:mx(12),cy:mid-sp,r:13,fill:"var(--inlay)",opacity:.55},svg);
@@ -1103,7 +1103,7 @@ function bfcPaint(){document.querySelectorAll("#bfcNeck [data-bfc]").forEach(c=>
   const t=document.querySelector('#bfcNeck [data-bfct="'+i+','+f+'"]');t.setAttribute("fill",st?"#fff":"var(--ink)");});}
 function drawBfc(){const svg=$("#bfcNeck");svg.innerHTML="";const I=INST.guitar,F=BF.fret>9?15:12,W=1320,strings=6,nutX=104,endX=W-14,top=30,sp=74,H=top+sp*5+104;
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);const fx=k=>nutX+(endX-nutX)*k/F,mx=k=>k===0?nutX-52:(fx(k-1)+fx(k))/2,sy=i=>top+12+sp*(5-i);
-  const bTop=top-6,bH=sp*5+36;el("rect",{x:nutX,y:bTop,width:endX-nutX,height:bH,rx:6,fill:"var(--board)"},svg);
+  const bTop=top-6,bH=sp*5+36;el("rect",{x:nutX,y:bTop,width:endX-nutX,height:bH,rx:6,fill:"var(--board)",stroke:"var(--fret)","stroke-width":1.5},svg);
   for(let k=1;k<=F;k++)el("line",{x1:fx(k),x2:fx(k),y1:bTop,y2:bTop+bH,stroke:"var(--fret)","stroke-width":3.5},svg);
   el("rect",{x:nutX-7,y:bTop,width:9,height:bH,fill:"var(--string)"},svg);
   for(let i=0;i<strings;i++)el("line",{x1:nutX,x2:endX,y1:sy(i),y2:sy(i),stroke:"var(--string)","stroke-width":1.6+(5-i)*0.55},svg);
