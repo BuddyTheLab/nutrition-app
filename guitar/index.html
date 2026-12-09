@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>My guitar app · 12-08-26b</title>
+<title>My guitar app · 12-08-26c</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -62,6 +62,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .notes button{flex:1;font:600 calc(23px*var(--w))/1 var(--body);border:2px solid transparent;background:var(--chip);color:var(--muted);border-radius:10px;min-height:44px;padding:0}
 .notes button.on{background:var(--panel);color:var(--root);border:3px solid var(--root);font-weight:700}
 .notes button .sh{font-family:-apple-system,"Helvetica Neue",sans-serif;font-weight:600}
+.notes button .two{display:block;font-size:.74em;line-height:1.06}
 /* words band */
 .words{flex:0 0 auto;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px 26px;border-top:2px solid var(--line);padding-top:10px}
 .ex{grid-column:1/-1;display:flex;align-items:baseline;gap:16px}
@@ -481,7 +482,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-08-26b</span></div>
+    <div class="foot"><span>My guitar app · 12-08-26c</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -492,7 +493,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-08-26b</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-08-26c</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -547,9 +548,16 @@ const $=s=>document.querySelector(s);
 const NS="http://www.w3.org/2000/svg";
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
 function label(n){return P[n%12];}
-/* every fret named, quietly, flats for the in-between notes */
-const FNAME=["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"];
-function fretName2(svg,x,y,m,R,dim){const t=el("text",{x,y:y+R*0.22,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":700,"font-size":Math.round(R*0.78),fill:"var(--fname)",stroke:"var(--board)","stroke-width":9,"paint-order":"stroke",opacity:dim?.35:1,"class":"fname","pointer-events":"none"},svg);t.innerHTML=sharpSplit(FNAME[m%12]);}
+/* every fret named, quietly; an in-between note carries both its names, sharp over flat, so I learn both */
+const FLATNM={1:"D♭",3:"E♭",6:"G♭",8:"A♭",10:"B♭"};
+function bothNames(pc){pc=((pc%12)+12)%12;return FLATNM[pc]?[P[pc],FLATNM[pc]]:[P[pc]];}
+function nameSlash(pc){return bothNames(pc).join("/");}
+/* write a note's name into text t centred on cy: one line for a natural, two stacked lines (A♯ over B♭) for an in-between note */
+function twoNames(t,pc,cy,fs){const nm=bothNames(pc),x=t.getAttribute("x");
+  if(nm.length===1){t.innerHTML=sharpSplit(nm[0]);return;}
+  const f=Math.round(fs*0.72);t.setAttribute("font-size",f);t.setAttribute("class",((t.getAttribute("class")||"")+" two").trim());
+  t.innerHTML='<tspan x="'+x+'" y="'+(cy-f*0.1)+'">'+sharpSplit(nm[0])+'</tspan><tspan x="'+x+'" y="'+(cy+f*0.8)+'">'+sharpSplit(nm[1])+'</tspan>';}
+function fretName2(svg,x,y,m,R,dim){const t=el("text",{x,y:y+R*0.22,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":700,"font-size":Math.round(R*0.78),fill:"var(--fname)",stroke:"var(--board)","stroke-width":9,"paint-order":"stroke",opacity:dim?.35:1,"class":"fname","pointer-events":"none"},svg);twoNames(t,m,y,Math.round(R*0.92));}
 function sharpSplit(name){return name.length>1?name[0]+'<tspan class="sh" font-family="-apple-system,Helvetica Neue,sans-serif">'+name.slice(1)+'</tspan>':name;}
 
 /* sound: a short plucked string (Karplus-Strong) */
@@ -676,7 +684,7 @@ function draw(){
   for(let i=0;i<strings;i++){
     for(let k=0;k<=F;k++){
       const m=I.midi[i]+k,pc=m%12,isNote=pc===S.note,md=chordMode(),iv=(pc-S.note+12)%12,SC=S.view==="scale",PW=S.view==="power";
-      if(PW){const r=PWR[i+","+k];if(!r){if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP);if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);t.innerHTML=sharpSplit(label(m));}continue;}
+      if(PW){const r=PWR[i+","+k];if(!r){if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP);if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);twoNames(t,m,sy(i),FS*0.95);}continue;}
         const g=el("g",{style:"cursor:pointer",opacity:CAP&&k<CAP?.35:1},svg);
         const q=r==="quiet",rr=q?R*0.82:R,fs=q?FS*0.85:FS;
         el("circle",{cx:mx(k),cy:sy(i),r:rr,fill:"var(--"+r+")",stroke:q?"none":"#fff","stroke-width":q?0:4,"data-role":r},g);
@@ -688,14 +696,14 @@ function draw(){
       const show=SC?!!role:S.view==="one"?isNote:S.view==="chord"?!!role:(natural||!!role);
       if(!show){
         if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP);
-        if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);t.innerHTML=sharpSplit(label(m));}
+        if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);twoNames(t,m,sy(i),FS*0.95);}
         continue;}
       if(!(CAP&&k<CAP)&&((S.view==="one"&&isNote)||(SC&&S.pos>=0&&inBoxC(i,k))))NKP.cells.push({c:[[i,k]],i,k,m,root:iv===0});
       const g=el("g",{style:"cursor:pointer",opacity:CAP&&k<CAP?.35:(SC&&boxMoving()&&!inBoxC(i,k))?.45:1},svg);
       const q=role==="quiet",big=SC&&role&&!q,rr=q?R*0.82:big?R*1.06:R,fs=q?FS*0.85:FS;
       el("circle",{cx:mx(k),cy:sy(i),r:rr,fill:role?"var(--"+role+")":"var(--panel)",stroke:q?"none":role?"#fff":"var(--line)","stroke-width":q?0:big?4.5:role?3:2,"data-role":role||""},g);
       const t=el("text",{x:mx(k),y:sy(i)+fs*0.35,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":q?600:700,"font-size":fs,fill:role==="third"?"#1D2421":q?"var(--quiet-ink)":role==="other"?"var(--other-ink)":role?"#fff":"var(--ink)"},g);
-      t.innerHTML=sharpSplit(SC?spellScale(S.note,S.scale,iv):role?spell(S.note,md,iv):label(m));
+      if(S.view==="one"||!role)twoNames(t,m,sy(i),fs);else t.innerHTML=sharpSplit(SC?spellScale(S.note,S.scale,iv):spell(S.note,md,iv));
       g.addEventListener("touchstart",e=>{e.preventDefault();pluck(m);},{passive:false});g.addEventListener("mousedown",()=>pluck(m));READY.push(m);
     }
   }
@@ -742,7 +750,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 
 function noteRow(){
   const box=$("#notes");box.innerHTML="";
-  P.forEach((n,i)=>{const b=document.createElement("button");b.innerHTML=n.length>1?n[0]+'<span class="sh">'+n[1]+'</span>':n;
+  const g1=t=>t.length>1?t[0]+'<span class="sh">'+t[1]+"</span>":t;
+  P.forEach((n,i)=>{const b=document.createElement("button"),nm=bothNames(i);b.innerHTML=nm.length>1?'<span class="two">'+g1(nm[0])+'</span><span class="two">'+g1(nm[1])+'</span>':n;
     if(i===S.note)b.className="on";b.onclick=()=>pickNote(i);box.appendChild(b);});
   const nx=(S.note+5)%12,FL={1:"D♭",3:"E♭",6:"G♭",8:"A♭",10:"B♭"};
   const nb=document.createElement("button");nb.className="next";
@@ -1169,7 +1178,7 @@ function nfBeatsPer(){return nfBar()?TB.beats:NF.picks;}
 function nfSig(){return JSON.stringify([S.view,S.pos,S.scale,S.note,S.pw,S.pair,S.inst,S.capo,INST.guitar.name,S.std]);}
 function nfLabel(){const md=chordMode();
   if(S.view==="scale")return rootName(S.note,SCALES[S.scale].md)+" "+{maj:"major pent",min:"minor pent",major:"major",natmin:"natural minor"}[S.scale]+", Position "+fretName(S.pos);
-  if(S.view==="one")return P[S.note]+", every string";
+  if(S.view==="one")return nameSlash(S.note)+", every string";
   if(S.pw==="2"||S.pw==="3")return rootName(S.note,"maj")+"5, Power "+S.pw+", up the neck";
   return rootName(S.note,md)+(md==="min"?" minor":" major")+" in "+S.pw+", "+pairNow()[2]+" strings";}
 /* each path goes up and comes back: the turn is played once */
