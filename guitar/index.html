@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>My guitar app · 12-08-26c</title>
+<title>My guitar app · 12-08-26d</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -482,7 +482,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-08-26c</span></div>
+    <div class="foot"><span>My guitar app · 12-08-26d</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -493,7 +493,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-08-26c</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-08-26d</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -844,7 +844,9 @@ function stopT(){T.run=false;clearInterval(T.timer);T.q=[];
   $("#go").textContent="Start";$("#go").classList.remove("run");$("#mgo").textContent="▶";$("#mgo").classList.remove("run");
   document.querySelectorAll(".mdot").forEach((d,i)=>d.className="mdot"+(i===0?" one":""));
   document.querySelectorAll(".beat").forEach((d,i)=>{d.className="beat"+(i===0?" one":"");d.textContent=i+1;});
-  document.querySelectorAll(".bbeat").forEach((d,i)=>{d.className="bbeat"+(i===0&&!T.flat?" one":"");d.textContent=i+1;});if(NFREADY)folStopped();}
+  bbeatsEach((d,i)=>{d.className="bbeat"+(i===0&&!T.flat?" one":"");d.textContent=i+1;});if(NFREADY)folStopped();}
+/* each row of click circles counts on its own: W1's My click and Neck's Follow row each read 1 2 3 4 */
+function bbeatsEach(f){document.querySelectorAll(".bbeats").forEach(c=>[...c.querySelectorAll(".bbeat")].forEach(f));}
 function paint(){
   if(!T.run)return;
   let cur=null;while(T.q.length&&T.q[0].t<=AC.currentTime){cur=T.q.shift();}
@@ -855,7 +857,7 @@ function paint(){
     document.querySelectorAll(".mdot").forEach((d,i)=>{const count=cur.bar<0,silent=!count&&T.gap&&(cur.bar%4)>=2;
       d.className="mdot"+(i===0?" one":"")+(count?" count":"")+(i===cur.beat&&!silent?" lit":"");});
     if(NFREADY)folTick(cur);
-    document.querySelectorAll(".bbeat").forEach((d,i)=>{const count=cur.bar<0;d.className="bbeat"+(i===0&&!T.flat?" one":"")+(count?" count":"")+(i===cur.beat?" lit":"");d.textContent=count?(T.beats-i):(i+1);});}
+    bbeatsEach((d,i)=>{const count=cur.bar<0;d.className="bbeat"+(i===0&&!T.flat?" one":"")+(count?" count":"")+(i===cur.beat?" lit":"");d.textContent=count?(T.beats-i):(i+1);});}
   requestAnimationFrame(paint);}
 $("#go").onclick=$("#mgo").onclick=()=>{T.run?stopT():startT();};
 $("#mbpm").onclick=()=>showRoom("time");
