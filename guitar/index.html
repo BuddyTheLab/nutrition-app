@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>My guitar app · 12-11-26</title>
+<title>My guitar app · 12-11-26b</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -482,7 +482,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-11-26</span></div>
+    <div class="foot"><span>My guitar app · 12-11-26b</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -493,7 +493,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-11-26</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-11-26b</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -1114,8 +1114,8 @@ const BPATH=(()=>{const a=[];for(let i=0;i<6;i++)for(let f=0;f<4;f++)a.push([i,f
 function bfcState(i,f){if(!BF.fol||BF.step<0)return null;const [ci,cf]=BPATH[BF.step],up=BF.step<24;
   if(i===ci&&f===cf)return "now";if(i===ci&&(up?f<cf:f<=cf))return "held";return null;}
 function bfcPaint(){document.querySelectorAll("#bfcNeck [data-bfc]").forEach(c=>{const [i,f]=c.dataset.bfc.split(",").map(Number),st=bfcState(i,f);
-  c.setAttribute("fill",st==="now"?"var(--cue)":st==="held"?"var(--navy)":"var(--panel)");c.setAttribute("r",(st==="now"?33:29)*(BF.k||1));c.setAttribute("stroke-width",st==="now"?4:2);
-  const t=document.querySelector('#bfcNeck [data-bfct="'+i+','+f+'"]');t.setAttribute("fill",st?"#fff":"var(--ink)");});}
+  c.setAttribute("fill",st==="now"?"var(--cue)":st==="held"?"var(--navy)":"var(--quiet)");c.setAttribute("stroke",st?"#fff":"var(--fret)");c.setAttribute("r",(st==="now"?33:29)*(BF.k||1));c.setAttribute("stroke-width",st==="now"?4:2);
+  const t=document.querySelector('#bfcNeck [data-bfct="'+i+','+f+'"]');t.setAttribute("fill",st?"#fff":"var(--quiet-ink)");});}
 function drawBfc(){const svg=$("#bfcNeck");svg.innerHTML="";const I=INST.guitar,F=BF.fret>9?15:12,W=1320,strings=6,nutX=104,endX=W-14,top=52;
   /* Minimal: the neck takes the room the words gave up */
   const sp=MINB?Math.max(74,Math.min(112,(W*(svg.clientHeight||600)/(svg.clientWidth||1300)-top-104)/5)):74,H=top+sp*5+104;BF.k=Math.min(sp/74,((endX-nutX)/F)*0.46/29);
@@ -1126,8 +1126,8 @@ function drawBfc(){const svg=$("#bfcNeck");svg.innerHTML="";const I=INST.guitar,
   for(let i=0;i<strings;i++)el("line",{x1:nutX,x2:endX,y1:sy(i),y2:sy(i),stroke:"var(--string)","stroke-width":1.6+(5-i)*0.55},svg);
   const a=fx(BF.fret-1),b=fx(BF.fret+3);el("rect",{x:a,y:bTop-6,width:b-a,height:bH+12,rx:10,fill:"none",stroke:"var(--cue)","stroke-width":5},svg);
   for(let i=0;i<strings;i++){const t=el("text",{x:mx(0),y:sy(i)+9,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":26,"font-weight":600,fill:"var(--ink)"},svg);t.textContent=P[I.midi[i]%12].replace("♯","#");
-    for(let f=0;f<4;f++){const k=BF.fret+f,st=bfcState(i,f),fill=st==="now"?"var(--cue)":st==="held"?"var(--navy)":"var(--panel)",ink=st?"#fff":"var(--ink)";
-      el("circle",{cx:mx(k),cy:sy(i),r:(st==="now"?33:29)*(BF.k||1),fill,stroke:"#fff","stroke-width":st==="now"?4:2,"data-bfc":i+","+f},svg);
+    for(let f=0;f<4;f++){const k=BF.fret+f,st=bfcState(i,f),fill=st==="now"?"var(--cue)":st==="held"?"var(--navy)":"var(--quiet)",ink=st?"#fff":"var(--quiet-ink)";
+      el("circle",{cx:mx(k),cy:sy(i),r:(st==="now"?33:29)*(BF.k||1),fill,stroke:st?"#fff":"var(--fret)","stroke-width":st==="now"?4:2,"data-bfc":i+","+f},svg);
       const fs=Math.round(32*(BF.k||1)),n=el("text",{x:mx(k),y:sy(i)+fs*0.35,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-size":fs,"font-weight":700,fill:ink,"data-bfct":i+","+f},svg);twoNames(n,I.midi[i]+k,sy(i),fs);}}
   /* my fingers, one to a fret, above the box */
   const fl=el("text",{x:mx(0),y:top-20,"text-anchor":"middle","font-family":"'HS Head','Barlow Condensed',sans-serif","font-size":24,"font-weight":700,fill:"var(--muted)"},svg);fl.textContent="Finger";
