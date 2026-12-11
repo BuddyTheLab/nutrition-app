@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>My guitar app · 12-08-26d</title>
+<title>My guitar app · 12-11-26</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -473,7 +473,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     <svg id="bfcNeck" preserveAspectRatio="xMidYMid meet" aria-label="Breakfast of Champions on the neck"></svg>
     <div class="bfcgrid">
       <div><div class="bfch">Steps</div><ol>
-        <li>My foot taps every note.</li>
+        <li>My foot taps every note; I say its name.</li>
         <li>Up: 6th string to 1st, fingers 1 2 3 4, each one stays down.</li>
         <li>Down: 1st string to 6th, all four fingers down, then lift 4 3 2 1.</li>
         <li>Down-up picking: 4 picks per note, then 3, 2, 1.</li></ol></div>
@@ -482,7 +482,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-08-26d</span></div>
+    <div class="foot"><span>My guitar app · 12-11-26</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -493,7 +493,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-08-26d</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-11-26</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -1116,7 +1116,7 @@ function bfcState(i,f){if(!BF.fol||BF.step<0)return null;const [ci,cf]=BPATH[BF.
 function bfcPaint(){document.querySelectorAll("#bfcNeck [data-bfc]").forEach(c=>{const [i,f]=c.dataset.bfc.split(",").map(Number),st=bfcState(i,f);
   c.setAttribute("fill",st==="now"?"var(--cue)":st==="held"?"var(--navy)":"var(--panel)");c.setAttribute("r",(st==="now"?33:29)*(BF.k||1));c.setAttribute("stroke-width",st==="now"?4:2);
   const t=document.querySelector('#bfcNeck [data-bfct="'+i+','+f+'"]');t.setAttribute("fill",st?"#fff":"var(--ink)");});}
-function drawBfc(){const svg=$("#bfcNeck");svg.innerHTML="";const I=INST.guitar,F=BF.fret>9?15:12,W=1320,strings=6,nutX=104,endX=W-14,top=30;
+function drawBfc(){const svg=$("#bfcNeck");svg.innerHTML="";const I=INST.guitar,F=BF.fret>9?15:12,W=1320,strings=6,nutX=104,endX=W-14,top=52;
   /* Minimal: the neck takes the room the words gave up */
   const sp=MINB?Math.max(74,Math.min(112,(W*(svg.clientHeight||600)/(svg.clientWidth||1300)-top-104)/5)):74,H=top+sp*5+104;BF.k=Math.min(sp/74,((endX-nutX)/F)*0.46/29);
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);const fx=k=>nutX+(endX-nutX)*k/F,mx=k=>k===0?nutX-52:(fx(k-1)+fx(k))/2,sy=i=>top+12+sp*(5-i);
@@ -1128,7 +1128,10 @@ function drawBfc(){const svg=$("#bfcNeck");svg.innerHTML="";const I=INST.guitar,
   for(let i=0;i<strings;i++){const t=el("text",{x:mx(0),y:sy(i)+9,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":26,"font-weight":600,fill:"var(--ink)"},svg);t.textContent=P[I.midi[i]%12].replace("♯","#");
     for(let f=0;f<4;f++){const k=BF.fret+f,st=bfcState(i,f),fill=st==="now"?"var(--cue)":st==="held"?"var(--navy)":"var(--panel)",ink=st?"#fff":"var(--ink)";
       el("circle",{cx:mx(k),cy:sy(i),r:(st==="now"?33:29)*(BF.k||1),fill,stroke:"#fff","stroke-width":st==="now"?4:2,"data-bfc":i+","+f},svg);
-      const n=el("text",{x:mx(k),y:sy(i)+Math.round(11*(BF.k||1)),"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":Math.round(33*(BF.k||1)),"font-weight":600,fill:ink,"data-bfct":i+","+f},svg);n.textContent=f+1;}}
+      const fs=Math.round(32*(BF.k||1)),n=el("text",{x:mx(k),y:sy(i)+fs*0.35,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-size":fs,"font-weight":700,fill:ink,"data-bfct":i+","+f},svg);twoNames(n,I.midi[i]+k,sy(i),fs);}}
+  /* my fingers, one to a fret, above the box */
+  const fl=el("text",{x:mx(0),y:top-20,"text-anchor":"middle","font-family":"'HS Head','Barlow Condensed',sans-serif","font-size":24,"font-weight":700,fill:"var(--muted)"},svg);fl.textContent="Finger";
+  for(let f=0;f<4;f++){const t=el("text",{x:mx(BF.fret+f),y:top-19,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":30,"font-weight":600,fill:"var(--cue)"},svg);t.textContent=f+1;}
   for(let k=0;k<=F;k++){const t=el("text",{x:mx(k),y:H-14,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":28,"font-weight":600,fill:[0,3,5,7,9,12,15].includes(k)?"var(--ink)":"var(--muted)"},svg);t.textContent=k;}
   $("#bfcFret").textContent=BF.fret;
   $("#bfcPicks").innerHTML=[4,3,2,1].map(n=>'<button data-n="'+n+'"'+(n===BF.picks?' class="on"':'')+'>'+n+'</button>').join(" ");
