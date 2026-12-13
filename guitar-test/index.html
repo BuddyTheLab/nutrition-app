@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
-<title>My guitar app · 12-13-26 · test d · not my log</title>
+<title>My guitar app · 12-13-26 · test e · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -510,7 +510,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-13-26 · test d · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-13-26 · test e · not my log</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -521,7 +521,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-13-26 · test d · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-13-26 · test e · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -551,7 +551,7 @@ const SHAPE_WORDS={
   Dm:["Four strings, index on top.","Middle on the G string's 2nd fret, ring on the B string's 3rd, index on the high E's 1st. My index arches clear of the B string.","Four strings ring from the open D. The F on top sounds sad against the D: the minor 3rd."],
   Em:["Two fingers, all six ring.","Middle and ring on the 2nd fret of the A and D strings. Everything else rings open.","All six ring, deep and open. The open G is the minor 3rd: darker than E."]};
 S.cmode=load("cmode","all");S.cbars=load("cbars",2);S.shape=load("shape","G");S.shapePrev=load("shapePrev","C");
-S.cpos=load("cpos",{});S.cwhole=load("cwhole",false);
+S.cpos=load("cpos",{});S.cwhole=load("cwholeE",true);
 if(!canShape(S.shape))S.shape="G";if(!canShape(S.shapePrev))S.shapePrev="C";
 function shapeOn(){return S.view==="chord"&&S.cmode==="shape"&&S.inst==="guitar";}
 function curCap(){return (S.std&&(INST.guitar.name!=="Standard"||S.capo))?0:S.capo;}
@@ -861,7 +861,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   else if(b.dataset.sc){S.scale=b.dataset.sc;store("scale",S.scale);}
   else if(b.dataset.std){S.std=!S.std;store("scalestd",S.std);}
   else if(b.dataset.cg){const L=gripsFor(S.shape),cur=gripOf(S.shape).sh,i=L.findIndex(x=>x.sh===cur),j=Math.max(0,Math.min(L.length-1,i+(b.dataset.cg==="+"?1:-1)));S.cpos[S.shape]=L[j].sh;store("cpos",S.cpos);}
-  else if(b.dataset.cw){S.cwhole=!S.cwhole;store("cwhole",S.cwhole);}
+  else if(b.dataset.cw){S.cwhole=!S.cwhole;store("cwholeE",S.cwhole);}
   else if(b.dataset.cm){if(b.dataset.cm==="shape"&&S.inst==="uke"){toast("Uke shapes come later. Guitar for now.");return;}S.cmode=b.dataset.cm;store("cmode",S.cmode);}
   else if(isPent()&&(b.dataset.move||b.dataset.pos==="+"||b.dataset.pos==="-")){const M=curMidi(),d=b.dataset.pos==="+"?1:b.dataset.pos==="-"?-1:0;
     if(b.dataset.move){S.move=!S.move;store("scalemove",S.move);if(S.move&&S.pos<0){const L=boxesFor(M,S.note);S.pos=(L.find(x=>x.j===0&&x.min>=1)||L[0]).min;}}
@@ -1292,7 +1292,7 @@ $("#bfcAcc").onclick=()=>{BF.acc=!BF.acc;store("bfcAcc",BF.acc);T.flat=!BF.acc;b
 var MINB=false,MINN=false;
 function setMinB(on){if(MINB===on)return;MINB=on;$("#bfcSheet").classList.toggle("min",on);drawBfc();}
 function setMinN(on){if(MINN===on)return;MINN=on;fit();}
-function minApply(){const on=MINN&&ROOM==="neck"&&typeof nfShown==="function"&&nfShown();$("#app").classList.toggle("min",on);}
+function minApply(){const on=(MINN&&ROOM==="neck"&&typeof nfShown==="function"&&nfShown())||(ROOM==="neck"&&typeof shapeOn==="function"&&shapeOn());$("#app").classList.toggle("min",on);}
 /* ---------- Follow: one engine for W1 and Neck. My click walks a path: picks per note on each step, the accent where I land ---------- */
 const FOL={owner:null,path:[],step:-1,onStep:null,onEnd:null,stopAt:false,ended:false,endT:null};
 function folStart(o){if(T.run)stopT();
