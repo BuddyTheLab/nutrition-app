@@ -798,7 +798,7 @@ function draw(){
           const t2=el("text",{x:mx(k),y:sy(i)+FS*0.3,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":700,"font-size":FS*0.85,fill:r2==="third"?"#1D2421":"#fff"},g2);t2.innerHTML=sharpSplit(spell(SHR,og.q,civ2));
           g2.addEventListener("click",()=>{S.cpos[SHN]=og.sh;store("cpos",S.cpos);fit();});continue;}
         if(!on){if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP);
-          if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:sf<0?"var(--muted)":"var(--ink)"},svg);if(sf<0&&SHC.base===0)t.textContent="×";else if(sf<0)twoNames(t,m,sy(i),FS*0.95);else twoNames(t,m,sy(i),FS*0.95);}
+          if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:sf<0?"var(--muted)":"var(--ink)"},svg);if(sf<0)t.textContent="×";else twoNames(t,m,sy(i),FS*0.95);}
           continue;}
         const civ=(pc-SHR+12)%12,role=rolesFor(SHC.q)[civ]||"quiet",g=el("g",{style:"cursor:pointer"},svg);
         el("circle",{cx:mx(k),cy:sy(i),r:R*1.06,fill:"var(--"+role+")",stroke:"#fff","stroke-width":4.5,"data-role":role},g);
