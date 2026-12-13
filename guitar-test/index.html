@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
-<title>My guitar app · 12-13-26 · test f · not my log</title>
+<title>My guitar app · 12-13-26 · test g · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -510,7 +510,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-13-26 · test f · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-13-26 · test g · not my log</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -521,7 +521,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-13-26 · test f · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-13-26 · test g · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -738,6 +738,7 @@ function draw(){
   if(NROW!==SHP){NROW=SHP;noteRow();}
   const SHN=SHP?shownShape():null,SHC=SHP?shownGrip():null,SHR=SHP?(SHC.r+CAP)%12:0,OTH={};
   let shpMax=0;if(SHP){const L=S.cwhole?gripsFor(SHN):[SHC];L.forEach(gr=>{gr.f.forEach((f,i)=>{if(f<0)return;shpMax=Math.max(shpMax,f+CAP);if(gr!==SHC&&gr.sh!==SHC.sh)OTH[i+","+(f+CAP)]=gr;});});}
+  let VEIL=null;
   BOX=null;if(S.view==="scale"&&S.pos>=0&&isPent()){BOX=boxAt(I.midi,S.note,S.pos);if(BOX&&BOX.min!==S.pos){S.pos=BOX.min;store("pos",S.pos);}}
   const F=((S.view==="scale"&&(S.pos>9||boxMoving()||(BOX&&BOX.max>12)))||(SHP&&shpMax>12))?15:S.frets;
   if(S.inst==="guitar"){const tb=(STD||SHPT)?TUN.std:INST.guitar;$("#tname").textContent=tb.name;$("#tnotes").textContent=tb.notes;}
@@ -773,8 +774,7 @@ function draw(){
   if(S.view==="scale"&&S.pos>=0){const lo=BOX?BOX.lo:S.pos,hi=BOX?BOX.max:(S.pos===0?3:S.pos+3),a=lo===0?nutX-90:fx(lo-1),b=fx(Math.min(F,Math.max(hi,lo===0?1:hi)));
     el("rect",{x:a,y:bTop-6,width:b-a,height:bH+12,rx:10,fill:"none",stroke:"var(--cue)","stroke-width":5},svg);
     /* 12-13-26 test f: outside my box the board goes darker, so my box stands out */
-    if(a>nutX)el("rect",{x:nutX,y:bTop,width:a-nutX,height:bH,fill:"#000",opacity:.45,"pointer-events":"none","data-veil":1},svg);
-    if(b<endX)el("rect",{x:b,y:bTop,width:endX-b,height:bH,fill:"#000",opacity:.45,"pointer-events":"none","data-veil":1},svg);}
+    VEIL=[a,b];}
   for(let k=0;k<=F;k++){const t=el("text",{x:mx(k),y:H-12,"text-anchor":"middle","font-family":FRETS==="roman"?"'HS Head','Barlow Condensed',sans-serif":"'HS Mono','IBM Plex Mono',monospace","font-size":FRETS==="roman"?31:30,"font-weight":600,fill:[0,3,5,7,9,12,15].includes(k)?"var(--ink)":"var(--muted)"},svg);t.textContent=fretName(k);}
   /* my Power view: root on the 6th and 5th strings, the 5th and the octave on the next two strings, each shape boxed */
   var PWR={};const DS=S.view==="power"&&(S.pw==="3rds"||S.pw==="6ths"),THREE=S.pw!=="2";
@@ -822,7 +822,7 @@ function draw(){
       const natural=P[pc].length===1;
       const show=SC?!!role:S.view==="one"?isNote:S.view==="chord"?!!role:(natural||!!role);
       if(!show){
-        if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP,SC?(S.pos<0?.35:inPos(k,i)?.75:.15):1);
+        if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP,SC?(S.pos<0?.35:inPos(k,i)?.75:.05):1);
         if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);twoNames(t,m,sy(i),FS*0.95);}
         continue;}
       if(!(CAP&&k<CAP)&&((S.view==="one"&&isNote)||(SC&&S.pos>=0&&inBoxC(i,k))))NKP.cells.push({c:[[i,k]],i,k,m,root:iv===0});
@@ -834,6 +834,9 @@ function draw(){
       g.addEventListener("touchstart",e=>{e.preventDefault();pluck(m);},{passive:false});g.addEventListener("mousedown",()=>pluck(m));READY.push(m);
     }
   }
+  /* drawn last, over the empty-fret names outside my box */
+  if(VEIL){const[a,b]=VEIL;if(a>nutX)el("rect",{x:nutX,y:bTop,width:a-nutX,height:bH,fill:"#000",opacity:.6,"pointer-events":"none","data-veil":1},svg);
+    if(b<endX)el("rect",{x:b,y:bTop,width:endX-b,height:bH,fill:"#000",opacity:.6,"pointer-events":"none","data-veil":1},svg);}
   if(AC)setTimeout(prebuild,0);
   chordKey();neckWords();
   if(NFREADY)nfAfterDraw();
