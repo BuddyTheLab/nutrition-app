@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
-<title>My guitar app · 12-13-26 · test e · not my log</title>
+<title>My guitar app · 12-13-26 · test f · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -510,7 +510,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-13-26 · test e · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-13-26 · test f · not my log</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -521,7 +521,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-13-26 · test e · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-13-26 · test f · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -654,7 +654,7 @@ function twoNames(t,pc,cy,fs){const nm=bothNames(pc),x=t.getAttribute("x");
   if(nm.length===1){t.innerHTML=sharpSplit(nm[0]);return;}
   const f=Math.round(fs*0.72);t.setAttribute("font-size",f);t.setAttribute("class",((t.getAttribute("class")||"")+" two").trim());
   t.innerHTML='<tspan x="'+x+'" y="'+(cy-f*0.1)+'">'+sharpSplit(nm[0])+'</tspan><tspan x="'+x+'" y="'+(cy+f*0.8)+'">'+sharpSplit(nm[1])+'</tspan>';}
-function fretName2(svg,x,y,m,R,dim){const t=el("text",{x,y:y+R*0.22,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":700,"font-size":Math.round(R*0.78),fill:"var(--fname)",stroke:"var(--board)","stroke-width":9,"paint-order":"stroke",opacity:dim?.35:1,"class":"fname","pointer-events":"none"},svg);twoNames(t,m,y,Math.round(R*0.92));}
+function fretName2(svg,x,y,m,R,dim,fade){const t=el("text",{x,y:y+R*0.22,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":700,"font-size":Math.round(R*0.78),fill:"var(--fname)",stroke:"var(--board)","stroke-width":9,"paint-order":"stroke",opacity:(dim?.35:1)*(fade||1),"class":"fname","pointer-events":"none"},svg);twoNames(t,m,y,Math.round(R*0.92));}
 function sharpSplit(name){return name.length>1?name[0]+'<tspan class="sh" font-family="-apple-system,Helvetica Neue,sans-serif">'+name.slice(1)+'</tspan>':name;}
 
 /* sound: a short plucked string (Karplus-Strong) */
@@ -771,7 +771,10 @@ function draw(){
     const ct=el("text",{x:cx,y:bTop-14,"text-anchor":"middle","font-family":"'HS Head','Barlow Condensed',sans-serif","font-size":26,"font-weight":700,fill:"var(--cue)"},svg);ct.textContent="Capo "+CAP;}
   if(F>12)el("circle",{cx:mx(15),cy:mid,r:13,fill:"var(--inlay)",opacity:.55},svg);
   if(S.view==="scale"&&S.pos>=0){const lo=BOX?BOX.lo:S.pos,hi=BOX?BOX.max:(S.pos===0?3:S.pos+3),a=lo===0?nutX-90:fx(lo-1),b=fx(Math.min(F,Math.max(hi,lo===0?1:hi)));
-    el("rect",{x:a,y:bTop-6,width:b-a,height:bH+12,rx:10,fill:"none",stroke:"var(--cue)","stroke-width":5},svg);}
+    el("rect",{x:a,y:bTop-6,width:b-a,height:bH+12,rx:10,fill:"none",stroke:"var(--cue)","stroke-width":5},svg);
+    /* 12-13-26 test f: outside my box the board goes darker, so my box stands out */
+    if(a>nutX)el("rect",{x:nutX,y:bTop,width:a-nutX,height:bH,fill:"#000",opacity:.45,"pointer-events":"none","data-veil":1},svg);
+    if(b<endX)el("rect",{x:b,y:bTop,width:endX-b,height:bH,fill:"#000",opacity:.45,"pointer-events":"none","data-veil":1},svg);}
   for(let k=0;k<=F;k++){const t=el("text",{x:mx(k),y:H-12,"text-anchor":"middle","font-family":FRETS==="roman"?"'HS Head','Barlow Condensed',sans-serif":"'HS Mono','IBM Plex Mono',monospace","font-size":FRETS==="roman"?31:30,"font-weight":600,fill:[0,3,5,7,9,12,15].includes(k)?"var(--ink)":"var(--muted)"},svg);t.textContent=fretName(k);}
   /* my Power view: root on the 6th and 5th strings, the 5th and the octave on the next two strings, each shape boxed */
   var PWR={};const DS=S.view==="power"&&(S.pw==="3rds"||S.pw==="6ths"),THREE=S.pw!=="2";
@@ -797,7 +800,7 @@ function draw(){
           el("circle",{cx:mx(k),cy:sy(i),r:R*0.8,fill:"var(--"+r2+")","data-other":og.sh},g2);
           const t2=el("text",{x:mx(k),y:sy(i)+FS*0.3,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":700,"font-size":FS*0.85,fill:r2==="third"?"#1D2421":"#fff"},g2);t2.innerHTML=sharpSplit(spell(SHR,og.q,civ2));
           g2.addEventListener("click",()=>{S.cpos[SHN]=og.sh;store("cpos",S.cpos);fit();});continue;}
-        if(!on){if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP);
+        if(!on){if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP,.3);
           if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:sf<0?"var(--muted)":"var(--ink)"},svg);if(sf<0)t.textContent="×";else twoNames(t,m,sy(i),FS*0.95);}
           continue;}
         const civ=(pc-SHR+12)%12,role=rolesFor(SHC.q)[civ]||"quiet",g=el("g",{style:"cursor:pointer"},svg);
@@ -819,7 +822,7 @@ function draw(){
       const natural=P[pc].length===1;
       const show=SC?!!role:S.view==="one"?isNote:S.view==="chord"?!!role:(natural||!!role);
       if(!show){
-        if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP);
+        if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP,SC?(S.pos<0?.35:inPos(k,i)?.75:.15):1);
         if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);twoNames(t,m,sy(i),FS*0.95);}
         continue;}
       if(!(CAP&&k<CAP)&&((S.view==="one"&&isNote)||(SC&&S.pos>=0&&inBoxC(i,k))))NKP.cells.push({c:[[i,k]],i,k,m,root:iv===0});
