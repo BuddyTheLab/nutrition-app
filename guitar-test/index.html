@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
-<title>My guitar app · 12-13-26 · test a · not my log</title>
+<title>My guitar app · 12-13-26 · test b · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -304,6 +304,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .nfrow .pos{font-size:24px;min-width:118px}
 .nfrow .bbeats{gap:8px}.nfrow .bbeat{width:40px;height:40px;font-size:20px}
 .nfrow .bgo{min-width:120px;font-size:24px;font-weight:700}
+#nfCbars{display:flex;gap:6px}.nfrow .nfpair{font:700 26px/1 var(--head);color:var(--navy);white-space:nowrap}
 .nfrow .nfhint{font:600 21px/1.2 var(--body);color:var(--muted)}
 .nfrow .nfper{font:700 22px/1 var(--head);color:var(--muted)}
 .nfrow .nfcm{display:flex;align-items:center;gap:9px}.nfrow .nfcm[hidden]{display:none}
@@ -326,7 +327,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   .nfrow button{font-size:18px;min-width:40px;min-height:42px;padding:0 9px}
   .nfrow .olbl{font-size:15px}.nfrow .nfper{font-size:18px}
   .nfrow .bbeats{gap:5px}.nfrow .bbeat{width:32px;height:32px;font-size:17px}
-  .nfrow .pos{font-size:20px;min-width:88px}.nfrow .bgo{min-width:92px;font-size:21px}
+  .nfrow .pos{font-size:20px;min-width:88px}.nfrow .nfpair{font-size:21px}.nfrow .bgo{min-width:92px;font-size:21px}
   .nfrow .nfcm button{min-width:88px;font-size:19px}
   /* Play and Log scroll inside their room, so nothing lands on the words band */
   .bands{overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -377,10 +378,10 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   <div class="neckwrap">
     <div class="tuning"><span class="tlbl">My tuning</span><span id="tname">Standard</span><span class="mono" id="tnotes">E A D G B E</span><button id="stdBtn" class="stdbtn" hidden>Standard</button><span class="lastline" id="lastline"></span></div>
     <div class="ckey" id="ckey"></div>
-    <div class="bfcrow nfrow" id="nfRow" hidden><span class="olbl" id="nfPerLbl">Picks per note</span><span id="nfPicks"></span><span class="nfper" id="nfPer" hidden>One per bar</span>
+    <div class="bfcrow nfrow" id="nfRow" hidden><span class="olbl" id="nfPerLbl">Picks per note</span><span id="nfPicks"></span><span class="nfper" id="nfPer" hidden>One per bar</span><span class="olbl" id="nfCbLbl" hidden>Each chord</span><span id="nfCbars" hidden></span>
       <span id="nfBeats" class="bbeats"></span><span class="nfcm" id="nfCM" hidden><button id="nfClean" class="clean">Clean</button><button id="nfMessy" class="messy">Messy</button><span id="nfStreak"></span></span>
       <span class="nfhint" id="nfHint" hidden>Follow walks it with my click.</span><span class="spacer"></span>
-      <button id="nfSlow">−5</button><span class="pos" id="nfBpm">80 bpm</span><button id="nfFast">+5</button><button id="nfAcc">Accent on</button><button id="nfFol">Follow on</button><button id="nfGo" class="bgo">Start</button></div>
+      <span class="nfpair" id="nfPair" hidden></span><button id="nfSlow">−5</button><span class="pos" id="nfBpm">80 bpm</span><button id="nfFast">+5</button><button id="nfAcc">Accent on</button><button id="nfFol">Follow on</button><button id="nfGo" class="bgo">Start</button></div>
     <svg id="neck" preserveAspectRatio="xMidYMid meet" aria-label="Fretboard"></svg>
   </div>
 
@@ -509,7 +510,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-13-26 · test a · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-13-26 · test b · not my log</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -520,7 +521,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-13-26 · test a · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-13-26 · test b · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -549,7 +550,7 @@ const SHAPE_WORDS={
   Am:["The E shape, one string over.","Middle and ring on the 2nd fret of the D and G strings, index on the B string's 1st fret: my E shape moved over one string.","Five strings ring from the open A. It sounds darker than A: that's the minor 3rd."],
   Dm:["Four strings, index on top.","Middle on the G string's 2nd fret, ring on the B string's 3rd, index on the high E's 1st. My index arches clear of the B string.","Four strings ring from the open D. The F on top sounds sad against the D: the minor 3rd."],
   Em:["Two fingers, all six ring.","Middle and ring on the 2nd fret of the A and D strings. Everything else rings open.","All six ring, deep and open. The open G is the minor 3rd: darker than E."]};
-S.cmode=load("cmode","all");S.shape=load("shape","G");S.shapePrev=load("shapePrev","C");
+S.cmode=load("cmode","all");S.cbars=load("cbars",2);S.shape=load("shape","G");S.shapePrev=load("shapePrev","C");
 if(!SHAPES[S.shape])S.shape="G";if(!SHAPES[S.shapePrev])S.shapePrev="C";
 function shapeOn(){return S.view==="chord"&&S.cmode==="shape"&&S.inst==="guitar";}
 function curCap(){return (S.std&&(INST.guitar.name!=="Standard"||S.capo))?0:S.capo;}
@@ -573,7 +574,7 @@ function boxSVG(nm){const c=SHAPES[nm],RO=rolesFor(c.q),std=TUN.std.midi,x=i=>16
   return h+'</svg>';}
 function shapeWords(nm){const W=SHAPE_WORDS[nm],sa=soundsAs(nm);
   return '<div class="shpbox"><div><div class="snm">'+nm+'</div>'+(sa?'<div class="sas">sounds '+sa+'</div>':'')+'</div>'+boxSVG(nm)+'</div>'+
-  '<div class="ex"><span class="num">N5</span><span class="name">Open chord shapes</span><span class="dose">3 min · place it, strum it, say its notes · Start: my last two chords take turns</span></div>'+
+  '<div class="ex"><span class="num">N5</span><span class="name">Open chord shapes</span><span class="dose">3 min · place, strum, say the notes · two chords take turns; tap one twice to hold it</span></div>'+
   '<div class="cue">'+W[0]+'</div><div><div class="lbl">Feel</div><div class="txt">'+W[1]+'</div></div><div><div class="lbl">Feedback</div><div class="txt">'+W[2]+'</div></div>';}
 const SCALES={maj:{name:"major pentatonic",btn:"Major pent",md:"maj",roles:{0:"root",2:"other",4:"third",7:"fifth",9:"other"},steps:{0:0,2:1,4:2,7:4,9:5},deg:{0:"1",2:"2",4:"3",7:"5",9:"6"}},
   min:{name:"minor pentatonic",btn:"Minor pent",md:"min",roles:{0:"root",3:"third",5:"other",7:"fifth",10:"seventh"},steps:{0:0,3:2,5:3,7:4,10:6},deg:{0:"1",3:"♭3",5:"4",7:"5",10:"♭7"}},
@@ -769,6 +770,9 @@ function draw(){
         el("circle",{cx:mx(k),cy:sy(i),r:R*1.06,fill:"var(--"+role+")",stroke:"#fff","stroke-width":4.5,"data-role":role},g);
         const t=el("text",{x:mx(k),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":700,"font-size":FS,fill:role==="third"?"#1D2421":"#fff"},g);
         t.innerHTML=sharpSplit(spell(SHR,SHC.q,civ));
+        const fg=SHC.g[i];if(fg>0){const bx=mx(k)+R*0.78,by=sy(i)-R*0.78,br=Math.max(19,R*0.5);
+          el("circle",{cx:bx,cy:by,r:br,fill:"#fff",stroke:"var(--navy)","stroke-width":3,"data-finger":fg},g);
+          const ft=el("text",{x:bx,y:by+br*0.38,"text-anchor":"middle","font-family":"'HS Head','Barlow Condensed',sans-serif","font-weight":700,"font-size":br*1.25,fill:"#1F3864"},g);ft.textContent=fg;}
         g.addEventListener("touchstart",e=>{e.preventDefault();pluck(m);},{passive:false});g.addEventListener("mousedown",()=>pluck(m));READY.push(m);continue;}
       if(PW){const r=PWR[i+","+k];if(!r){if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP);if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);twoNames(t,m,sy(i),FS*0.95);}continue;}
         const g=el("g",{style:"cursor:pointer",opacity:CAP&&k<CAP?.35:1},svg);
@@ -838,7 +842,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 function noteRow(){
   const box=$("#notes");box.innerHTML="";
   if(shapeOn()){SHAPE_ORDER.forEach(n=>{const b=document.createElement("button");b.innerHTML='<span class="chn">'+n+'</span>';
-    b.className=n===S.shape?"on":n===S.shapePrev?"prev":"";b.onclick=()=>{if(n!==S.shape){S.shapePrev=S.shape;S.shape=n;store("shape",n);store("shapePrev",S.shapePrev);}noteRow();draw();};box.appendChild(b);});return;}
+    b.className=n===S.shape?"on":n===S.shapePrev?"prev":"";b.onclick=()=>{if(n!==S.shape){S.shapePrev=S.shape;S.shape=n;}else S.shapePrev=n;store("shape",S.shape);store("shapePrev",S.shapePrev);noteRow();draw();};box.appendChild(b);});return;}
   const g1=t=>t.length>1?t[0]+'<span class="sh">'+t[1]+"</span>":t;
   P.forEach((n,i)=>{const b=document.createElement("button"),nm=bothNames(i);b.innerHTML=nm.length>1?'<span class="two">'+g1(nm[0])+'</span><span class="two">'+g1(nm[1])+'</span>':n;
     if(i===S.note)b.className="on";b.onclick=()=>pickNote(i);box.appendChild(b);});
@@ -1252,7 +1256,7 @@ $("#bfcAcc").onclick=()=>{BF.acc=!BF.acc;store("bfcAcc",BF.acc);T.flat=!BF.acc;b
 var MINB=false,MINN=false;
 function setMinB(on){if(MINB===on)return;MINB=on;$("#bfcSheet").classList.toggle("min",on);drawBfc();}
 function setMinN(on){if(MINN===on)return;MINN=on;fit();}
-function minApply(){const on=MINN&&ROOM==="neck"&&typeof nfShown==="function"&&nfShown();$("#app").classList.toggle("min",on);}
+function minApply(){const on=MINN&&ROOM==="neck"&&typeof nfShown==="function"&&nfShown()&&!shapeOn();$("#app").classList.toggle("min",on);}
 /* ---------- Follow: one engine for W1 and Neck. My click walks a path: picks per note on each step, the accent where I land ---------- */
 const FOL={owner:null,path:[],step:-1,onStep:null,onEnd:null,stopAt:false,ended:false,endT:null};
 function folStart(o){if(T.run)stopT();
@@ -1272,9 +1276,9 @@ const NF={on:load("nfFol",true),picks:load("nfPicks",4),start:load("nfPicks",4),
 function nfShown(){return ROOM==="neck"&&PLACES[WHERE].includes("time")&&(["one","scale","power"].includes(S.view)||shapeOn());}
 function nfBar(){return shapeOn()||(S.view==="power"&&(S.pw==="2"||S.pw==="3"));}
 function nfBeatsPer(){return nfBar()?TB.beats:NF.picks;}
-function nfSig(){return JSON.stringify([S.view,S.pos,S.scale,S.note,S.pw,S.pair,S.inst,S.capo,INST.guitar.name,S.std,S.cmode,S.shape,S.shapePrev]);}
+function nfSig(){return JSON.stringify([S.view,S.pos,S.scale,S.note,S.pw,S.pair,S.inst,S.capo,INST.guitar.name,S.std,S.cmode,S.shape,S.shapePrev,S.cbars]);}
 function nfLabel(){const md=chordMode();
-  if(shapeOn())return S.shape+" and "+S.shapePrev+" changes, one per bar";
+  if(shapeOn())return S.shape===S.shapePrev?S.shape+" held, 8 bars":S.shape+" and "+S.shapePrev+" changes, "+(S.cbars===1?"1 bar":"2 bars")+" each";
   if(S.view==="scale")return rootName(S.note,SCALES[S.scale].md)+" "+{maj:"major pent",min:"minor pent",major:"major",natmin:"natural minor"}[S.scale]+", Position "+fretName(S.pos);
   if(S.view==="one")return nameSlash(S.note)+", every string";
   if(S.pw==="2"||S.pw==="3")return rootName(S.note,"maj")+"5, Power "+S.pw+", up the neck";
@@ -1283,7 +1287,7 @@ function nfLabel(){const md=chordMode();
 function upBack(up){return up.length<2?up:up.concat(up.slice(0,-1).reverse());}
 function nfPath(){
   /* Changes: my last two chords take turns, one per bar, four times each */
-  if(shapeOn()){if(S.shape===S.shapePrev)return [];const P2=[];for(let b=0;b<8;b++){const ch=b%2?S.shapePrev:S.shape;P2.push({c:shapeCells(ch),ch,root:true,lo:0,i:0});}return P2;}
+  if(shapeOn()){const P2=[],nb=S.shape===S.shapePrev?8:8*S.cbars;for(let b=0;b<nb;b++){const ch=Math.floor(b/S.cbars)%2?S.shapePrev:S.shape;P2.push({c:shapeCells(ch),ch,root:true,lo:0,i:0});}return P2;}
   if(S.view==="one")return upBack(NKP.cells.slice().sort((a,b)=>a.i-b.i||a.k-b.k));
   if(S.view==="scale"){if(S.pos<0)return [];const c=NKP.cells.slice().sort((a,b)=>a.m-b.m||a.i-b.i),r=c.findIndex(x=>x.root);return r<0?[]:upBack(c.slice(r));}
   if(nfBar())return upBack(NKP.shapes.slice().sort((a,b)=>a.lo-b.lo||a.i-b.i));
@@ -1297,6 +1301,8 @@ function nfEnd(){stopT();NF.wait=true;nfRender();}
 function nfPaint(){const svg=$("#neck");if(!svg)return;const old=svg.querySelector("#nfLayer");if(old)old.remove();
   if(FOL.owner!=="neck"||FOL.step<0||!NKP.geo)return;
   const g=el("g",{id:"nfLayer","pointer-events":"none"},svg),{mx,sy,R}=NKP.geo,cur=FOL.path[FOL.step],nx=FOL.path[FOL.step+1];
+  /* Shape: the chord's own dots show where I am; only the next chord's dashed rings show, when it changes */
+  if(shapeOn()){if(nx&&nx.ch!==cur.ch)nx.c.forEach(([i,k])=>el("circle",{cx:mx(k),cy:sy(i),r:R+9,fill:"none",stroke:"var(--cue)","stroke-width":4,"stroke-dasharray":"8 6","data-fol":"next"},g));return;}
   if(nx)nx.c.forEach(([i,k])=>el("circle",{cx:mx(k),cy:sy(i),r:R+9,fill:"none",stroke:"var(--cue)","stroke-width":3,"stroke-dasharray":"7 6",opacity:.6,"data-fol":"next"},g));
   cur.c.forEach(([i,k])=>el("circle",{cx:mx(k),cy:sy(i),r:R+10,fill:"none",stroke:"var(--cue)","stroke-width":8,"data-fol":"now"},g));}
 function nfDots(){const b=$("#nfBeats");if(T.run&&FOL.owner==="neck")return;b.innerHTML="";const n=nfBeatsPer();
@@ -1307,6 +1313,11 @@ function nfRender(){const row=$("#nfRow");if(!row)return;const shown=nfShown();r
   ["#nfPerLbl","#nfPicks","#nfBeats","#nfSlow","#nfBpm","#nfFast","#nfAcc","#nfGo"].forEach(id=>$(id).hidden=!on);
   $("#nfHint").hidden=on;if(on&&nfBar()){$("#nfPerLbl").hidden=true;$("#nfPicks").hidden=true;}$("#nfPer").hidden=!(on&&nfBar());
   $("#nfCM").hidden=!(on&&NF.wait);if(on&&NF.wait)$("#nfBeats").hidden=true;
+  {const so=on&&shapeOn(),hold=S.shape===S.shapePrev;if(so)$("#nfPer").hidden=true;$("#nfPair").hidden=!so;$("#nfCbLbl").hidden=!so||hold;$("#nfCbars").hidden=!so||hold;
+   if(so){const cur=run&&FOL.step>=0?FOL.path[FOL.step].ch:null;$("#nfPair").innerHTML=hold?S.shape+" held":(cur===S.shapePrev?S.shape:'<u>'+S.shape+'</u>')+" and "+(cur===S.shapePrev?'<u>'+S.shapePrev+'</u>':S.shapePrev);
+     $("#nfCbars").innerHTML=[1,2].map(n=>'<button data-n="'+n+'"'+(n===S.cbars?' class="on"':'')+'>'+(n===1?"1 bar":"2 bars")+'</button>').join("");
+     $("#nfCbars").querySelectorAll("button").forEach(x=>x.onclick=()=>{S.cbars=+x.dataset.n;store("cbars",S.cbars);NF.wait=false;if(run)stopT();nfRender();});}}
+  if(!$("#nfCbars").hidden)$("#nfCbars").querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.n===S.cbars));
   $("#nfPicks").innerHTML=[4,3,2,1].map(n=>'<button data-n="'+n+'"'+(n===NF.picks?' class="on"':'')+'>'+n+'</button>').join("");
   $("#nfPicks").querySelectorAll("button").forEach(x=>x.onclick=()=>{NF.picks=NF.start=+x.dataset.n;store("nfPicks",NF.picks);NF.wait=false;if(run){stopT();nfStart();}else nfRender();});
   $("#nfStreak").innerHTML=[0,1,2].map(i=>'<span class="sdot'+(i<T.streak?" on":"")+'"></span>').join("");
