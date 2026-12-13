@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
-<title>My guitar app · 12-13-26 · test c · not my log</title>
+<title>My guitar app · 12-13-26 · test d · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -510,7 +510,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-13-26 · test c · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-13-26 · test d · not my log</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -521,7 +521,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-13-26 · test c · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-13-26 · test d · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -743,7 +743,7 @@ function draw(){
   if(S.inst==="guitar"){const tb=(STD||SHPT)?TUN.std:INST.guitar;$("#tname").textContent=tb.name;$("#tnotes").textContent=tb.notes;}
   {const sb=$("#stdBtn");sb.hidden=!SONGTUNE;sb.textContent=STD?"Back to "+INST.guitar.name+(S.capo?" · Capo "+S.capo:""):"Standard";sb.classList.toggle("on",STD);}
   const svg=$("#neck");svg.innerHTML="";READY=[];NKP={cells:[],shapes:[],pairs:[],geo:null};
-  const W=1320,top=CAP?62:30,bot=72,nutX=104,endX=W-14;
+  const W=1320,top=(CAP?62:30)+(SHP?24:0),bot=72,nutX=104,endX=W-14;
   // the neck grows to the height the screen gives it (strings spread up to a natural limit)
   const ratio=(svg.clientHeight||600)/(svg.clientWidth||1300);
   const MIN=$("#app").classList.contains("min"),maxSp=S.inst==="uke"?(MIN?140:124):(MIN?124:104);
@@ -1292,7 +1292,7 @@ $("#bfcAcc").onclick=()=>{BF.acc=!BF.acc;store("bfcAcc",BF.acc);T.flat=!BF.acc;b
 var MINB=false,MINN=false;
 function setMinB(on){if(MINB===on)return;MINB=on;$("#bfcSheet").classList.toggle("min",on);drawBfc();}
 function setMinN(on){if(MINN===on)return;MINN=on;fit();}
-function minApply(){const on=MINN&&ROOM==="neck"&&typeof nfShown==="function"&&nfShown()&&!shapeOn();$("#app").classList.toggle("min",on);}
+function minApply(){const on=MINN&&ROOM==="neck"&&typeof nfShown==="function"&&nfShown();$("#app").classList.toggle("min",on);}
 /* ---------- Follow: one engine for W1 and Neck. My click walks a path: picks per note on each step, the accent where I land ---------- */
 const FOL={owner:null,path:[],step:-1,onStep:null,onEnd:null,stopAt:false,ended:false,endT:null};
 function folStart(o){if(T.run)stopT();
