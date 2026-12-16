@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-16-26 · test a · not my log</title>
+<title>My guitar app · 12-16-26 · test b · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -364,13 +364,13 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .bfcrow .again[hidden]{display:none}
 .nfrow .cnt{font:700 22px/1 var(--head);color:var(--muted);white-space:nowrap}.nfrow .cnt b{color:var(--cue);font-size:26px}
 /* Today: my tiles, any order */
-.tdlast{font:700 40px/1.15 var(--head);color:var(--cue)}.tdlast small{display:block;font:600 22px/1.3 var(--body);color:var(--muted);margin-top:6px}
-.tdtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.tdtile{text-align:left;display:flex;flex-direction:column;gap:8px;min-height:240px;padding:16px 18px;border-radius:16px;border:3px solid var(--line);background:var(--panel);color:var(--ink)}
-.tdtile .tn{font:600 20px/1 var(--mono);color:var(--muted)}
-.tdtile .tt{font:700 44px/1 var(--head);color:var(--navy)}
-.tdtile .ts{font:600 26px/1.25 var(--body);color:var(--ink)}
-.tdtile .tb{margin-top:auto;font:600 20px/1 var(--mono);color:var(--muted)}
+.tdlast{font:700 52px/1.15 var(--head);color:var(--cue)}.tdlast small{display:block;font:600 26px/1.3 var(--body);color:var(--muted);margin-top:6px}
+.tdtiles{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));grid-auto-rows:minmax(260px,1fr);gap:16px;padding-bottom:8px}
+.tdtile{text-align:left;display:flex;flex-direction:column;gap:12px;min-height:0;padding:22px 24px;border-radius:16px;border:3px solid var(--line);background:var(--panel);color:var(--ink)}
+.tdtile .tn{font:600 26px/1 var(--mono);color:var(--muted)}
+.tdtile .tt{font:700 56px/1 var(--head);color:var(--navy);white-space:nowrap}
+.tdtile .ts{font:600 32px/1.25 var(--body);color:var(--ink)}
+.tdtile .tb{margin-top:auto;font:600 26px/1 var(--mono);color:var(--muted)}
 .tdtile.done{border-color:#3a8a5a}.tdtile.done .tn::after{content:" ✓";color:#3a8a5a;font-weight:700}
 /* upright on my iPad: Today, Play and Log read top to bottom; the neck's own buttons step out of the top row */
 @media (orientation:portrait){
@@ -437,7 +437,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     <div class="ckey" id="ckey"></div>
     <div class="bfcrow nfrow" id="nfRow" hidden><span class="olbl" id="nfPerLbl">Picks per note</span><span id="nfPicks"></span><span class="nfper" id="nfPer" hidden>One per bar</span><span class="olbl" id="nfCbLbl" hidden>Each chord</span><span id="nfCbars" hidden></span>
       <span id="nfBeats" class="bbeats"></span>
-      <span class="nfhint" id="nfHint" hidden>Follow walks it with my click.</span><span class="spacer"></span>
+      <span class="cnt" id="nfCnt" hidden></span><span class="nfhint" id="nfHint" hidden>Follow walks it with my click.</span><span class="spacer"></span>
       <span class="nfpair" id="nfPair" hidden></span><button id="nfSlow">−5</button><span class="pos" id="nfBpm">80 bpm</span><button id="nfFast">+5</button><button id="nfAcc">Accent on</button><button id="nfFol">Follow on</button><button id="nfAgain" class="again" hidden>Again</button><button id="nfGo" class="bgo">Start</button></div>
     <svg id="neck" preserveAspectRatio="xMidYMid meet" aria-label="Fretboard"></svg>
   </div>
@@ -566,7 +566,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-16-26 · test a · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-16-26 · test b · not my log</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -577,7 +577,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-16-26 · test a · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-16-26 · test b · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -881,7 +881,7 @@ function draw(){
       const natural=P[pc].length===1;
       const show=SC?!!role:S.view==="one"?isNote:S.view==="chord"?!!role:(natural||!!role);
       if(!show){
-        if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP,SC?(S.pos<0?.33:inPos(k,i)?.75:.05):(S.view==="chord"||S.view==="one")?.33:1);
+        if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP,SC?(S.pos<0?.33:inPos(k,i)?.75:.05):S.view==="one"?.6:S.view==="chord"?.33:1);
         if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);twoNames(t,m,sy(i),FS*0.95);}
         continue;}
       if(!(CAP&&k<CAP)&&((S.view==="one"&&isNote)||(SC&&S.pos>=0&&inBoxC(i,k))))NKP.cells.push({c:[[i,k]],i,k,m,root:iv===0});
@@ -1352,7 +1352,7 @@ function bfcRun(){BF.step=-1;T.flat=!BF.acc;folStart({owner:"bfc",path:BPATH,bea
 /* 12-16-26: Follow moves on by itself; Again plays this count once more */
 function bfcTripEnd(){if(BF.again>0){BF.again--;bfcRun();return;}
   const nx={4:3,3:2,2:1}[BF.picks];
-  if(nx){BF.picks=nx;store("bfcPicks",nx);drawBfc();bfcRun();}else{stopT();setMinB(false);bfcClickLbl();toast("Breakfast done. Tap Done.");}}
+  if(nx){BF.picks=nx;store("bfcPicks",nx);drawBfc();bfcRun();toast("Now "+nx+" per note");}else{stopT();setMinB(false);bfcClickLbl();toast("Breakfast done. Tap Done.");}}
 function bfcFolLbl(){$("#bfcFol").textContent=BF.fol?"Follow on":"Follow off";$("#bfcFol").classList.toggle("on",BF.fol);}
 function bfcClickLbl(){bfcFolLbl();{const r=T.run&&FOL.owner==="bfc",a=$("#bfcAgain");a.hidden=!r;a.textContent=BF.again?"Again · "+BF.again:"Again";a.classList.toggle("on",BF.again>0);$("#bfcAcc").hidden=r;$("#bfcFol").hidden=r;}$("#bfcBpm").textContent=T.bpm+" bpm";$("#bfcGo").textContent=T.run?"Stop":"Start";$("#bfcGo").classList.toggle("run",T.run);$("#bfcAcc").textContent=BF.acc?"Accent on":"Accent off";$("#bfcAcc").classList.toggle("on",BF.acc);}
 function bfcWhere(){document.querySelectorAll("#bfcPlace button").forEach(b=>b.classList.toggle("on",b.dataset.w===WHERE));$("#bfcClickBox").style.display=WHERE==="class"?"none":"";if(WHERE==="class"&&T.run)stopT();if(WHERE==="class")setMinB(false);bfcClickLbl();}
@@ -1408,7 +1408,7 @@ function nfStart(){const path=nfPath();
   folStart({owner:"neck",path,beatsPer:nfBeatsPer(),accOn:NF.acc,acc:s=>s.root,stopAt:true,onStep:()=>{if(shapeOn())draw();else nfPaint();},onEnd:nfEnd});nfRender();}
 /* 12-16-26: Follow moves on by itself: 4 3 2 1 per note, one breath bar between trips; Again plays this count once more. After the last trip my day logs what I followed */
 function nfEnd(){if(NF.again>0){NF.again--;nfStart();return;}
-  if(!nfBar()&&NF.picks>1){NF.picks--;nfStart();return;}
+  if(!nfBar()&&NF.picks>1){NF.picks--;nfStart();toast("Now "+NF.picks+" per note");return;}
   const D=days(),fol=Object.assign({},(D[TD]||{}).fol||{}),k=NF.lbl+"|"+T.bpm;fol[k]=(fol[k]||0)+1;touchDay({fol});
   stopT();NF.picks=NF.start;setMinN(false);nfRender();toast(nfBar()?"Done. In my log.":"4 3 2 1 done. In my log.");}
 /* the note I'm on: a bold rust ring; the next note: a faint outline */
@@ -1437,6 +1437,7 @@ function nfRender(){const row=$("#nfRow");if(!row)return;const shown=nfShown();r
   $("#nfAcc").textContent=NF.acc?"Accent on":"Accent off";$("#nfAcc").classList.toggle("on",NF.acc);
   $("#nfFol").textContent=on?"Follow on":"Follow off";$("#nfFol").classList.toggle("on",on);
   $("#nfGo").textContent=run?"Stop":"Start";$("#nfGo").classList.toggle("run",run);
+  {const c=$("#nfCnt");c.hidden=!(on&&run&&!nfBar());c.innerHTML="<b>"+NF.picks+"</b> per note"+(NF.picks>1?" · then "+(NF.picks-1):" · last");}
   {const a=$("#nfAgain");a.hidden=!(on&&run);a.textContent=NF.again?"Again · "+NF.again:"Again";a.classList.toggle("on",NF.again>0);if(run){$("#nfAcc").hidden=true;$("#nfFol").hidden=true;}}}
 function nfAfterDraw(){
   /* my box moved while Follow runs: the walk carries on from the same spot at the new fret */
