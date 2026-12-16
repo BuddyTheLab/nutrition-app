@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-16-26 · test e · not my log</title>
+<title>My guitar app · 12-16-26 · test f · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -581,7 +581,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-16-26 · test e · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-16-26 · test f · not my log</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><a id="dFs" class="sbtn on" hidden>forScore</a><button id="dNeck" class="sbtn" hidden>On my neck</button><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -592,7 +592,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-16-26 · test e · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-16-26 · test f · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -1132,10 +1132,10 @@ const TUN={
   opena:{name:"Open A",notes:"E A E A C♯ E",midi:[40,45,52,57,61,64]}
 };
 const STYLES={
-  bg:{pages:[["Bluegrass exercises","Bluegrass Exercises - Jake Workman"],["Major sequences in 4s","Major Sequences in 4s"],["6th and 5th string root chords","6th and 5th String Root Chords"]],name:"Bluegrass and flatpicking",cue:"Down on the beat, up in between. The pick stays small.",tun:["std","dropd","ddropd","opena"],
+  bg:{drills:["F5"],pages:[["Bluegrass exercises","Bluegrass Exercises - Jake Workman"],["Major sequences in 4s","Major Sequences in 4s"],["6th and 5th string root chords","6th and 5th String Root Chords"]],name:"Bluegrass and flatpicking",cue:"Down on the beat, up in between. The pick stays small.",tun:["std","dropd","ddropd","opena"],
       sheets:[["B1","My bluegrass sheet, from my binder"]]},
   folk:{name:"Folk, fingerstyle and Celtic",cue:"My thumb keeps the bass. My fingers sing on top.",tun:["std","dropd","ddropd","dadgad","opend","opendm","openc"],
-      sheets:[["F1","My fingerstyle sheet, from my binder"]],drills:["F2","F3","F4"]},
+      sheets:[["F1","My fingerstyle sheet, from my binder"]],drills:["F2","F3","F4","F5"]},
   rock:{name:"Folk rock and acoustic rhythm",cue:"My strumming hand never stops. It just misses the strings.",tun:["std","openg","dropd","ddropd","rain","opene"],sheets:[],drills:["R1"]},
   blues:{pages:[["Pentatonic sequences in 3s","Pentatonic Sequences in 3s"]],name:"Blues and lead",cue:"I hear the note before I bend to it.",tun:["std","opene","openg","opend"],sheets:[]},
   jazz:{pages:[["Fretboard Essentials 1","Fretboard Essentials Book 1"],["Fretboard Essentials 3","Fretboard Essentials Book 3"],["Long arpeggio studies","Long Arpeggio Studies"],["3-note jazz voicings","3-Note Jazz Voicings"],["Jazz and blues chords","Jazz and Blues Chords"]],name:"Jazz and chords",cue:"Hear the colour: root, 3rd, 5th, 7th.",tun:["std"],sheets:[]}
@@ -1150,6 +1150,9 @@ const DRILLS={
   F4:{fs:"My Drills",bm:"F4 Low D drills",neck:true,name:"Low D drills",cue:"The low D rings under everything.",dose:"Drop D or Double drop D · 60 bpm",
     steps:["Notes in 4ths on the low D string.","One-finger chords on the low three strings.","A low-D drone under a melody.","Chord-tone targets in D: root, 3rd, 5th, 7th."],
     feel:"My thumb lets the low D ring; my fretting hand stays light.",fb:"The drone stays steady under the melody, and each target lands where I hear it."},
+  F5:{fs:"My Drills",bm:"F5 Hybrid picking",name:"Hybrid picking",cue:"Pick low, fingers high, one hand.",dose:"60 bpm · three clean, +5",
+    steps:["My pick on the beat on the low strings; my middle finger on the B string on the “and”.","Pinch: my pick and middle finger together on beat 1, then apart.","Middle and ring together on two top strings; my pick keeps the bass.","A roll over G: pick, middle, ring, middle.","Play it: a Carl Miner passage, slowly, my pick on the bass."],
+    feel:"My pick stays small and light between thumb and index; my middle and ring fingers curl in and pluck up from just under the strings.",fb:"Pick notes and fingertip notes ring at the same volume; I can't tell which made which."},
   R1:{name:"Drum kit on my guitar",cue:"Kick, hat, snare: one groove.",dose:"60 bpm · counting 1 & 2 & 3 & 4 &",
     kit:"Kick: the open D string with my thumb. Hi-hat: the D on the B string, 3rd fret, with my middle finger. Snare: a quick downstroke with the backs of my index and middle nails across the top strings on 2 and 4, my fretting hand lying lightly on the strings to mute.",
     steps:["Hi-hat alone, steady eighths.","Swing them, the downbeats a touch louder; my fretting hand lifts to shorten the offbeats.","Kick alone on 1 and the “and” of 2, kept short.","Hi-hat and kick together.","Add the snare on 2 and 4.","Then over a chord, then under a song."],
