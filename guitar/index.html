@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>My guitar app · 12-13-26</title>
+<title>My guitar app · 12-16-26</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -132,7 +132,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .streak{display:flex;align-items:center;gap:14px;font:600 24px/1.2 var(--body);color:var(--ink);min-height:40px}
 .sdot{display:inline-block;width:26px;height:26px;border-radius:50%;border:3px solid #3a8a5a;margin-right:6px}
 .sdot.on{background:#3a8a5a}
-.opts{flex:0 0 auto;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.opts{flex:0 0 auto;display:flex;gap:22px;flex-wrap:nowrap;align-items:center}
 .opt{display:flex;align-items:center;gap:10px}
 .olbl{font:700 20px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small)}
 .toast{color:var(--cue);font-weight:700}
@@ -174,7 +174,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .wd{flex:1;text-align:center;border-radius:12px;background:var(--chip);padding:8px 0;border:3px solid transparent;font:700 24px/1 var(--head);color:var(--ink)}
 .wd span{display:block;font:600 18px/1.4 var(--mono);color:var(--muted)}
 .wd.on{background:#3a8a5a;color:#fff}.wd.on span{color:#fff}.wd.now{border-color:var(--navy)}
-.drows{display:grid;grid-template-columns:120px minmax(0,300px) 120px 1fr;row-gap:4px;column-gap:16px;font:600 22px/1.3 var(--body)}
+.drows{display:grid;grid-template-columns:120px minmax(0,340px) 1fr;row-gap:4px;column-gap:16px;font:600 22px/1.3 var(--body)}
 .drows .m{font-family:var(--mono);color:var(--muted)}.drows em{color:var(--cue);font-style:normal}
 .lfoot{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:6px}
 .lfoot .lold{margin-right:auto}
@@ -344,13 +344,75 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .notes button .chn{font:700 calc(27px*var(--w))/1 var(--head)}
 .ckey .kch .kc.tap{text-decoration:underline dotted 2px;text-underline-offset:5px;cursor:pointer}
 #bfcSheet.min .bfcgrid{display:none!important}
+/* 12-16-26: my words fold to one line (number, name, cue); Feel · Feedback opens them, on every page at once */
+.wtog{margin-left:auto;align-self:center;flex:none;font:600 20px/1 var(--head);min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--muted);white-space:nowrap}
+.words .wtog{grid-column:1/-1;justify-self:end;margin-top:-4px}
+.words.fold{display:flex!important;align-items:center;gap:18px;min-height:0!important;padding-top:8px;flex-wrap:nowrap}
+.words.fold .ex{flex:none;grid-column:auto}.words.fold .dose{display:none}
+.words.fold .lbl,.words.fold .txt{display:none}
+.words.fold>div:not(.ex):not(.cue):not(:has(.cue)){display:none}
+.words.fold .cue{font-size:calc(30px*var(--w));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.words.fold .wtog{margin:0 0 0 auto}
+.bfcgrid.fold{display:flex;align-items:center;gap:22px;padding-top:8px}
+.bfcgrid.fold>div:first-child,.bfcgrid.fold .bfcff,.bfcgrid.fold .bfcdose{display:none}
+.bfcgrid.fold .bfch.cue{margin:0}
+.bfcgrid .wtog{grid-column:1/-1;justify-self:end}
+/* Guitar · Uke on my tuning line */
+.tuning #inst{align-self:center;margin-right:6px}
+/* Again: Follow plays this count once more; rust while it waits */
+.bfcrow .again{background:var(--panel);color:var(--navy);border:3px solid var(--navy)}
+.bfcrow .again.on{background:var(--cue);color:var(--on-cue);border-color:var(--cue)}
+.bfcrow .again[hidden]{display:none}
+.nfrow .cnt{font:700 22px/1 var(--head);color:var(--muted);white-space:nowrap}.nfrow .cnt b{color:var(--cue);font-size:26px}
+/* Today: my tiles, any order */
+.tdlast{font:700 52px/1.15 var(--head);color:var(--cue)}.tdlast small{display:block;font:600 26px/1.3 var(--body);color:var(--muted);margin-top:6px}
+.tdtiles{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));grid-auto-rows:minmax(260px,1fr);gap:16px;padding-bottom:8px}
+.tdtile{text-align:left;display:flex;flex-direction:column;gap:12px;min-height:0;padding:22px 24px;border-radius:16px;border:3px solid var(--line);background:var(--panel);color:var(--ink)}
+.tdtile .tn{font:600 26px/1 var(--mono);color:var(--muted)}
+.tdtile .tt{font:700 56px/1 var(--head);color:var(--navy);white-space:nowrap}
+.tdtile .ts{font:600 32px/1.25 var(--body);color:var(--ink)}
+.tdtile .tb{margin-top:auto;font:600 26px/1 var(--mono);color:var(--muted)}
+.tdtile.done{border-color:#3a8a5a}.tdtile.done .tn::after{content:" ✓";color:#3a8a5a;font-weight:700}
+/* upright on my iPad: Today, Play and Log read top to bottom; the neck's own buttons step out of the top row */
+@media (orientation:portrait){
+  .neckonly.hide{display:none}
+  .songrow{flex-wrap:wrap}.songrow .sbtns{flex:1 1 100%}
+  .stylerow{flex-wrap:wrap}.stylerow .drillbtns{margin-left:0}
+  .words{grid-template-columns:1fr 1fr}.words .ex,.words>div:has(.cue){grid-column:1/-1}
+  .drows{grid-template-columns:90px minmax(0,1fr) 1.2fr}
+  .ltoday{flex-wrap:wrap}
+  .tdtiles{grid-template-columns:1fr 1fr}
+}
+/* my iPad mini upright: the top row tightens to one line */
+@media (orientation:portrait) and (max-width:900px){
+  #app{padding:8px 12px 6px}.bar{gap:5px}.rooms{gap:4px}
+  .room{font-size:21px;padding:8px 10px;min-height:44px}
+  #wseg button{font-size:19px;padding:0 10px}
+  .mini{margin-left:2px;padding-right:6px}.mini button{padding:0 7px;font-size:21px}#mdots{gap:5px}.mdot{width:20px;height:20px}
+  .bigbtn{font-size:28px;padding:0 16px}.songcard .stitle{font-size:50px}
+}
+/* 12-16-26 test d: Play is my song, three big buttons and my drills, sized for arm's length */
+#playRoom .bands{gap:22px}
+#playRoom .songcard .stitle{font-size:84px}#playRoom .songcard .sartist{font-size:36px}
+#playRoom .pchip{font-size:30px;padding:12px 18px}
+#playRoom .songrow{flex-direction:column;align-items:stretch;gap:20px}
+#playRoom .songrow .sbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:0}
+#playRoom .songrow .bigbtn{min-height:120px;font-size:44px}#playRoom #bSong.ghost{font-size:40px}
+#playRoom .stylerow{flex-direction:column;align-items:stretch;gap:14px}
+#playRoom .stylerow .stname{font-size:42px}#playRoom .stylerow .stcue{font-size:32px}
+#playRoom .stylerow .drillbtns{margin-left:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#playRoom .dlbl{font-size:24px;margin:6px 0 -4px}
+#dFs{display:flex;align-items:center;text-decoration:none}#dFs[hidden]{display:none}
+#playRoom a.drillbtn{text-decoration:none;background:var(--panel);border:3px solid var(--navy);color:var(--navy)}
+#playRoom .drillbtn{min-height:110px;font-size:34px;padding:0 22px}#playRoom .drillbtn .num{font-size:28px}
 </style>
 </head>
 <body>
 <div id="app">
   <div class="bar">
     <div class="rooms">
-      <span class="wtop"><small>WHERE I AM</small><span class="seg" id="wseg"><button data-w="home" class="on">Home</button><button data-w="class">Class</button></span></span><span id="wname" hidden>Home</span>
+      <span class="wtop"><span class="seg" id="wseg"><button data-w="home" class="on">Home</button><button data-w="class">Class</button></span></span><span id="wname" hidden>Home</span>
+      <button class="room" data-r="today">Today</button>
       <button class="room on" data-r="neck">Neck</button>
       <button class="room" data-r="time">Time</button>
       <button class="room" data-r="play">Play</button>
@@ -362,10 +424,6 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
       <span id="mdots"></span>
     </div>
     <div class="spacer"></div>
-    <div class="seg neckonly" id="inst">
-      <button data-i="guitar" class="on">Guitar</button>
-      <button data-i="uke">Uke</button>
-    </div>
     <div class="seg neckonly" id="view">
       <button data-v="one" class="on">One note</button>
       <button data-v="chord">Chord</button>
@@ -375,14 +433,27 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     </div>
   </div>
 
+  <div id="todayRoom" class="roombox" hidden>
+    <div class="bands">
+      <div class="band"><div class="blbl">Next time, from last time</div><div class="tdlast" id="tdLast"></div></div>
+      <div class="tdtiles" id="tdTiles"></div>
+    </div>
+    <div class="words dw">
+      <div class="ex"><span class="num">D1</span><span class="name">My practice today</span><span class="dose">any order · skip any · the rooms stay one tap away</span></div>
+      <div class="cue">Start where last time left off.</div>
+      <div><div class="lbl">Feel</div><div class="txt">I sit down, read my line, and my hands already know where to go.</div></div>
+      <div><div class="lbl">Feedback</div><div class="txt">No time spent deciding. The first sound I make is music.</div></div>
+    </div>
+  </div>
+
   <div id="neckRoom" class="roombox">
   <div class="neckwrap">
-    <div class="tuning"><span class="tlbl">My tuning</span><span id="tname">Standard</span><span class="mono" id="tnotes">E A D G B E</span><button id="stdBtn" class="stdbtn" hidden>Standard</button><span class="lastline" id="lastline"></span></div>
+    <div class="tuning"><div class="seg" id="inst"><button data-i="guitar" class="on">Guitar</button><button data-i="uke">Uke</button></div><span class="tlbl">My tuning</span><span id="tname">Standard</span><span class="mono" id="tnotes">E A D G B E</span><button id="stdBtn" class="stdbtn" hidden>Standard</button><span class="lastline" id="lastline"></span></div>
     <div class="ckey" id="ckey"></div>
     <div class="bfcrow nfrow" id="nfRow" hidden><span class="olbl" id="nfPerLbl">Picks per note</span><span id="nfPicks"></span><span class="nfper" id="nfPer" hidden>One per bar</span><span class="olbl" id="nfCbLbl" hidden>Each chord</span><span id="nfCbars" hidden></span>
-      <span id="nfBeats" class="bbeats"></span><span class="nfcm" id="nfCM" hidden><button id="nfClean" class="clean">Clean</button><button id="nfMessy" class="messy">Messy</button><span id="nfStreak"></span></span>
-      <span class="nfhint" id="nfHint" hidden>Follow walks it with my click.</span><span class="spacer"></span>
-      <span class="nfpair" id="nfPair" hidden></span><button id="nfSlow">−5</button><span class="pos" id="nfBpm">80 bpm</span><button id="nfFast">+5</button><button id="nfAcc">Accent on</button><button id="nfFol">Follow on</button><button id="nfGo" class="bgo">Start</button></div>
+      <span id="nfBeats" class="bbeats"></span>
+      <span class="cnt" id="nfCnt" hidden></span><span class="nfhint" id="nfHint" hidden>Follow walks it with my click.</span><span class="spacer"></span>
+      <span class="nfpair" id="nfPair" hidden></span><button id="nfSlow">−5</button><span class="pos" id="nfBpm">80 bpm</span><button id="nfFast">+5</button><button id="nfAcc">Accent on</button><button id="nfFol">Follow on</button><button id="nfAgain" class="again" hidden>Again</button><button id="nfGo" class="bgo">Start</button></div>
     <svg id="neck" preserveAspectRatio="xMidYMid meet" aria-label="Fretboard"></svg>
   </div>
 
@@ -407,9 +478,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
       </div>
       <div class="tright">
         <button id="go" class="go">Start</button>
-        <div class="cm"><button id="clean" class="clean">Clean</button><button id="messy" class="messy">Messy</button></div>
-        <div class="streak"><span id="dots"></span><span id="msg">Three clean: +5 · Messy: back 10</span></div>
-        <div class="thard" id="thard"></div>
+        <div class="streak"><span id="msg">Three clean runs: +5 bpm. Messy: back 10.</span></div>
         <div class="thard"><b>First</b>A minute of egg shaker with my click, so the feel is in my body.</div>
       </div>
     </div>
@@ -418,9 +487,13 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
       <div class="opt"><span class="olbl">Beats</span><div class="seg" id="o-beats"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="8">8</button></div></div>
       <div class="opt"><span class="olbl">Click on</span><div class="seg" id="o-click"><button data-v="all" class="on">Every beat</button><button data-v="24">2 and 4</button></div></div>
       <div class="opt"><span class="olbl">Gap</span><div class="seg" id="o-gap"><button data-v="0" class="on">Off</button><button data-v="1">2 on · 2 off</button></div></div>
+
+    </div>
+    <div class="opts">
+      <div class="opt"><span class="olbl">Sound</span><div class="seg" id="o-sound"><button data-v="beep" class="on">Beep</button><button data-v="wood">Wood</button><button data-v="rim">Rim</button><button data-v="shaker">Shaker</button></div></div>
     </div>
     <div class="words tw">
-      <div class="ex"><span class="num">T1</span><span class="name">Lock in with the click</span><span class="dose" id="tdose">runs of 4 bars · Clean or Messy after each</span></div>
+      <div class="ex"><span class="num">T1</span><span class="name">Lock in with the click</span><span class="dose" id="tdose">runs of 4 bars</span></div>
       <div class="cue" id="tcue">Bury the click.</div>
       <div><div class="lbl">Feel</div><div class="txt" id="tfeel">My picking hand swings like a pendulum: down on the beat, loose at the wrist.</div></div>
       <div><div class="lbl">Feedback</div><div class="txt" id="tfb">My note covers the click. When the click pokes out, I'm early or late.</div></div>
@@ -431,8 +504,6 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   <div id="playRoom" class="roombox" hidden>
     <div class="bands">
       <div class="band songcard" id="songcard"></div>
-      <div class="band" id="todaybox"><div class="blbl">Today</div><div class="psteps" id="psteps"></div>
-        <div class="hard" style="margin-top:10px"><span class="olbl">Hard bit</span><input enterkeyhint="done" id="hardIn" autocomplete="off" placeholder="A phrase or bars, e.g. the G run into the chorus"></div></div>
       <div class="stylerow" id="stylebox"></div>
     </div>
     <div class="words pw">
@@ -447,7 +518,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   <div id="logRoom" class="roombox" hidden>
     <div class="bands">
       <div class="band"><div class="blbl">Today</div><div class="ltoday"><div class="lsong" id="lSong"></div>
-        <div class="tile"><b id="lClean">0</b><span>clean runs</span></div><div class="tile" id="lSteps"></div></div><div class="lfol" id="lFol"></div></div>
+        </div><div class="lfol" id="lFol"></div></div>
       <div class="band"><div class="blbl" id="lLastLbl">Next time</div><div class="lastbox" id="lLast"></div>
         <input enterkeyhint="done" id="lLine" autocomplete="off" placeholder="One line for next time: where I start, e.g. the B part at 70"></div>
       <div class="band"><div class="blbl" id="lWeekLbl">My week</div><div class="week" id="lWeek"></div></div>
@@ -478,8 +549,8 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="scol">
           <button id="fLib" class="sbtn find">From my forScore</button>
           <a id="fFind" class="sbtn find" target="_blank" rel="noopener">Find in Songsterr</a>
-          <label class="olbl">Songsterr link (optional)</label><input enterkeyhint="done" id="fUrl" autocomplete="off" placeholder="Paste from Songsterr's Share, or leave blank to search">
-          <label class="olbl">forScore title (optional)</label><input enterkeyhint="done" id="fFs" autocomplete="off" placeholder="Exactly as forScore shows it">
+          <label class="olbl">Listen link (optional)</label><input enterkeyhint="done" id="fUrl" autocomplete="off" inputmode="url" placeholder="Songsterr, Apple Music, YouTube or my recording">
+          <label class="olbl">forScore title (optional)</label><input enterkeyhint="done" id="fFs" autocomplete="off" placeholder="Blank: Title - Artist, my Library's way">
           <label class="olbl">Opens at (optional)</label><input enterkeyhint="done" id="fAt" autocomplete="off" placeholder="A page number, or a bookmark, e.g. B part">
           <label class="olbl">My guitar (optional)</label><input enterkeyhint="done" id="fGtr" autocomplete="off" placeholder="e.g. Collings D2H">
           <label class="olbl">My preset (optional)</label><input enterkeyhint="done" id="fPre" autocomplete="off" placeholder="e.g. Acoustic preset">
@@ -498,7 +569,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     <div class="bfcsub">Dan's warm-up, before every practice · <b class="bfcway">up the strings 1 2 3 4, down 4 3 2 1</b></div>
     <div class="bfcrow" id="bfcFretRow"><span class="olbl">Start fret</span><button id="bfcMinus">◀</button><span class="pos" id="bfcFret">1</span><button id="bfcPlus">▶</button><span class="gap" style="width:30px"></span><span class="olbl">Picks per note</span><span id="bfcPicks"></span></div>
     <div class="bfcrow" id="bfcClickBox"><span class="olbl">My click</span><span id="bfcBeats" class="bbeats"></span><span class="spacer"></span>
-      <button id="bfcSlow">−5</button><span class="pos" id="bfcBpm">80</span><button id="bfcFast">+5</button><button id="bfcAcc">Accent on</button><button id="bfcFol">Follow on</button><button id="bfcGo" class="bgo">Start</button></div>
+      <button id="bfcSlow">−5</button><span class="pos" id="bfcBpm">80</span><button id="bfcFast">+5</button><button id="bfcAcc">Accent on</button><button id="bfcFol">Follow on</button><button id="bfcAgain" class="again" hidden>Again</button><button id="bfcGo" class="bgo">Start</button></div>
     <svg id="bfcNeck" preserveAspectRatio="xMidYMid meet" aria-label="Breakfast of Champions on the neck"></svg>
     <div class="bfcgrid">
       <div><div class="bfch">Steps</div><ol>
@@ -511,10 +582,10 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-13-26</span></div>
+    <div class="foot"><span>My guitar app · 12-16-26</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
-    <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
+    <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><a id="dFs" class="sbtn on" hidden>forScore</a><button id="dNeck" class="sbtn" hidden>On my neck</button><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
     <div class="dgrid">
       <div><div class="lbl">Steps</div><div class="dkit" id="dKit"></div><ol class="dsteps" id="dSteps"></ol></div>
       <div class="dright"><div class="dose" id="dDose"></div><div class="cue" id="dCue"></div>
@@ -522,7 +593,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-13-26</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-16-26</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -664,6 +735,9 @@ function wake(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)(
   if(AC.state==="suspended")AC.resume();
   const b=AC.createBuffer(1,1,AC.sampleRate),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0);}catch(e){}}
 document.addEventListener("touchstart",()=>{wake();prebuild();},{once:true,passive:true});
+/* 12-16-26: when I come back from forScore or Songsterr, my click starts fresh on my next tap (iPadOS can leave a Home Screen app's old sound silent) */
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(typeof T!=="undefined"&&T.run)stopT();if(AC){try{AC.close();}catch(e){}AC=null;BUF={};}}});
+window.addEventListener("pageshow",e=>{if(e.persisted&&AC){try{AC.close();}catch(e2){}AC=null;BUF={};}});
 document.addEventListener("mousedown",()=>{wake();prebuild();},{once:true});
 function build(midi){
   if(!AC||BUF[midi])return;
@@ -823,7 +897,7 @@ function draw(){
       const natural=P[pc].length===1;
       const show=SC?!!role:S.view==="one"?isNote:S.view==="chord"?!!role:(natural||!!role);
       if(!show){
-        if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP,SC?(S.pos<0?.33:inPos(k,i)?.75:.05):S.view==="chord"?.33:1);
+        if(k>0)fretName2(svg,mx(k),sy(i),m,R,CAP&&k<CAP,SC?(S.pos<0?.33:inPos(k,i)?.75:.05):S.view==="one"?.6:S.view==="chord"?.33:1);
         if(k===0){const t=el("text",{x:mx(0),y:sy(i)+FS*0.35,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":FS*0.95,"font-weight":600,fill:"var(--ink)"},svg);twoNames(t,m,sy(i),FS*0.95);}
         continue;}
       if(!(CAP&&k<CAP)&&((S.view==="one"&&isNote)||(SC&&S.pos>=0&&inBoxC(i,k))))NKP.cells.push({c:[[i,k]],i,k,m,root:iv===0});
@@ -841,6 +915,7 @@ function draw(){
   if(AC)setTimeout(prebuild,0);
   chordKey();neckWords();
   if(NFREADY)nfAfterDraw();
+  if(ROOM==="neck")syncTempo();
 }
 var NKP={cells:[],shapes:[],pairs:[],geo:null},NFREADY=false,NROW=null;
 /* the words band follows the view: N1 for my notes, S1 in my Scale view */
@@ -861,7 +936,7 @@ const N4WORDS='<div class="ex"><span class="num">N4</span><span class="name">6th
  '<div class="cue">Skip the middle, sing the pair.</div>'+
  '<div><div class="lbl">Feel</div><div class="txt">My thumb and finger, or my pick and middle finger, pluck the two strings together. My fretting finger lies lightly on the string between.</div></div>'+
  '<div><div class="lbl">Feedback</div><div class="txt">I hear two notes, never three. The middle string stays quiet.</div></div>';
-function neckWords(){const w=$("#words");if(!w)return;if(N1WORDS===null)N1WORDS=w.innerHTML;w.classList.toggle("shp",shapeOn());const want=shapeOn()?shapeWords(shownGrip()):S.view==="scale"?S1WORDS:S.view==="power"?(S.pw==="3rds"?N3WORDS:S.pw==="6ths"?N4WORDS:(S.pw==="2"?N2WORDS.replace(", my pinky on the octave","").replace("Two or three notes","Two notes"):N2WORDS).replace("root on the 6th, then the 5th string",S.inst==="uke"?"root on the C string":"root on the 6th, then the 5th string")):N1WORDS;if(w.innerHTML!==want)w.innerHTML=want;}
+function neckWords(){const w=$("#words");if(!w)return;{const tg=w.querySelector(".wtog");if(tg)tg.remove();}if(N1WORDS===null)N1WORDS=w.innerHTML;w.classList.toggle("shp",shapeOn());const want=shapeOn()?shapeWords(shownGrip()):S.view==="scale"?S1WORDS:S.view==="power"?(S.pw==="3rds"?N3WORDS:S.pw==="6ths"?N4WORDS:(S.pw==="2"?N2WORDS.replace(", my pinky on the octave","").replace("Two or three notes","Two notes"):N2WORDS).replace("root on the 6th, then the 5th string",S.inst==="uke"?"root on the C string":"root on the 6th, then the 5th string")):N1WORDS;if(w.innerHTML!==want)w.innerHTML=want;if(typeof wtog==="function")wtog();}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#ckey .sbar button");if(!b)return;
   if(b.dataset.pw){S.pw=b.dataset.pw;store("pw",S.pw);}
   else if(b.dataset.pair!==undefined){S.pair[S.pw]=+b.dataset.pair;store("pair",S.pair);}
@@ -896,7 +971,7 @@ function noteRow(){
   nb.onclick=()=>pickNote(nx);box.appendChild(nb);
 }
 document.addEventListener("click",e=>{const k=e.target.closest&&e.target.closest("#ckey .kc.tap");if(!k)return;const d0=chordDef(k.dataset.ch),ch=d0.q==="maj"?rootName(d0.r,"maj"):k.dataset.ch;
-  S.view="chord";S.cmode="shape";store("cmode","shape");if(ch!==S.shape){S.shapePrev=S.shape;S.shape=ch;store("shape",ch);store("shapePrev",S.shapePrev);}
+  S.view="chord";store("view","chord");S.cmode="shape";store("cmode","shape");if(ch!==S.shape){S.shapePrev=S.shape;S.shape=ch;store("shape",ch);store("shapePrev",S.shapePrev);}
   document.querySelectorAll("#view button").forEach(x=>x.classList.toggle("on",x.dataset.v==="chord"));fit();});
 /* picking a note while my box moves takes the box to that note on the 6th string */
 function pickNote(n){
@@ -905,7 +980,7 @@ function pickNote(n){
   else{S.note=n;if(boxMoving()){S.pos=boxFor(n);store("pos",S.pos);if(NFREADY)NF.carry=true;}}
   noteRow();draw();}
 function seg(id,key){document.querySelectorAll(id+" button").forEach(b=>b.onclick=()=>{
-  S[key]=b.dataset[key==="inst"?"i":"v"];document.querySelectorAll(id+" button").forEach(x=>x.classList.toggle("on",x===b));
+  S[key]=b.dataset[key==="inst"?"i":"v"];if(key==="view")store("view",S.view);document.querySelectorAll(id+" button").forEach(x=>x.classList.toggle("on",x===b));
   if(key==="inst"){$("#tname").textContent=INST[S.inst].name;$("#tnotes").textContent=INST[S.inst].notes;}
   fit();});}
 
@@ -915,44 +990,66 @@ function fit(){
   if(typeof minApply==="function")minApply();if(MINB&&!$("#bfcSheet").hidden)drawBfc();
   const root=document.documentElement;
   // words step down (to 70%) before the neck gets less than its natural height
-  if(ROOM!=="neck"){$("#size").textContent=window.innerWidth+"×"+window.innerHeight;return;}
+  if(ROOM!=="neck")return;
   for(const w of [1,.92,.85,.78,.7]){root.style.setProperty("--w",w);
     const svg=$("#neck"),strings=INST[S.inst].midi.length,need=svg.clientWidth*(22+58*(strings-1)+74)/1320;
     if(svg.clientHeight>=need)break;}
   draw();
-  $("#size").textContent=window.innerWidth+"×"+window.innerHeight+" · words "+getComputedStyle(root).getPropertyValue("--w").trim();
 }
 
 /* ---------- rooms ---------- */
 var ROOM="neck";
 function store(k,v){try{localStorage.setItem("gt."+k,JSON.stringify(v));}catch(e){}}
 function load(k,d){try{const v=localStorage.getItem("gt."+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
-const PLACES={home:["neck","time","play","log"],class:["play","log"]},PLACE_NAME={home:"Home",class:"Class"};
+const PLACES={home:["today","neck","time","play","log"],class:["play","log"]},PLACE_NAME={home:"Home",class:"Class"};
 var WHERE="home"; /* my app opens at Home every time; I pick Class on W1 */
 function wsegOn(){document.querySelectorAll("#wseg button").forEach(b=>b.classList.toggle("on",b.dataset.w===WHERE));}
 function setWhere(w){WHERE=w;store("where",w);$("#wname").textContent=PLACE_NAME[w];wsegOn();
   document.querySelectorAll(".room[data-r]").forEach(b=>b.classList.toggle("gone",!PLACES[w].includes(b.dataset.r)));
   if(!PLACES[w].includes("time")&&typeof T!=="undefined"&&T.run&&typeof stopT==="function")stopT();
   showRoom(PLACES[w].includes(ROOM)?ROOM:PLACES[w][0]);}
-function showRoom(r){if(!PLACES[WHERE].includes(r))r=PLACES[WHERE][0];if(r!=="neck")MINN=false;if(r!=="neck"&&NFREADY&&FOL.owner==="neck"&&T.run)stopT();ROOM=r;store("room",r);
+function showRoom(r){if(!PLACES[WHERE].includes(r))r=PLACES[WHERE][0];if(r!=="neck"&&S.drillTun){S.drillTun=false;applySong();}if(r!=="neck")MINN=false;if(r!=="neck"&&NFREADY&&FOL.owner==="neck"&&T.run)stopT();ROOM=r;store("room",r);
   document.querySelectorAll(".room[data-r]").forEach(b=>b.classList.toggle("on",b.dataset.r===r));
-  $("#neckRoom").hidden=r!=="neck";$("#timeRoom").hidden=r!=="time";$("#playRoom").hidden=r!=="play";
-  $("#logRoom").hidden=r!=="log";if(r==="log")renderLog();
-  $("#mini").style.visibility=(r==="time"||!PLACES[WHERE].includes("time"))?"hidden":"visible";
+  $("#todayRoom").hidden=r!=="today";$("#neckRoom").hidden=r!=="neck";$("#timeRoom").hidden=r!=="time";$("#playRoom").hidden=r!=="play";
+  $("#logRoom").hidden=r!=="log";if(r==="log")renderLog();if(r==="today")renderToday();
+  if(r==="play"&&typeof SONG!=="undefined"&&SONG&&typeof TD!=="undefined"){const o=load("tdSeen",{}),on=o.day===TD?o.on:[];if(!on.includes("play")){on.push("play");store("tdSeen",{day:TD,on});}}
+  $("#mini").style.visibility=(r==="time"||r==="today"||!PLACES[WHERE].includes("time"))?"hidden":"visible";
   document.querySelectorAll(".neckonly").forEach(x=>x.classList.toggle("hide",r!=="neck"));
-  fit();}
+  fit();syncTempo();}
 document.querySelectorAll(".room[data-r]").forEach(b=>b.onclick=()=>showRoom(b.dataset.r));
 
 /* ---------- time room: metronome ---------- */
-const T={bpm:load("bpm",80),beats:load("beats",4),count:load("count",1),click:load("click","all"),gap:load("gap",0),
-  run:false,streak:0,clean:0,next:0,beat:0,bar:0,timer:null,q:[],taps:[]};
+const T={sound:load("sound","beep"),bpm:load("bpm",80),beats:load("beats",4),count:load("count",1),click:load("click","all"),gap:load("gap",0),
+  run:false,next:0,beat:0,bar:0,timer:null,q:[],taps:[]};
 const TODAY=new Date().toDateString();
-if(load("cleanDay","")===TODAY)T.clean=load("cleanN",0);
 function clampBpm(v){return Math.max(30,Math.min(260,Math.round(v)));}
-function setBpm(v){T.bpm=clampBpm(v);store("bpm",T.bpm);$("#bpm").textContent=T.bpm;$("#mbpmn").textContent=T.bpm;}
+function setBpm(v,quiet){T.bpm=clampBpm(v);store("bpm",T.bpm);$("#bpm").textContent=T.bpm;$("#mbpmn").textContent=T.bpm;
+  if($("#bfcBpm"))$("#bfcBpm").textContent=T.bpm+" bpm";if($("#nfBpm"))$("#nfBpm").textContent=T.bpm+" bpm";
+  if(!quiet&&TKEY){const m=load("bpms",{});m[TKEY]=T.bpm;store("bpms",m);}}
+/* 12-16-26: each thing I practise keeps its own tempo: my warm-up, each kind of neck drill, Time, each song */
+var TKEY=null;
+function tKey(){if($("#bfcSheet")&&!$("#bfcSheet").hidden)return "bfc";
+  if(ROOM==="neck")return neckKey();
+  if(ROOM==="time")return "time";
+  if(ROOM==="play")return typeof SONG!=="undefined"&&SONG?"song:"+SONG.title:"play";
+  return TKEY;}
+function neckKey(){return "neck:"+(typeof shapeOn==="function"&&shapeOn()?"shape":S.view==="scale"?"scale:"+S.scale:S.view==="power"?"power:"+S.pw:S.view);}
+function bpmOf(k){const m=load("bpms",{});return m[k]||null;}
+function syncTempo(){if(typeof T==="undefined"||T.run)return;const k=tKey();if(!k||k===TKEY)return;TKEY=k;const b=bpmOf(k);if(b)setBpm(b,true);}
 function beatBox(){const m=$("#mdots");m.innerHTML="";m.classList.toggle("eight",T.beats>4);$("#beats").classList.toggle("eight",T.beats>4);for(let i=0;i<T.beats;i++){const d=document.createElement("span");d.className="mdot"+(i===0?" one":"");m.appendChild(d);}
   const b=$("#beats");b.innerHTML="";for(let i=0;i<T.beats;i++){const d=document.createElement("div");d.className="beat"+(i===0?" one":"");d.textContent=i+1;b.appendChild(d);}}
+/* 12-16-26 test e: my click's sound, one choice on Time for everywhere it plays: Beep, Wood, Rim, Shaker; the timing never moves */
+var NOISE=null;
+function noiseBuf(){if(NOISE&&NOISE.sampleRate===AC.sampleRate)return NOISE;const n=Math.floor(AC.sampleRate*0.25),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;NOISE=b;return b;}
+function hit(time,dur,peak,f,type,q,freq,attack){const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseBuf();fl.type=type;fl.frequency.value=f;fl.Q.value=q;
+  g.gain.setValueAtTime(0.0001,time);g.gain.exponentialRampToValueAtTime(peak,time+(attack||0.001));g.gain.exponentialRampToValueAtTime(0.0001,time+dur);s.connect(fl);fl.connect(g);g.connect(AC.destination);s.start(time);s.stop(time+dur+0.02);}
+function tone(time,f0,f1,dur,peak,type){const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f0,time);o.frequency.exponentialRampToValueAtTime(f1,time+dur);
+  g.gain.setValueAtTime(0.0001,time);g.gain.exponentialRampToValueAtTime(peak,time+0.001);g.gain.exponentialRampToValueAtTime(0.0001,time+dur);o.connect(g);g.connect(AC.destination);o.start(time);o.stop(time+dur+0.02);}
 function click(time,kind){ // kind: 1 accent, 2 beat, 3 count-in
+  const snd=T.sound||"beep",acc=kind===1,ci=kind===3,v=acc?1:ci?0.5:0.7;
+  if(snd==="wood"){tone(time,acc?1700:1250,acc?1500:1100,0.045,0.7*v,"sine");hit(time,0.02,0.35*v,acc?2600:2000,"bandpass",4);return;}
+  if(snd==="rim"){hit(time,0.03,0.8*v,acc?3200:2600,"highpass",0.7);tone(time,acc?520:420,acc?480:380,0.03,0.35*v,"triangle");return;}
+  if(snd==="shaker"){hit(time,acc?0.08:0.06,0.6*v,6500,"bandpass",1.2,0,0.012);return;}
   const o=AC.createOscillator(),g=AC.createGain();
   o.frequency.value=kind===1?1760:kind===3?660:1175;o.type=kind===3?"triangle":"square";
   g.gain.setValueAtTime(0.0001,time);g.gain.exponentialRampToValueAtTime(kind===1?0.55:0.38,time+0.002);
@@ -973,8 +1070,8 @@ function schedule(){
     T.next+=spb;T.beat++;if(T.beat>=T.beats){T.beat=0;T.bar++;}
   }}
 var WL=null;
-function startT(){wake();if(!AC)return;T.run=true;
-  T.beat=0;T.bar=T.count?-1:0;T.next=AC.currentTime+0.08;T.q=[];
+function startT(lead){wake();if(!AC)return;T.run=true;
+  T.beat=0;T.bar=(T.count||lead)?-1:0;T.next=AC.currentTime+0.08;T.q=[];
   schedule();T.timer=setInterval(schedule,25);
   try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>WL=w).catch(()=>{});}catch(e){}
   $("#go").textContent="Stop";$("#go").classList.add("run");$("#mgo").textContent="■";$("#mgo").classList.add("run");requestAnimationFrame(paint);}
@@ -1003,19 +1100,12 @@ $("#mbpm").onclick=()=>showRoom("time");
 document.querySelectorAll(".steps button[data-d]").forEach(b=>b.onclick=()=>setBpm(T.bpm+ +b.dataset.d));
 $("#tap").onclick=()=>{const n=performance.now();T.taps=T.taps.filter(t=>n-t<2500);T.taps.push(n);
   if(T.taps.length>=2){const d=(T.taps[T.taps.length-1]-T.taps[0])/(T.taps.length-1);setBpm(60000/d);}};
-function say(t){$("#msg").innerHTML=t;}
-function dots(){let h="";for(let i=0;i<3;i++)h+='<span class="sdot'+(i<T.streak?" on":"")+'"></span>';$("#dots").innerHTML=h;}
-function saveClean(){store("cleanDay",TODAY);store("cleanN",T.clean);}
-$("#clean").onclick=()=>{T.clean++;saveClean();touchDay({clean:T.clean});T.streak++;
-  if(T.streak>=3){T.streak=0;setBpm(T.bpm+5);say('<span class="toast">Three clean: up to '+T.bpm+'.</span> Clean runs today: '+T.clean);}
-  else say("Clean runs today: "+T.clean);dots();};
-$("#messy").onclick=()=>{T.streak=0;setBpm(T.bpm-10);dots();say('<span class="toast">Back 10 to '+T.bpm+'.</span> Slow is clean.');};
 const WORDS={
   t1:["T1","Lock in with the click","Bury the click.","My picking hand swings like a pendulum: down on the beat, loose at the wrist.","My note covers the click. When the click pokes out, I'm early or late."],
   t2:["T2","Click on 2 and 4","I sit back with the drummer and play less.","Relaxed, a little distance from the guitar, nothing forced.","The click disappears into my playing."],
   t3:["T3","Keep time in the gap","The beat lives in me.","My pendulum hand and my foot keep going through the quiet bars.","When the click comes back, I land right on it, not before, not after."],
   t4:["T4","8 beats to a riff","I lift my left toes on every beat, heel down.","My toes land with the click, and my pick arrives with them.","When my foot drifts off the click, I stop, count 1 to 8 out loud, and start again.","my riff in 8 beats · foot tapping every time"]};
-const TDOSE="runs of 4 bars · Clean or Messy after each";
+const TDOSE="runs of 4 bars";
 function words(){const w=T.gap?WORDS.t3:T.click==="24"?WORDS.t2:T.beats===8?WORDS.t4:WORDS.t1;$("#tdose").textContent=w[5]||TDOSE;
   const b=$(".tw");b.querySelector(".num").textContent=w[0];b.querySelector(".name").textContent=w[1];
   $("#tcue").textContent=w[2];$("#tfeel").textContent=w[3];$("#tfb").textContent=w[4];}
@@ -1023,9 +1113,10 @@ function opt(id,key,num){const bs=document.querySelectorAll(id+" button");
   bs.forEach(b=>{b.classList.toggle("on",String(T[key])===b.dataset.v);
     b.onclick=()=>{T[key]=num?+b.dataset.v:b.dataset.v;store(key,T[key]);bs.forEach(x=>x.classList.toggle("on",x===b));
       if(key==="beats"){if(typeof TB!=="undefined")TB.beats=T.beats;const r=T.run;if(r)stopT();beatBox();if(r)startT();}words();};});}
-opt("#o-count","count",1);opt("#o-beats","beats",1);opt("#o-click","click",0);opt("#o-gap","gap",1);
-setBpm(T.bpm);beatBox();dots();words();
-if(T.clean)say("Clean runs today: "+T.clean);
+opt("#o-count","count",1);opt("#o-beats","beats",1);opt("#o-click","click",0);opt("#o-gap","gap",1);opt("#o-sound","sound",0);
+/* a tap on a sound plays it once, so I hear it before I start */
+document.querySelectorAll("#o-sound button").forEach(b=>b.addEventListener("click",()=>{wake();if(AC&&!T.run)click(AC.currentTime+0.03,1);}));
+setBpm(T.bpm);beatBox();words();
 
 /* ---------- tunings and styles ---------- */
 const TUN={
@@ -1042,24 +1133,27 @@ const TUN={
   opena:{name:"Open A",notes:"E A E A C♯ E",midi:[40,45,52,57,61,64]}
 };
 const STYLES={
-  bg:{name:"Bluegrass and flatpicking",cue:"Down on the beat, up in between. The pick stays small.",tun:["std","dropd","ddropd","opena"],
+  bg:{drills:["F5"],pages:[["Bluegrass exercises","Bluegrass Exercises - Jake Workman"],["Major sequences in 4s","Major Sequences in 4s"],["6th and 5th string root chords","6th and 5th String Root Chords"]],name:"Bluegrass and flatpicking",cue:"Down on the beat, up in between. The pick stays small.",tun:["std","dropd","ddropd","opena"],
       sheets:[["B1","My bluegrass sheet, from my binder"]]},
   folk:{name:"Folk, fingerstyle and Celtic",cue:"My thumb keeps the bass. My fingers sing on top.",tun:["std","dropd","ddropd","dadgad","opend","opendm","openc"],
-      sheets:[["F1","My fingerstyle sheet, from my binder"]],drills:["F2","F3","F4"]},
+      sheets:[["F1","My fingerstyle sheet, from my binder"]],drills:["F2","F3","F4","F5"]},
   rock:{name:"Folk rock and acoustic rhythm",cue:"My strumming hand never stops. It just misses the strings.",tun:["std","openg","dropd","ddropd","rain","opene"],sheets:[],drills:["R1"]},
-  blues:{name:"Blues and lead",cue:"I hear the note before I bend to it.",tun:["std","opene","openg","opend"],sheets:[]},
-  jazz:{name:"Jazz and chords",cue:"Hear the colour: root, 3rd, 5th, 7th.",tun:["std"],sheets:[]}
+  blues:{pages:[["Pentatonic sequences in 3s","Pentatonic Sequences in 3s"]],name:"Blues and lead",cue:"I hear the note before I bend to it.",tun:["std","opene","openg","opend"],sheets:[]},
+  jazz:{pages:[["Fretboard Essentials 1","Fretboard Essentials Book 1"],["Fretboard Essentials 3","Fretboard Essentials Book 3"],["Long arpeggio studies","Long Arpeggio Studies"],["3-note jazz voicings","3-Note Jazz Voicings"],["Jazz and blues chords","Jazz and Blues Chords"]],name:"Jazz and chords",cue:"Hear the colour: root, 3rd, 5th, 7th.",tun:["std"],sheets:[]}
 };
 const DRILLS={
-  F2:{name:"Thumb stays steady",cue:"My thumb never stops.",dose:"60 bpm · three clean, +5",
+  F2:{fs:"My Drills",bm:"F2 Thumb stays steady",name:"Thumb stays steady",cue:"My thumb never stops.",dose:"60 bpm · three clean, +5",
     steps:["Am chord, my thumb alternating the bass, my palm lightly muting it.","Add the chord with my fingers on beat 1.","Then on 1 and the “and” of 3.","Change chords; my thumb finds each chord’s bass string.","A steady eighth-note thumb on one bass note, a pentatonic melody on top: quarter notes, then eighths, then swung eighths, then triplets."],
     feel:"My thumb runs on autopilot; my fingers ride on top.",fb:"The bass never stumbles when the melody moves."},
-  F3:{name:"Thumb and index",cue:"Thumb down, index up.",dose:"60 bpm · three clean, +5",
+  F3:{fs:"My Drills",bm:"F3 Thumb and index",name:"Thumb and index",cue:"Thumb down, index up.",dose:"60 bpm · three clean, +5",
     steps:["A minute of egg shaker with my click.","My thumb on quarter notes on the open low E; my index adds a two-note chord on the “and” of 2 and 4.","A short lick: my thumb plays the downstrokes, my index the upstrokes, the way my pick does.","A blues shuffle in E: my thumb right on the click, my upper notes a hair behind it.","Now and then a snap: I pull a string slightly away from the body so it clacks back. An accent, not a habit."],
     feel:"My thumb lands on the click like a kick drum. My index is relaxed and a hair late; my other fingers rest on the guitar.",fb:"The quarter notes never wobble when the lick comes in. The top never pulls ahead of the click."},
-  F4:{name:"Low D drills",cue:"The low D rings under everything.",dose:"Drop D or Double drop D · 60 bpm",
+  F4:{fs:"My Drills",bm:"F4 Low D drills",neck:true,name:"Low D drills",cue:"The low D rings under everything.",dose:"Drop D or Double drop D · 60 bpm",
     steps:["Notes in 4ths on the low D string.","One-finger chords on the low three strings.","A low-D drone under a melody.","Chord-tone targets in D: root, 3rd, 5th, 7th."],
     feel:"My thumb lets the low D ring; my fretting hand stays light.",fb:"The drone stays steady under the melody, and each target lands where I hear it."},
+  F5:{fs:"My Drills",bm:"F5 Hybrid picking",name:"Hybrid picking",cue:"Pick low, fingers high, one hand.",dose:"60 bpm · three clean, +5",
+    steps:["My pick on the beat on the low strings; my middle finger on the B string on the “and”.","Pinch: my pick and middle finger together on beat 1, then apart.","Middle and ring together on two top strings; my pick keeps the bass.","A roll over G: pick, middle, ring, middle.","Play it: a Carl Miner passage, slowly, my pick on the bass."],
+    feel:"My pick stays small and light between thumb and index; my middle and ring fingers curl in and pluck up from just under the strings.",fb:"Pick notes and fingertip notes ring at the same volume; I can't tell which made which."},
   R1:{name:"Drum kit on my guitar",cue:"Kick, hat, snare: one groove.",dose:"60 bpm · counting 1 & 2 & 3 & 4 &",
     kit:"Kick: the open D string with my thumb. Hi-hat: the D on the B string, 3rd fret, with my middle finger. Snare: a quick downstroke with the backs of my index and middle nails across the top strings on 2 and 4, my fretting hand lying lightly on the strings to mute.",
     steps:["Hi-hat alone, steady eighths.","Swing them, the downbeats a touch louder; my fretting hand lifts to shorten the offbeats.","Kick alone on 1 and the “and” of 2, kept short.","Hi-hat and kick together.","Add the snare on 2 and 4.","Then over a chord, then under a song."],
@@ -1094,28 +1188,19 @@ function renderPlay(){
       '<div class="sbtns"><a class="bigbtn" id="bSong">Songsterr</a><a class="bigbtn" id="bFs">forScore</a><button class="bigbtn ghost" id="chg">Change song</button></div></div>';
     c.querySelector(".stitle").textContent=SONG.title;c.querySelector(".sartist").textContent=SONG.artist||"";
     const rg=c.querySelector(".srig");if(rg)rg.appendChild(document.createTextNode([SONG.gtr,SONG.inst==="uke"?"Tenor uke":TUN[SONG.tun].name+(SONG.capo?" · Capo "+SONG.capo:""),SONG.pre].filter(Boolean).join(" · ")));
-    $("#bSong").href=songsterrUrl();if(!SONG.url){$("#bSong").textContent="Find in Songsterr";$("#bSong").classList.add("ghost");}
+    $("#bSong").href=songsterrUrl();if(!SONG.url){$("#bSong").textContent="Find in Songsterr";$("#bSong").classList.add("ghost");}else if(!/songsterr\.com/i.test(SONG.url))$("#bSong").textContent="Listen";
     const fs=$("#bFs");if(SONG.fs){fs.href=fsHref(SONG);if(SONG.at){const sm=document.createElement("small");sm.textContent=/^\d+$/.test(SONG.at)?"p "+SONG.at:SONG.at;fs.appendChild(sm);}}else fs.classList.add("off");}
   $("#chg").onclick=openSheet;
-  $("#hardIn").value=(SONG&&SONG.hard)||"";$("#todaybox").style.display=SONG?"":"none";
-  // steps, ticked for today
-  const tk=load("ticks",{});const day=tk.day===TODAY?tk.on:[];
-  const names=["1 Listen","2 Sing it","3 Play along","4 Hard bit","5 Whole song"];
-  const box=$("#psteps");box.innerHTML="";
-  names.forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;if(day.includes(i))b.className="done";
-    b.onclick=()=>{const t=load("ticks",{});let on=t.day===TODAY?t.on:[];on=on.includes(i)?on.filter(x=>x!==i):on.concat(i);store("ticks",{day:TODAY,on});touchDay({steps:on.length,song:SONG.title,artist:SONG.artist||""});renderPlay();};box.appendChild(b);});
   // style panel
   const sb=$("#stylebox");
   if(!SONG){sb.innerHTML='<div class="txt">My song picks my style and its drills.</div>';}
   else{const st=STYLES[SONG.style];
     let h='<div><div class="stname">'+st.name+'</div><div class="stcue">'+st.cue+'</div></div>';
-    if(st.drills){h+='<div class="drillbtns">'+st.drills.map(k=>'<button class="drillbtn" data-d="'+k+'"><span class="num">'+k+'</span>'+DRILLS[k].name+'</button>').join("")+'</div>';}
+    if(st.drills){h+='<div class="blbl dlbl">Drills</div><div class="drillbtns">'+st.drills.map(k=>'<button class="drillbtn" data-d="'+k+'"><span class="num">'+k+'</span>'+DRILLS[k].name+'</button>').join("")+'</div>';}
+    if(st.pages){h+='<div class="blbl dlbl">My teachers\' pages · forScore</div><div class="drillbtns">'+st.pages.map(([lbl,fs])=>'<a class="drillbtn pagebtn" href="forscore://open?score='+encodeURIComponent(fs)+'">'+lbl+'</a>').join("")+'</div>';}
     sb.innerHTML=h;
-    sb.querySelectorAll(".drillbtn").forEach(b=>b.onclick=()=>openDrill(b.dataset.d));}
-  $("#thard").innerHTML=SONG&&SONG.hard?'<b>Hard bit</b>'+SONG.hard.replace(/[<&]/g,c=>c==="<"?"&lt;":"&amp;"):"";
+    sb.querySelectorAll(".drillbtn[data-d]").forEach(b=>b.onclick=()=>openDrill(b.dataset.d));}
 }
-$("#hardIn").addEventListener("input",()=>{if(!SONG)return;SONG.hard=$("#hardIn").value;store("song",SONG);
-  $("#thard").innerHTML=SONG.hard?'<b>Hard bit</b>'+SONG.hard.replace(/[<&]/g,c=>c==="<"?"&lt;":"&amp;"):"";});
 /* the song sheet */
 var F={};
 function chipSet(id,items,val,onPick){const box=$(id);box.innerHTML="";items.forEach(([v,label])=>{const b=document.createElement("button");b.innerHTML=label;b.dataset.v=v;if(String(v)===String(val))b.className="on";
@@ -1141,7 +1226,7 @@ function fillSheet(){
     b.textContent=x.title+(x.artist?" · "+x.artist:"")+(isCur?" · now · edit":"");
     b.onclick=isCur?()=>{F=Object.assign({inst:"guitar",capo:0},SONG);fillSheet();}:()=>{SONG=Object.assign({},x);finishSong();};r.appendChild(b);});
   $("#fNeed").hidden=true;findHref();$("#sNone").hidden=!SONG;$("#songSheet").hidden=false;}
-function finishSong(){store("song",SONG);touchDay({song:SONG.title,artist:SONG.artist||""});
+function finishSong(){store("song",SONG);{const o=load("tdSeen",{}),on=o.day===TD?o.on:[];if(!on.includes("play")){on.push("play");store("tdSeen",{day:TD,on});}}touchDay({song:SONG.title,artist:SONG.artist||""});
   RECENT=[SONG].concat(RECENT.filter(x=>x.title!==SONG.title)).slice(0,5);store("recent",RECENT);
   $("#songSheet").hidden=true;applySong();renderPlay();fit();}
 
@@ -1160,11 +1245,14 @@ function openLib(){const box=$("#libList");box.innerHTML="";let last="";
       if(x.key!==undefined)F.key=x.key;F.tun=x.tun||"std";F.url="";F.at="";fillSheet();$("#libSheet").hidden=true;};
     box.appendChild(b);});
   $("#libSheet").hidden=false;}
-function openDrill(k){const d=DRILLS[k];$("#dNum").textContent=k;$("#dName").textContent=d.name;$("#dDose").textContent=d.dose;$("#dCue").textContent=d.cue;
+function openDrill(k){const d=DRILLS[k];{const a=$("#dFs");a.hidden=!d.fs;if(d.fs)a.href="forscore://open?score="+encodeURIComponent(d.fs)+(d.bm?"&bookmark="+encodeURIComponent(d.bm):"");$("#dNeck").hidden=!d.neck;}$("#dNum").textContent=k;$("#dName").textContent=d.name;$("#dDose").textContent=d.dose;$("#dCue").textContent=d.cue;
   $("#dKit").textContent=d.kit||"";$("#dKit").hidden=!d.kit;$("#dSteps").innerHTML=d.steps.map(x=>"<li>"+x+"</li>").join("");
   $("#dFeel").textContent=d.feel;$("#dFb").textContent=d.fb;$("#drillSheet").hidden=false;$("#drillSheet").scrollTop=0;}
 $("#dClose").onclick=()=>{$("#drillSheet").hidden=true;};
 $("#dClick").onclick=()=>{$("#drillSheet").hidden=true;setBpm(60);showRoom("time");};
+/* F4 On my neck: Drop D, my D7 tones all over the neck; my song's tuning comes back when I leave Neck */
+$("#dNeck").onclick=()=>{$("#drillSheet").hidden=true;const t=TUN.dropd;INST.guitar={name:t.name,notes:t.notes,midi:t.midi};S.capo=0;S.std=false;S.inst="guitar";S.note=2;S.view="chord";S.cmode="all";S.drillTun=true;
+  document.querySelectorAll("#view button").forEach(b=>b.classList.toggle("on",b.dataset.v==="chord"));noteRow();showRoom("neck");toast("Drop D for F4. My song's tuning comes back when I leave Neck.");};
 $("#fLib").onclick=openLib;$("#lClose").onclick=()=>{$("#libSheet").hidden=true;};
 $("#sCancel").onclick=()=>{$("#songSheet").hidden=true;};
 /* No song: my song clears (it stays in Recent songs); Neck goes back to Standard, no capo */
@@ -1172,7 +1260,8 @@ $("#sNone").onclick=()=>{SONG=null;store("song",null);S.std=false;store("scalest
 $("#sSave").onclick=()=>{F.title=$("#fTitle").value.trim();if(!F.title){$("#fNeed").hidden=false;$("#fTitle").focus();return;}
   F.artist=$("#fArtist").value.trim();F.url=$("#fUrl").value.trim();F.fs=$("#fFs").value.trim();
   F.at=$("#fAt").value.trim();F.gtr=$("#fGtr").value.trim();F.pre=$("#fPre").value.trim();
-  if(F.url&&!/^https:\/\/(www\.)?songsterr\.com\//.test(F.url))F.url="";
+  if(F.url&&!/^https?:\/\/\S+$/i.test(F.url))F.url="";
+  if(!F.fs)F.fs=F.title+(F.artist?" - "+F.artist:""); /* my Library's way: Title - Artist */
   if(!SONG||SONG.title!==F.title)F.hard="";
   SONG=Object.assign({},F);finishSong();};
 
@@ -1191,10 +1280,7 @@ function playedOn(){const D=days(),set=new Set(Object.keys(D).filter(k=>D[k].cle
   const o=oldApp();if(o){(o.daylog||[]).forEach(x=>set.add(x.d));(o.log||[]).forEach(x=>set.add(x.d));}return set;}
 function renderLog(){
   const D=days(),t=D[TD]||{};
-  $("#lClean").textContent=T.clean;
   $("#lSong").innerHTML=SONG?'':'<small>No song chosen yet</small>';
-  const tk=load("ticks",{}),n=tk.day===TODAY?tk.on.length:0;
-  $("#lSteps").innerHTML='<b>'+n+'<small> of 5</small></b><span>steps</span><div class="sdots">'+[0,1,2,3,4].map(i=>'<i'+(i<n?' class="on"':'')+'></i>').join("")+'</div>';
   if(SONG){$("#lSong").textContent=SONG.title;const sm=document.createElement("small");sm.textContent=(SONG.artist||"")+(t.bfc?(SONG.artist?" · ":"")+"Breakfast of Champions from fret "+t.bfc:"");$("#lSong").appendChild(sm);}
   $("#lFol").innerHTML=t.fol&&Object.keys(t.fol).length?'<b>Followed</b>'+esc(folTxt(t.fol)):"";
   const l=lastLine();$("#lLast").innerHTML=l?esc(l.line)+'<small>last time, '+mdy(l.d)+'</small>':"Nothing yet. Tonight's line shows here next time.";
@@ -1208,7 +1294,7 @@ function renderLog(){
   $("#lWeekLbl").textContent="My week · "+cnt+(cnt===1?" day":" days")+" · my goal 5";
   // recent days
   const keys=Object.keys(D).sort().reverse().slice(0,5);
-  $("#lDays").innerHTML=keys.length?keys.map(k=>{const x=D[k];return '<span class="m">'+mdy(k)+'</span><span>'+esc(x.song||"")+(x.bfc?' <em>· B</em>':'')+'</span><span>'+(x.clean?x.clean+' clean':'')+'</span><span><em>'+esc(x.line||"")+'</em></span>';}).join(""):'<span style="grid-column:1/-1;color:var(--muted)">My days show here.</span>';
+  $("#lDays").innerHTML=keys.length?keys.map(k=>{const x=D[k];return '<span class="m">'+mdy(k)+'</span><span>'+esc(x.song||"")+(x.bfc?' <em>· B</em>':'')+'</span><span><em>'+esc(x.line||"")+'</em></span>';}).join(""):'<span style="grid-column:1/-1;color:var(--muted)">My days show here.</span>';
   const o=oldApp();
   if(o&&((o.daylog||[]).length||(o.log||[]).length)){const dl=o.daylog||[],lg=o.log||[];
     const mins=dl.reduce((a,x)=>a+(x.min||0),0)||lg.reduce((a,x)=>a+(x.min||0),0);const all=[...new Set(dl.map(x=>x.d).concat(lg.map(x=>x.d)))].sort();
@@ -1219,12 +1305,12 @@ function renderLog(){
   const a=$("#lBack");a.href=URL.createObjectURL(new Blob([JSON.stringify(b)],{type:"application/json"}));
   const dd=new Date();a.download="Guitar_App_Backup_"+String(dd.getMonth()+1).padStart(2,"0")+"-"+String(dd.getDate()).padStart(2,"0")+"-"+dd.getFullYear()+".json";
 }
-/* what I followed: "C minor pent, Position 8, 80 bpm, 3 clean" */
-function folTxt(f){return Object.keys(f).map(k=>{const [l,b]=k.split("|");return l+", "+b+" bpm, "+f[k]+" clean";}).join("; ");}
+/* what I followed: "C minor pent, Position 8, 80 bpm" (twice: "· 2 rounds") */
+function folTxt(f){return Object.keys(f).map(k=>{const [l,b]=k.split("|");return l+", "+b+" bpm"+(f[k]>1?" · "+f[k]+" rounds":"");}).join("; ");}
 function esc(t){return String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
 $("#lLine").addEventListener("input",()=>{touchDay({line:$("#lLine").value.trim()});});
 $("#lCopy").onclick=()=>{const D=days();let txt="My guitar log · copied "+mdy(TD)+"\n";
-  Object.keys(D).sort().reverse().forEach(k=>{const x=D[k];txt+=mdy(k)+" · "+(x.song?x.song+(x.artist?" ("+x.artist+")":""):"no song")+" · "+(x.clean||0)+" clean runs"+(x.steps?" · "+x.steps+" of 5 steps":"")+(x.bfc?" · Breakfast of Champions from fret "+x.bfc:"")+(x.fol?" · Followed: "+folTxt(x.fol):"")+(x.line?" · Next: "+x.line:"")+"\n";});
+  Object.keys(D).sort().reverse().forEach(k=>{const x=D[k];txt+=mdy(k)+" · "+(x.song?x.song+(x.artist?" ("+x.artist+")":""):"no song")+(x.clean?" · "+x.clean+" clean runs":"")+(x.steps?" · "+x.steps+" of 5 steps":"")+(x.bfc?" · Breakfast of Champions from fret "+x.bfc:"")+(x.fol?" · Followed: "+folTxt(x.fol):"")+(x.line?" · Next: "+x.line:"")+"\n";});
   const o=oldApp();if(o){if((o.daylog||[]).length){txt+="\nFrom my old app (days):\n";o.daylog.slice().reverse().forEach(x=>txt+=mdy(x.d)+" · "+x.min+" min · "+(x.place||"")+"\n");}
     if((o.tnotes||[]).length){txt+="\nMy teacher notes:\n";o.tnotes.forEach(x=>txt+=mdy(x.d)+" · "+x.txt+"\n");}}
   const done=()=>toast("Copied. I paste it to Claude.");
@@ -1236,15 +1322,16 @@ $("#lFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return
 
 /* keyboard: Return or Done closes it, a tap off the box closes it, and the page settles back */
 function settle(){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;setTimeout(fit,60);}
-["#hardIn","#lLine"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}}));
+["#lLine"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}}));
 document.addEventListener("touchstart",e=>{const a=document.activeElement;if(a&&a.tagName==="INPUT"&&a.type!=="file"&&e.target!==a&&!(e.target.closest&&e.target.closest("input")))a.blur();},{passive:true});
 document.addEventListener("focusout",e=>{if(e.target.tagName==="INPUT")setTimeout(()=>{if(!document.activeElement||document.activeElement.tagName!=="INPUT")settle();},80);});
 if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(!document.activeElement||document.activeElement.tagName!=="INPUT")settle();});
+S.view=load("view","one");if(!["one","chord","all","scale","power"].includes(S.view))S.view="one";document.querySelectorAll("#view button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
 noteRow();seg("#inst","inst");seg("#view","view");
 applySong();renderPlay();showLastLine();
 window.addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);ROOM="neck";setWhere(WHERE);
 /* Breakfast of Champions: my first page every time I open my app; Done or Not now, then Neck (Play at Class) */
-const BF={fret:1,picks:load("bfcPicks",4),fol:load("bfcFol",true),step:-1};
+const BF={fret:1,picks:load("bfcPicks",4),fol:load("bfcFol",true),step:-1,again:0};
 /* Dan's path: up 6th to 1st string, fingers 1 2 3 4; down 1st to 6th, all four down, then lift 4 3 2 1 */
 const BPATH=(()=>{const a=[];for(let i=0;i<6;i++)for(let f=0;f<4;f++)a.push([i,f]);for(let i=5;i>=0;i--)for(let f=3;f>=0;f--)a.push([i,f]);return a;})();
 (function(){const day=Math.floor(new Date(TD+"T12:00:00").getTime()/864e5),last=load("bfcDay",""),lf=load("bfcFret",1);
@@ -1257,7 +1344,7 @@ function bfcPaint(){document.querySelectorAll("#bfcNeck [data-bfc]").forEach(c=>
   const t=document.querySelector('#bfcNeck [data-bfct="'+i+','+f+'"]');t.setAttribute("fill",st?"#fff":"var(--quiet-ink)");});}
 function drawBfc(){const svg=$("#bfcNeck");svg.innerHTML="";const I=INST.guitar,F=BF.fret>9?15:12,W=1320,strings=6,nutX=104,endX=W-14,top=52;
   /* Minimal: the neck takes the room the words gave up */
-  const sp=MINB?Math.max(74,Math.min(112,(W*(svg.clientHeight||600)/(svg.clientWidth||1300)-top-104)/5)):74,H=top+sp*5+104;BF.k=Math.min(sp/74,((endX-nutX)/F)*0.46/29);
+  const sp=(MINB||!WOPEN)?Math.max(74,Math.min(112,(W*(svg.clientHeight||600)/(svg.clientWidth||1300)-top-104)/5)):74,H=top+sp*5+104;BF.k=Math.min(sp/74,((endX-nutX)/F)*0.46/29);
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);const fx=k=>nutX+(endX-nutX)*k/F,mx=k=>k===0?nutX-52:(fx(k-1)+fx(k))/2,sy=i=>top+12+sp*(5-i);
   const bTop=top-6,bH=sp*5+36;el("rect",{x:nutX,y:bTop,width:endX-nutX,height:bH,rx:6,fill:"var(--board)",stroke:"var(--fret)","stroke-width":1.5},svg);
   for(let k=1;k<=F;k++)el("line",{x1:fx(k),x2:fx(k),y1:bTop,y2:bTop+bH,stroke:"var(--fret)","stroke-width":3.5},svg);
@@ -1276,7 +1363,9 @@ function drawBfc(){const svg=$("#bfcNeck");svg.innerHTML="";const I=INST.guitar,
   $("#bfcPicks").innerHTML=[4,3,2,1].map(n=>'<button data-n="'+n+'"'+(n===BF.picks?' class="on"':'')+'>'+n+'</button>').join(" ");
   $("#bfcPicks").querySelectorAll("button").forEach(x=>x.onclick=()=>{BF.picks=+x.dataset.n;store("bfcPicks",BF.picks);if(T.run)bfcClickSet();else bfcDots();drawBfc();});}
 function closeBfc(done){if(T.run)stopT();T.beats=TB.beats;T.flat=false;beatBox();bfcClickLbl();if(done){store("bfcDay",TD);store("bfcFret",BF.fret);touchDay({bfc:BF.fret});}
-  if(MINB)setMinB(false);$("#bfcSheet").hidden=true;setWhere(WHERE);showRoom(PLACES[WHERE].includes("neck")?"neck":PLACES[WHERE][0]);}
+  if(MINB)setMinB(false);$("#bfcSheet").hidden=true;BF.again=0;setWhere(WHERE);showRoom(PLACES[WHERE].includes("today")?"today":PLACES[WHERE][0]);}
+/* W1 again from Today */
+function openBfc(){$("#bfcSheet").hidden=false;bfcWhere();bfcDots();drawBfc();wtog();syncTempo();}
 $("#bfcMinus").onclick=()=>{BF.fret=Math.max(1,BF.fret-1);drawBfc();};$("#bfcPlus").onclick=()=>{BF.fret=Math.min(12,BF.fret+1);drawBfc();};
 $("#bfcDone").onclick=()=>closeBfc(true);$("#bfcSkip").onclick=()=>closeBfc(false);
 /* my click here: one click per pick, an accent when the next finger lands (picks per note sets the beats); Accent off makes every click the same */
@@ -1285,12 +1374,15 @@ function bfcDots(){const b=$("#bfcBeats");b.innerHTML="";for(let i=0;i<BF.picks;
 function bfcClickSet(){if(T.run&&FOL.owner==="bfc"){stopT();bfcRun();return;}T.beats=BF.picks;T.flat=!BF.acc;beatBox();bfcDots();}
 /* W1 on the shared Follow: Dan's path, picks per note on each note; after a full trip the next count, after 1 it stops */
 function bfcRun(){BF.step=-1;T.flat=!BF.acc;folStart({owner:"bfc",path:BPATH,beatsPer:BF.picks,accOn:BF.acc,onStep:s=>{BF.step=s;bfcPaint();},onEnd:bfcTripEnd});bfcDots();bfcClickLbl();}
-function bfcTripEnd(){const nx={4:3,3:2,2:1}[BF.picks];
-  if(nx){BF.picks=nx;store("bfcPicks",nx);drawBfc();bfcRun();}else{stopT();setMinB(false);bfcClickLbl();toast("Breakfast done. Tap Done.");}}
+/* 12-16-26: Follow moves on by itself; Again plays this count once more */
+function bfcTripEnd(){if(BF.again>0){BF.again--;bfcRun();return;}
+  const nx={4:3,3:2,2:1}[BF.picks];
+  if(nx){BF.picks=nx;store("bfcPicks",nx);drawBfc();bfcRun();toast("Now "+nx+" per note");}else{stopT();setMinB(false);bfcClickLbl();toast("Breakfast done. Tap Done.");}}
 function bfcFolLbl(){$("#bfcFol").textContent=BF.fol?"Follow on":"Follow off";$("#bfcFol").classList.toggle("on",BF.fol);}
-function bfcClickLbl(){bfcFolLbl();$("#bfcBpm").textContent=T.bpm+" bpm";$("#bfcGo").textContent=T.run?"Stop":"Start";$("#bfcGo").classList.toggle("run",T.run);$("#bfcAcc").textContent=BF.acc?"Accent on":"Accent off";$("#bfcAcc").classList.toggle("on",BF.acc);}
+function bfcClickLbl(){bfcFolLbl();{const r=T.run&&FOL.owner==="bfc",a=$("#bfcAgain");a.hidden=!r;a.textContent=BF.again?"Again · "+BF.again:"Again";a.classList.toggle("on",BF.again>0);$("#bfcAcc").hidden=r;$("#bfcFol").hidden=r;}$("#bfcBpm").textContent=T.bpm+" bpm";$("#bfcGo").textContent=T.run?"Stop":"Start";$("#bfcGo").classList.toggle("run",T.run);$("#bfcAcc").textContent=BF.acc?"Accent on":"Accent off";$("#bfcAcc").classList.toggle("on",BF.acc);}
 function bfcWhere(){document.querySelectorAll("#bfcPlace button").forEach(b=>b.classList.toggle("on",b.dataset.w===WHERE));$("#bfcClickBox").style.display=WHERE==="class"?"none":"";if(WHERE==="class"&&T.run)stopT();if(WHERE==="class")setMinB(false);bfcClickLbl();}
-$("#bfcGo").onclick=()=>{if(T.run){stopT();setMinB(false);}else{bfcRun();setMinB(true);}bfcClickLbl();};
+$("#bfcGo").onclick=()=>{BF.again=0;if(T.run){stopT();setMinB(false);}else{bfcRun();setMinB(true);}bfcClickLbl();};
+$("#bfcAgain").onclick=()=>{BF.again++;bfcClickLbl();};
 $("#bfcFol").onclick=()=>{BF.fol=!BF.fol;store("bfcFol",BF.fol);bfcFolLbl();bfcPaint();};
 document.querySelectorAll("#bfcPlace button").forEach(b=>b.onclick=()=>{WHERE=b.dataset.w;store("where",WHERE);$("#wname").textContent=PLACE_NAME[WHERE];wsegOn();bfcWhere();});
 $("#bfcSlow").onclick=()=>{setBpm(T.bpm-5);bfcClickLbl();};$("#bfcFast").onclick=()=>{setBpm(T.bpm+5);bfcClickLbl();};
@@ -1305,7 +1397,7 @@ const FOL={owner:null,path:[],step:-1,onStep:null,onEnd:null,stopAt:false,ended:
 function folStart(o){if(T.run)stopT();
   Object.assign(FOL,{owner:o.owner,path:o.path,step:-1,onStep:o.onStep,onEnd:o.onEnd,stopAt:!!o.stopAt,ended:false});
   T.fol=true;T.beats=o.beatsPer;T.flat=!o.accOn;T.accAt=o.acc?(b=>o.acc(FOL.path[b%FOL.path.length])):null;T.stopAt=o.stopAt?o.path.length:null;
-  beatBox();startT();}
+  beatBox();startT(true);} /* every trip starts with one bar to breathe */
 function folTick(cur){if(!FOL.owner||cur.bar<0)return;const L=FOL.path.length;
   if(cur.beat===0){if(cur.bar<L){FOL.step=cur.bar;FOL.onStep(cur.bar);}else if(!FOL.ended){FOL.ended=true;FOL.onEnd();return;}}
   if(FOL.stopAt&&!FOL.ended&&cur.bar===L-1&&cur.beat===T.beats-1){FOL.ended=true;FOL.endT=setTimeout(()=>{if(FOL.owner)FOL.onEnd();},60000/T.bpm);}}
@@ -1314,8 +1406,8 @@ function folStopped(){const o=FOL.owner;clearTimeout(FOL.endT);FOL.owner=null;FO
   if($("#bfcGo")){BF.step=-1;bfcPaint();bfcClickLbl();}
   if(typeof nfRender==="function"&&o==="neck"){if(shapeOn())draw();nfPaint();nfRender();}}
 
-/* Follow on Neck: Scale at a Position, One note, Power 2 and 3, 3rds and 6ths. Clean or Messy after each trip sets my tempo */
-const NF={on:load("nfFol",true),picks:load("nfPicks",4),start:load("nfPicks",4),acc:load("nfAcc",true),wait:false,sig:"",lbl:"",path:[]};
+/* Follow on Neck: Scale at a Position, One note, Power 2 and 3, 3rds and 6ths. It moves on by itself; I set my tempo with −5 and +5 */
+const NF={on:load("nfFol",true),picks:load("nfPicks",4),start:load("nfPicks",4),acc:load("nfAcc",true),wait:false,again:0,sig:"",lbl:"",path:[]};
 function nfShown(){return ROOM==="neck"&&PLACES[WHERE].includes("time")&&(["one","scale","power"].includes(S.view)||shapeOn());}
 function nfBar(){return shapeOn()||(S.view==="power"&&(S.pw==="2"||S.pw==="3"));}
 function nfBeatsPer(){return nfBar()?TB.beats:NF.picks;}
@@ -1339,7 +1431,11 @@ function nfStart(){const path=nfPath();
   if(!path.length){toast(shapeOn()?"Tap a second chord: my last two take turns.":S.view==="scale"&&S.pos<0?"Pick a position with ▶, then Start.":"Nothing to follow here.");return;}
   NF.wait=false;NF.sig=nfSig();NF.lbl=nfLabel();NF.path=path;
   folStart({owner:"neck",path,beatsPer:nfBeatsPer(),accOn:NF.acc,acc:s=>s.root,stopAt:true,onStep:()=>{if(shapeOn())draw();else nfPaint();},onEnd:nfEnd});nfRender();}
-function nfEnd(){stopT();NF.wait=true;nfRender();}
+/* 12-16-26: Follow moves on by itself: 4 3 2 1 per note, one breath bar between trips; Again plays this count once more. After the last trip my day logs what I followed */
+function nfEnd(){if(NF.again>0){NF.again--;nfStart();return;}
+  if(!nfBar()&&NF.picks>1){NF.picks--;nfStart();toast("Now "+NF.picks+" per note");return;}
+  const D=days(),fol=Object.assign({},(D[TD]||{}).fol||{}),k=NF.lbl+"|"+T.bpm;fol[k]=(fol[k]||0)+1;touchDay({fol});
+  stopT();NF.picks=NF.start;setMinN(false);nfRender();toast(nfBar()?"Done. In my log.":"4 3 2 1 done. In my log.");}
 /* the note I'm on: a bold rust ring; the next note: a faint outline */
 function nfPaint(){const svg=$("#neck");if(!svg)return;const old=svg.querySelector("#nfLayer");if(old)old.remove();
   if(FOL.owner!=="neck"||FOL.step<0||!NKP.geo)return;
@@ -1355,7 +1451,6 @@ function nfRender(){const row=$("#nfRow");if(!row)return;const shown=nfShown();r
   if(!shown)return;const on=NF.on,run=T.run&&FOL.owner==="neck";
   ["#nfPerLbl","#nfPicks","#nfBeats","#nfSlow","#nfBpm","#nfFast","#nfAcc","#nfGo"].forEach(id=>$(id).hidden=!on);
   $("#nfHint").hidden=on;if(on&&nfBar()){$("#nfPerLbl").hidden=true;$("#nfPicks").hidden=true;}$("#nfPer").hidden=!(on&&nfBar());
-  $("#nfCM").hidden=!(on&&NF.wait);if(on&&NF.wait)$("#nfBeats").hidden=true;
   {const so=on&&shapeOn(),hold=S.shape===S.shapePrev;if(so)$("#nfPer").hidden=true;$("#nfPair").hidden=!so;$("#nfCbLbl").hidden=!so||hold;$("#nfCbars").hidden=!so||hold;
    if(so){const cur=run&&FOL.step>=0?FOL.path[FOL.step].ch:null;$("#nfPair").innerHTML=hold?S.shape+" held":(cur===S.shapePrev?S.shape:'<u>'+S.shape+'</u>')+" and "+(cur===S.shapePrev?'<u>'+S.shapePrev+'</u>':S.shapePrev);
      $("#nfCbars").innerHTML=[1,2].map(n=>'<button data-n="'+n+'"'+(n===S.cbars?' class="on"':'')+'>'+(n===1?"1 bar":"2 bars")+'</button>').join("");
@@ -1363,34 +1458,63 @@ function nfRender(){const row=$("#nfRow");if(!row)return;const shown=nfShown();r
   if(!$("#nfCbars").hidden)$("#nfCbars").querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.n===S.cbars));
   $("#nfPicks").innerHTML=[4,3,2,1].map(n=>'<button data-n="'+n+'"'+(n===NF.picks?' class="on"':'')+'>'+n+'</button>').join("");
   $("#nfPicks").querySelectorAll("button").forEach(x=>x.onclick=()=>{NF.picks=NF.start=+x.dataset.n;store("nfPicks",NF.picks);NF.wait=false;if(run){stopT();nfStart();}else nfRender();});
-  $("#nfStreak").innerHTML=[0,1,2].map(i=>'<span class="sdot'+(i<T.streak?" on":"")+'"></span>').join("");
   nfDots();$("#nfBpm").textContent=T.bpm+" bpm";
   $("#nfAcc").textContent=NF.acc?"Accent on":"Accent off";$("#nfAcc").classList.toggle("on",NF.acc);
   $("#nfFol").textContent=on?"Follow on":"Follow off";$("#nfFol").classList.toggle("on",on);
-  $("#nfGo").textContent=run||NF.wait?"Stop":"Start";$("#nfGo").classList.toggle("run",run||NF.wait);}
+  $("#nfGo").textContent=run?"Stop":"Start";$("#nfGo").classList.toggle("run",run);
+  {const c=$("#nfCnt");c.hidden=!(on&&run&&!nfBar());c.innerHTML="<b>"+NF.picks+"</b> per note"+(NF.picks>1?" · then "+(NF.picks-1):" · last");}
+  {const a=$("#nfAgain");a.hidden=!(on&&run);a.textContent=NF.again?"Again · "+NF.again:"Again";a.classList.toggle("on",NF.again>0);if(run){$("#nfAcc").hidden=true;$("#nfFol").hidden=true;}}}
 function nfAfterDraw(){
   /* my box moved while Follow runs: the walk carries on from the same spot at the new fret */
   if(NF.carry){NF.carry=false;if(FOL.owner==="neck"&&T.run){const np=nfPath();if(np.length===FOL.path.length){FOL.path=NF.path=np;NF.sig=nfSig();NF.lbl=nfLabel();}}}
   if(FOL.owner==="neck"&&T.run&&nfSig()!==NF.sig){stopT();MINN=false;minApply();}
-  if(NF.wait&&nfSig()!==NF.sig)NF.wait=false;nfRender();nfPaint();}
-$("#nfGo").onclick=()=>{if(T.run&&FOL.owner==="neck"){stopT();setMinN(false);}else if(NF.wait){NF.wait=false;setMinN(false);}else{nfStart();if(FOL.owner==="neck")setMinN(true);}nfRender();};
+  nfRender();nfPaint();}
+$("#nfGo").onclick=()=>{NF.again=0;if(T.run&&FOL.owner==="neck"){stopT();setMinN(false);}else{nfStart();if(FOL.owner==="neck")setMinN(true);}nfRender();};
+$("#nfAgain").onclick=()=>{NF.again++;nfRender();};
 $("#nfFol").onclick=()=>{NF.on=!NF.on;store("nfFol",NF.on);if(!NF.on&&FOL.owner==="neck"&&T.run)stopT();NF.wait=false;MINN=false;fit();};
 $("#nfAcc").onclick=()=>{NF.acc=!NF.acc;store("nfAcc",NF.acc);if(FOL.owner==="neck")T.flat=!NF.acc;nfRender();};
 $("#nfSlow").onclick=()=>{setBpm(T.bpm-5);nfRender();};$("#nfFast").onclick=()=>{setBpm(T.bpm+5);nfRender();};
-/* my Practice Card rule: three clean +5, messy back 10; clean runs land in my Log with what I followed */
-/* picks per note step down like W1: a clean trip moves me to the next count (4 3 2 1), a messy one goes again at that count; after 1, the round is done */
-$("#nfClean").onclick=()=>{const D=days(),fol=Object.assign({},(D[TD]||{}).fol||{}),k=NF.lbl+"|"+T.bpm,was=T.bpm,last=nfBar()||NF.picks<=1;fol[k]=(fol[k]||0)+1;touchDay({fol});
-  $("#clean").onclick();NF.wait=false;const up=T.bpm>was?"Three clean: up to "+T.bpm+". ":"Clean: "+T.streak+" of 3. ";
-  if(last){NF.picks=NF.start;nfRender();setMinN(false);toast(up+(nfBar()?"":"4 3 2 1 done."));}else{NF.picks--;toast(up+"Now "+NF.picks+" per note.");nfStart();}};
-$("#nfMessy").onclick=()=>{$("#messy").onclick();NF.wait=false;toast("Back 10 to "+T.bpm+". Again at "+(nfBar()?"one per bar":NF.picks+" per note")+".");nfStart();};
 NFREADY=true;nfRender();
 
 bfcWhere();bfcDots();
-$("#bfcSheet").hidden=false;drawBfc();
+$("#bfcSheet").hidden=false;drawBfc();syncTempo();wtog();
 $("#stdBtn").onclick=()=>{S.std=!S.std;store("scalestd",S.std);fit();};
 /* the label in my rooms: a tap opens W1 again, where I change my place; Not now brings me back */
 /* Home · Class in the top bar: one tap from any room */
 document.querySelectorAll("#wseg button").forEach(b=>b.onclick=()=>setWhere(b.dataset.w));
+/* ---------- 12-16-26: Today, my practice in tiles: any order, skip any; each opens its room set up as I left it ---------- */
+function neckSub(){if(shapeOn())return S.shape===S.shapePrev?S.shape+" shape":S.shape+" and "+S.shapePrev+" changes";
+  if(S.view==="scale")return S.pos<0?rootName(S.note,SCALES[S.scale].md)+" "+SCALES[S.scale].name+", whole neck":nfLabel();
+  if(S.view==="one")return "One note: "+nfLabel();
+  if(S.view==="power")return nfLabel();
+  if(S.view==="chord")return rootName(S.note,chordMode())+(chordMode()==="min"?"m7":"7")+" all over";
+  return "All notes, every fret";}
+function renderToday(){const D=days(),t=D[TD]||{},sn=load("tdSeen",{}),seen=sn.day===TD?sn.on:[],l=lastLine();
+  $("#tdLast").innerHTML=l?esc(l.line)+'<small>last time, '+mdy(l.d)+'</small>':'Nothing yet.<small>Tonight\'s line in my Log shows here next time.</small>';
+  const nk=neckKey(),tw=T.gap?WORDS.t3:T.click==="24"?WORDS.t2:T.beats===8?WORDS.t4:WORDS.t1;
+  const tiles=[
+    {k:"bfc",n:"W1",t:"Warm-up",s:"Breakfast of Champions"+(t.bfc?", from fret "+t.bfc:""),b:bpmOf("bfc"),done:!!t.bfc,go:openBfc},
+    {k:"neck",n:"N",t:"Neck",s:neckSub(),b:bpmOf(nk),done:seen.includes("neck")||!!(t.fol&&Object.keys(t.fol).length),go:()=>showRoom("neck")},
+    {k:"time",n:tw[0],t:"Time",s:tw[1],b:bpmOf("time"),done:seen.includes("time"),go:()=>showRoom("time")},
+    {k:"play",n:"P1",t:"My song",s:SONG?SONG.title+(SONG.artist?" · "+SONG.artist:""):"Choose my song",b:SONG?bpmOf("song:"+SONG.title):null,done:seen.includes("play"),go:()=>showRoom("play")},
+    {k:"log",n:"L1",t:"Log",s:t.line?t.line:"One line for next time",b:null,done:!!t.line,go:()=>showRoom("log")}];
+  const box=$("#tdTiles");box.innerHTML="";
+  tiles.forEach(x=>{const b=document.createElement("button");b.className="tdtile"+(x.done?" done":"");
+    b.innerHTML='<span class="tn">'+x.n+'</span><span class="tt">'+x.t+'</span><span class="ts"></span>'+(x.b?'<span class="tb">'+x.b+' bpm</span>':'');
+    b.querySelector(".ts").textContent=x.s;
+    b.onclick=()=>{const o=load("tdSeen",{}),on=o.day===TD?o.on:[];if(!on.includes(x.k))on.push(x.k);store("tdSeen",{day:TD,on});x.go();};box.appendChild(b);});}
+/* my words fold to one line: number, name and cue; Feel · Feedback opens them on every page at once */
+var WOPEN=load("wopen",false);
+function wtog(){document.querySelectorAll(".words,.bfcgrid").forEach(w=>{let b=w.querySelector(".wtog");
+  if(!b){b=document.createElement("button");b.className="wtog";b.onclick=()=>{WOPEN=!WOPEN;store("wopen",WOPEN);wtog();fit();if(!$("#bfcSheet").hidden)drawBfc();};w.appendChild(b);}
+  w.classList.toggle("fold",!WOPEN);b.textContent=WOPEN?"Fold":w.classList.contains("bfcgrid")?"Steps · Feel · Feedback":"Feel · Feedback";});}
+wtog();
+/* every Follow action has one name, so a tap, a keyboard or a foot pedal (parked) can call it: PageUp, ↑ or Space start and stop; PageDown, ↓ or → play this count again */
+const CMD={startStop(){const b=!$("#bfcSheet").hidden?$("#bfcGo"):ROOM==="neck"&&nfShown()?$("#nfGo"):ROOM==="time"?$("#go"):null;if(b&&!b.hidden&&b.offsetParent)b.click();},
+  again(){const b=!$("#bfcSheet").hidden?$("#bfcAgain"):$("#nfAgain");if(b&&!b.hidden&&b.offsetParent)b.click();}};
+document.addEventListener("keydown",e=>{const a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"))return;
+  if(e.key===" "||e.key==="PageUp"||e.key==="ArrowUp"){e.preventDefault();CMD.startStop();}
+  else if(e.key==="PageDown"||e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();CMD.again();}});
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{});}
 </script>
 </body>
