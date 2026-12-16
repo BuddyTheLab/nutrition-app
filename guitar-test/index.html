@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-16-26 · test b · not my log</title>
+<title>My guitar app · 12-16-26 · test c · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -566,7 +566,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-16-26 · test b · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-16-26 · test c · not my log</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -577,7 +577,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-16-26 · test b · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-16-26 · test c · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -1164,7 +1164,9 @@ function renderPlay(){
   const names=["1 Listen","2 Sing it","3 Play along","4 Hard bit","5 Whole song"];
   const box=$("#psteps");box.innerHTML="";
   names.forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;if(day.includes(i))b.className="done";
-    b.onclick=()=>{const t=load("ticks",{});let on=t.day===TODAY?t.on:[];on=on.includes(i)?on.filter(x=>x!==i):on.concat(i);store("ticks",{day:TODAY,on});touchDay({steps:on.length,song:SONG.title,artist:SONG.artist||""});renderPlay();};box.appendChild(b);});
+    b.onclick=()=>{const t=load("ticks",{});let on=t.day===TODAY?t.on:[];const was=on.includes(i);on=was?on.filter(x=>x!==i):on.concat(i);store("ticks",{day:TODAY,on});touchDay({steps:on.length,song:SONG.title,artist:SONG.artist||""});renderPlay();
+      /* 12-16-26 test c: 1 Listen ticks and opens my recording, like the button at the top */
+      if(i===0&&!was)location.href=songsterrUrl();};box.appendChild(b);});
   // style panel
   const sb=$("#stylebox");
   if(!SONG){sb.innerHTML='<div class="txt">My song picks my style and its drills.</div>';}
