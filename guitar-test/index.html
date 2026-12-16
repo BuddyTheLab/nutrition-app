@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-16-26 · test c · not my log</title>
+<title>My guitar app · 12-16-26 · test d · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -390,6 +390,17 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   .mini{margin-left:2px;padding-right:6px}.mini button{padding:0 7px;font-size:21px}#mdots{gap:5px}.mdot{width:20px;height:20px}
   .bigbtn{font-size:28px;padding:0 16px}.songcard .stitle{font-size:50px}
 }
+/* 12-16-26 test d: Play is my song, three big buttons and my drills, sized for arm's length */
+#playRoom .bands{gap:22px}
+#playRoom .songcard .stitle{font-size:84px}#playRoom .songcard .sartist{font-size:36px}
+#playRoom .pchip{font-size:30px;padding:12px 18px}
+#playRoom .songrow{flex-direction:column;align-items:stretch;gap:20px}
+#playRoom .songrow .sbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:0}
+#playRoom .songrow .bigbtn{min-height:120px;font-size:44px}#playRoom #bSong.ghost{font-size:40px}
+#playRoom .stylerow{flex-direction:column;align-items:stretch;gap:14px}
+#playRoom .stylerow .stname{font-size:42px}#playRoom .stylerow .stcue{font-size:32px}
+#playRoom .stylerow .drillbtns{margin-left:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#playRoom .drillbtn{min-height:110px;font-size:34px;padding:0 22px}#playRoom .drillbtn .num{font-size:28px}
 </style>
 </head>
 <body>
@@ -464,7 +475,6 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
       <div class="tright">
         <button id="go" class="go">Start</button>
         <div class="streak"><span id="msg">Three clean runs: +5 bpm. Messy: back 10.</span></div>
-        <div class="thard" id="thard"></div>
         <div class="thard"><b>First</b>A minute of egg shaker with my click, so the feel is in my body.</div>
       </div>
     </div>
@@ -486,8 +496,6 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   <div id="playRoom" class="roombox" hidden>
     <div class="bands">
       <div class="band songcard" id="songcard"></div>
-      <div class="band" id="todaybox"><div class="blbl">Today</div><div class="psteps" id="psteps"></div>
-        <div class="hard" style="margin-top:10px"><span class="olbl">Hard bit</span><input enterkeyhint="done" id="hardIn" autocomplete="off" placeholder="A phrase or bars, e.g. the G run into the chorus"></div></div>
       <div class="stylerow" id="stylebox"></div>
     </div>
     <div class="words pw">
@@ -502,7 +510,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   <div id="logRoom" class="roombox" hidden>
     <div class="bands">
       <div class="band"><div class="blbl">Today</div><div class="ltoday"><div class="lsong" id="lSong"></div>
-        <div class="tile" id="lSteps"></div></div><div class="lfol" id="lFol"></div></div>
+        </div><div class="lfol" id="lFol"></div></div>
       <div class="band"><div class="blbl" id="lLastLbl">Next time</div><div class="lastbox" id="lLast"></div>
         <input enterkeyhint="done" id="lLine" autocomplete="off" placeholder="One line for next time: where I start, e.g. the B part at 70"></div>
       <div class="band"><div class="blbl" id="lWeekLbl">My week</div><div class="week" id="lWeek"></div></div>
@@ -566,7 +574,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-16-26 · test c · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-16-26 · test d · not my log</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -577,7 +585,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-16-26 · test c · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-16-26 · test d · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -996,6 +1004,7 @@ function showRoom(r){if(!PLACES[WHERE].includes(r))r=PLACES[WHERE][0];if(r!=="ne
   document.querySelectorAll(".room[data-r]").forEach(b=>b.classList.toggle("on",b.dataset.r===r));
   $("#todayRoom").hidden=r!=="today";$("#neckRoom").hidden=r!=="neck";$("#timeRoom").hidden=r!=="time";$("#playRoom").hidden=r!=="play";
   $("#logRoom").hidden=r!=="log";if(r==="log")renderLog();if(r==="today")renderToday();
+  if(r==="play"&&typeof SONG!=="undefined"&&SONG&&typeof TD!=="undefined"){const o=load("tdSeen",{}),on=o.day===TD?o.on:[];if(!on.includes("play")){on.push("play");store("tdSeen",{day:TD,on});}}
   $("#mini").style.visibility=(r==="time"||r==="today"||!PLACES[WHERE].includes("time"))?"hidden":"visible";
   document.querySelectorAll(".neckonly").forEach(x=>x.classList.toggle("hide",r!=="neck"));
   fit();syncTempo();}
@@ -1158,15 +1167,6 @@ function renderPlay(){
     $("#bSong").href=songsterrUrl();if(!SONG.url){$("#bSong").textContent="Find in Songsterr";$("#bSong").classList.add("ghost");}else if(!/songsterr\.com/i.test(SONG.url))$("#bSong").textContent="Listen";
     const fs=$("#bFs");if(SONG.fs){fs.href=fsHref(SONG);if(SONG.at){const sm=document.createElement("small");sm.textContent=/^\d+$/.test(SONG.at)?"p "+SONG.at:SONG.at;fs.appendChild(sm);}}else fs.classList.add("off");}
   $("#chg").onclick=openSheet;
-  $("#hardIn").value=(SONG&&SONG.hard)||"";$("#todaybox").style.display=SONG?"":"none";
-  // steps, ticked for today
-  const tk=load("ticks",{});const day=tk.day===TODAY?tk.on:[];
-  const names=["1 Listen","2 Sing it","3 Play along","4 Hard bit","5 Whole song"];
-  const box=$("#psteps");box.innerHTML="";
-  names.forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;if(day.includes(i))b.className="done";
-    b.onclick=()=>{const t=load("ticks",{});let on=t.day===TODAY?t.on:[];const was=on.includes(i);on=was?on.filter(x=>x!==i):on.concat(i);store("ticks",{day:TODAY,on});touchDay({steps:on.length,song:SONG.title,artist:SONG.artist||""});renderPlay();
-      /* 12-16-26 test c: 1 Listen ticks and opens my recording, like the button at the top */
-      if(i===0&&!was)location.href=songsterrUrl();};box.appendChild(b);});
   // style panel
   const sb=$("#stylebox");
   if(!SONG){sb.innerHTML='<div class="txt">My song picks my style and its drills.</div>';}
@@ -1175,10 +1175,7 @@ function renderPlay(){
     if(st.drills){h+='<div class="drillbtns">'+st.drills.map(k=>'<button class="drillbtn" data-d="'+k+'"><span class="num">'+k+'</span>'+DRILLS[k].name+'</button>').join("")+'</div>';}
     sb.innerHTML=h;
     sb.querySelectorAll(".drillbtn").forEach(b=>b.onclick=()=>openDrill(b.dataset.d));}
-  $("#thard").innerHTML=SONG&&SONG.hard?'<b>Hard bit</b>'+SONG.hard.replace(/[<&]/g,c=>c==="<"?"&lt;":"&amp;"):"";
 }
-$("#hardIn").addEventListener("input",()=>{if(!SONG)return;SONG.hard=$("#hardIn").value;store("song",SONG);
-  $("#thard").innerHTML=SONG.hard?'<b>Hard bit</b>'+SONG.hard.replace(/[<&]/g,c=>c==="<"?"&lt;":"&amp;"):"";});
 /* the song sheet */
 var F={};
 function chipSet(id,items,val,onPick){const box=$(id);box.innerHTML="";items.forEach(([v,label])=>{const b=document.createElement("button");b.innerHTML=label;b.dataset.v=v;if(String(v)===String(val))b.className="on";
@@ -1204,7 +1201,7 @@ function fillSheet(){
     b.textContent=x.title+(x.artist?" · "+x.artist:"")+(isCur?" · now · edit":"");
     b.onclick=isCur?()=>{F=Object.assign({inst:"guitar",capo:0},SONG);fillSheet();}:()=>{SONG=Object.assign({},x);finishSong();};r.appendChild(b);});
   $("#fNeed").hidden=true;findHref();$("#sNone").hidden=!SONG;$("#songSheet").hidden=false;}
-function finishSong(){store("song",SONG);touchDay({song:SONG.title,artist:SONG.artist||""});
+function finishSong(){store("song",SONG);{const o=load("tdSeen",{}),on=o.day===TD?o.on:[];if(!on.includes("play")){on.push("play");store("tdSeen",{day:TD,on});}}touchDay({song:SONG.title,artist:SONG.artist||""});
   RECENT=[SONG].concat(RECENT.filter(x=>x.title!==SONG.title)).slice(0,5);store("recent",RECENT);
   $("#songSheet").hidden=true;applySong();renderPlay();fit();}
 
@@ -1256,8 +1253,6 @@ function playedOn(){const D=days(),set=new Set(Object.keys(D).filter(k=>D[k].cle
 function renderLog(){
   const D=days(),t=D[TD]||{};
   $("#lSong").innerHTML=SONG?'':'<small>No song chosen yet</small>';
-  const tk=load("ticks",{}),n=tk.day===TODAY?tk.on.length:0;
-  $("#lSteps").innerHTML='<b>'+n+'<small> of 5</small></b><span>steps</span><div class="sdots">'+[0,1,2,3,4].map(i=>'<i'+(i<n?' class="on"':'')+'></i>').join("")+'</div>';
   if(SONG){$("#lSong").textContent=SONG.title;const sm=document.createElement("small");sm.textContent=(SONG.artist||"")+(t.bfc?(SONG.artist?" · ":"")+"Breakfast of Champions from fret "+t.bfc:"");$("#lSong").appendChild(sm);}
   $("#lFol").innerHTML=t.fol&&Object.keys(t.fol).length?'<b>Followed</b>'+esc(folTxt(t.fol)):"";
   const l=lastLine();$("#lLast").innerHTML=l?esc(l.line)+'<small>last time, '+mdy(l.d)+'</small>':"Nothing yet. Tonight's line shows here next time.";
@@ -1299,7 +1294,7 @@ $("#lFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return
 
 /* keyboard: Return or Done closes it, a tap off the box closes it, and the page settles back */
 function settle(){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;setTimeout(fit,60);}
-["#hardIn","#lLine"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}}));
+["#lLine"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}}));
 document.addEventListener("touchstart",e=>{const a=document.activeElement;if(a&&a.tagName==="INPUT"&&a.type!=="file"&&e.target!==a&&!(e.target.closest&&e.target.closest("input")))a.blur();},{passive:true});
 document.addEventListener("focusout",e=>{if(e.target.tagName==="INPUT")setTimeout(()=>{if(!document.activeElement||document.activeElement.tagName!=="INPUT")settle();},80);});
 if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(!document.activeElement||document.activeElement.tagName!=="INPUT")settle();});
@@ -1473,7 +1468,7 @@ function renderToday(){const D=days(),t=D[TD]||{},sn=load("tdSeen",{}),seen=sn.d
     {k:"bfc",n:"W1",t:"Warm-up",s:"Breakfast of Champions"+(t.bfc?", from fret "+t.bfc:""),b:bpmOf("bfc"),done:!!t.bfc,go:openBfc},
     {k:"neck",n:"N",t:"Neck",s:neckSub(),b:bpmOf(nk),done:seen.includes("neck")||!!(t.fol&&Object.keys(t.fol).length),go:()=>showRoom("neck")},
     {k:"time",n:tw[0],t:"Time",s:tw[1],b:bpmOf("time"),done:seen.includes("time"),go:()=>showRoom("time")},
-    {k:"play",n:"P1",t:"My song",s:SONG?SONG.title+(SONG.hard?" · "+SONG.hard:""):"Choose my song",b:SONG?bpmOf("song:"+SONG.title):null,done:seen.includes("play")||(t.steps||0)>0,go:()=>showRoom("play")},
+    {k:"play",n:"P1",t:"My song",s:SONG?SONG.title+(SONG.artist?" · "+SONG.artist:""):"Choose my song",b:SONG?bpmOf("song:"+SONG.title):null,done:seen.includes("play"),go:()=>showRoom("play")},
     {k:"log",n:"L1",t:"Log",s:t.line?t.line:"One line for next time",b:null,done:!!t.line,go:()=>showRoom("log")}];
   const box=$("#tdTiles");box.innerHTML="";
   tiles.forEach(x=>{const b=document.createElement("button");b.className="tdtile"+(x.done?" done":"");
