@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-16-26 · test d · not my log</title>
+<title>My guitar app · 12-16-26 · test e · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -131,7 +131,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .streak{display:flex;align-items:center;gap:14px;font:600 24px/1.2 var(--body);color:var(--ink);min-height:40px}
 .sdot{display:inline-block;width:26px;height:26px;border-radius:50%;border:3px solid #3a8a5a;margin-right:6px}
 .sdot.on{background:#3a8a5a}
-.opts{flex:0 0 auto;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.opts{flex:0 0 auto;display:flex;gap:22px;flex-wrap:nowrap;align-items:center}
 .opt{display:flex;align-items:center;gap:10px}
 .olbl{font:700 20px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small)}
 .toast{color:var(--cue);font-weight:700}
@@ -401,6 +401,8 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 #playRoom .stylerow .stname{font-size:42px}#playRoom .stylerow .stcue{font-size:32px}
 #playRoom .stylerow .drillbtns{margin-left:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 #playRoom .dlbl{font-size:24px;margin:6px 0 -4px}
+#dFs{display:flex;align-items:center;text-decoration:none}#dFs[hidden]{display:none}
+#playRoom a.drillbtn{text-decoration:none;background:var(--panel);border:3px solid var(--navy);color:var(--navy)}
 #playRoom .drillbtn{min-height:110px;font-size:34px;padding:0 22px}#playRoom .drillbtn .num{font-size:28px}
 </style>
 </head>
@@ -484,6 +486,10 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
       <div class="opt"><span class="olbl">Beats</span><div class="seg" id="o-beats"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="8">8</button></div></div>
       <div class="opt"><span class="olbl">Click on</span><div class="seg" id="o-click"><button data-v="all" class="on">Every beat</button><button data-v="24">2 and 4</button></div></div>
       <div class="opt"><span class="olbl">Gap</span><div class="seg" id="o-gap"><button data-v="0" class="on">Off</button><button data-v="1">2 on · 2 off</button></div></div>
+
+    </div>
+    <div class="opts">
+      <div class="opt"><span class="olbl">Sound</span><div class="seg" id="o-sound"><button data-v="beep" class="on">Beep</button><button data-v="wood">Wood</button><button data-v="rim">Rim</button><button data-v="shaker">Shaker</button></div></div>
     </div>
     <div class="words tw">
       <div class="ex"><span class="num">T1</span><span class="name">Lock in with the click</span><span class="dose" id="tdose">runs of 4 bars</span></div>
@@ -575,10 +581,10 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-16-26 · test d · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-16-26 · test e · not my log</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
-    <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
+    <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><a id="dFs" class="sbtn on" hidden>forScore</a><button id="dNeck" class="sbtn" hidden>On my neck</button><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
     <div class="dgrid">
       <div><div class="lbl">Steps</div><div class="dkit" id="dKit"></div><ol class="dsteps" id="dSteps"></ol></div>
       <div class="dright"><div class="dose" id="dDose"></div><div class="cue" id="dCue"></div>
@@ -586,7 +592,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-16-26 · test d · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-16-26 · test e · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -1001,7 +1007,7 @@ function setWhere(w){WHERE=w;store("where",w);$("#wname").textContent=PLACE_NAME
   document.querySelectorAll(".room[data-r]").forEach(b=>b.classList.toggle("gone",!PLACES[w].includes(b.dataset.r)));
   if(!PLACES[w].includes("time")&&typeof T!=="undefined"&&T.run&&typeof stopT==="function")stopT();
   showRoom(PLACES[w].includes(ROOM)?ROOM:PLACES[w][0]);}
-function showRoom(r){if(!PLACES[WHERE].includes(r))r=PLACES[WHERE][0];if(r!=="neck")MINN=false;if(r!=="neck"&&NFREADY&&FOL.owner==="neck"&&T.run)stopT();ROOM=r;store("room",r);
+function showRoom(r){if(!PLACES[WHERE].includes(r))r=PLACES[WHERE][0];if(r!=="neck"&&S.drillTun){S.drillTun=false;applySong();}if(r!=="neck")MINN=false;if(r!=="neck"&&NFREADY&&FOL.owner==="neck"&&T.run)stopT();ROOM=r;store("room",r);
   document.querySelectorAll(".room[data-r]").forEach(b=>b.classList.toggle("on",b.dataset.r===r));
   $("#todayRoom").hidden=r!=="today";$("#neckRoom").hidden=r!=="neck";$("#timeRoom").hidden=r!=="time";$("#playRoom").hidden=r!=="play";
   $("#logRoom").hidden=r!=="log";if(r==="log")renderLog();if(r==="today")renderToday();
@@ -1012,7 +1018,7 @@ function showRoom(r){if(!PLACES[WHERE].includes(r))r=PLACES[WHERE][0];if(r!=="ne
 document.querySelectorAll(".room[data-r]").forEach(b=>b.onclick=()=>showRoom(b.dataset.r));
 
 /* ---------- time room: metronome ---------- */
-const T={bpm:load("bpm",80),beats:load("beats",4),count:load("count",1),click:load("click","all"),gap:load("gap",0),
+const T={sound:load("sound","beep"),bpm:load("bpm",80),beats:load("beats",4),count:load("count",1),click:load("click","all"),gap:load("gap",0),
   run:false,next:0,beat:0,bar:0,timer:null,q:[],taps:[]};
 const TODAY=new Date().toDateString();
 function clampBpm(v){return Math.max(30,Math.min(260,Math.round(v)));}
@@ -1031,7 +1037,18 @@ function bpmOf(k){const m=load("bpms",{});return m[k]||null;}
 function syncTempo(){if(typeof T==="undefined"||T.run)return;const k=tKey();if(!k||k===TKEY)return;TKEY=k;const b=bpmOf(k);if(b)setBpm(b,true);}
 function beatBox(){const m=$("#mdots");m.innerHTML="";m.classList.toggle("eight",T.beats>4);$("#beats").classList.toggle("eight",T.beats>4);for(let i=0;i<T.beats;i++){const d=document.createElement("span");d.className="mdot"+(i===0?" one":"");m.appendChild(d);}
   const b=$("#beats");b.innerHTML="";for(let i=0;i<T.beats;i++){const d=document.createElement("div");d.className="beat"+(i===0?" one":"");d.textContent=i+1;b.appendChild(d);}}
+/* 12-16-26 test e: my click's sound, one choice on Time for everywhere it plays: Beep, Wood, Rim, Shaker; the timing never moves */
+var NOISE=null;
+function noiseBuf(){if(NOISE&&NOISE.sampleRate===AC.sampleRate)return NOISE;const n=Math.floor(AC.sampleRate*0.25),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;NOISE=b;return b;}
+function hit(time,dur,peak,f,type,q,freq,attack){const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseBuf();fl.type=type;fl.frequency.value=f;fl.Q.value=q;
+  g.gain.setValueAtTime(0.0001,time);g.gain.exponentialRampToValueAtTime(peak,time+(attack||0.001));g.gain.exponentialRampToValueAtTime(0.0001,time+dur);s.connect(fl);fl.connect(g);g.connect(AC.destination);s.start(time);s.stop(time+dur+0.02);}
+function tone(time,f0,f1,dur,peak,type){const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f0,time);o.frequency.exponentialRampToValueAtTime(f1,time+dur);
+  g.gain.setValueAtTime(0.0001,time);g.gain.exponentialRampToValueAtTime(peak,time+0.001);g.gain.exponentialRampToValueAtTime(0.0001,time+dur);o.connect(g);g.connect(AC.destination);o.start(time);o.stop(time+dur+0.02);}
 function click(time,kind){ // kind: 1 accent, 2 beat, 3 count-in
+  const snd=T.sound||"beep",acc=kind===1,ci=kind===3,v=acc?1:ci?0.5:0.7;
+  if(snd==="wood"){tone(time,acc?1700:1250,acc?1500:1100,0.045,0.7*v,"sine");hit(time,0.02,0.35*v,acc?2600:2000,"bandpass",4);return;}
+  if(snd==="rim"){hit(time,0.03,0.8*v,acc?3200:2600,"highpass",0.7);tone(time,acc?520:420,acc?480:380,0.03,0.35*v,"triangle");return;}
+  if(snd==="shaker"){hit(time,acc?0.08:0.06,0.6*v,6500,"bandpass",1.2,0,0.012);return;}
   const o=AC.createOscillator(),g=AC.createGain();
   o.frequency.value=kind===1?1760:kind===3?660:1175;o.type=kind===3?"triangle":"square";
   g.gain.setValueAtTime(0.0001,time);g.gain.exponentialRampToValueAtTime(kind===1?0.55:0.38,time+0.002);
@@ -1095,7 +1112,9 @@ function opt(id,key,num){const bs=document.querySelectorAll(id+" button");
   bs.forEach(b=>{b.classList.toggle("on",String(T[key])===b.dataset.v);
     b.onclick=()=>{T[key]=num?+b.dataset.v:b.dataset.v;store(key,T[key]);bs.forEach(x=>x.classList.toggle("on",x===b));
       if(key==="beats"){if(typeof TB!=="undefined")TB.beats=T.beats;const r=T.run;if(r)stopT();beatBox();if(r)startT();}words();};});}
-opt("#o-count","count",1);opt("#o-beats","beats",1);opt("#o-click","click",0);opt("#o-gap","gap",1);
+opt("#o-count","count",1);opt("#o-beats","beats",1);opt("#o-click","click",0);opt("#o-gap","gap",1);opt("#o-sound","sound",0);
+/* a tap on a sound plays it once, so I hear it before I start */
+document.querySelectorAll("#o-sound button").forEach(b=>b.addEventListener("click",()=>{wake();if(AC&&!T.run)click(AC.currentTime+0.03,1);}));
 setBpm(T.bpm);beatBox();words();
 
 /* ---------- tunings and styles ---------- */
@@ -1113,22 +1132,22 @@ const TUN={
   opena:{name:"Open A",notes:"E A E A C♯ E",midi:[40,45,52,57,61,64]}
 };
 const STYLES={
-  bg:{name:"Bluegrass and flatpicking",cue:"Down on the beat, up in between. The pick stays small.",tun:["std","dropd","ddropd","opena"],
+  bg:{pages:[["Bluegrass exercises","Bluegrass Exercises - Jake Workman"],["Major sequences in 4s","Major Sequences in 4s"],["6th and 5th string root chords","6th and 5th String Root Chords"]],name:"Bluegrass and flatpicking",cue:"Down on the beat, up in between. The pick stays small.",tun:["std","dropd","ddropd","opena"],
       sheets:[["B1","My bluegrass sheet, from my binder"]]},
   folk:{name:"Folk, fingerstyle and Celtic",cue:"My thumb keeps the bass. My fingers sing on top.",tun:["std","dropd","ddropd","dadgad","opend","opendm","openc"],
       sheets:[["F1","My fingerstyle sheet, from my binder"]],drills:["F2","F3","F4"]},
   rock:{name:"Folk rock and acoustic rhythm",cue:"My strumming hand never stops. It just misses the strings.",tun:["std","openg","dropd","ddropd","rain","opene"],sheets:[],drills:["R1"]},
-  blues:{name:"Blues and lead",cue:"I hear the note before I bend to it.",tun:["std","opene","openg","opend"],sheets:[]},
-  jazz:{name:"Jazz and chords",cue:"Hear the colour: root, 3rd, 5th, 7th.",tun:["std"],sheets:[]}
+  blues:{pages:[["Pentatonic sequences in 3s","Pentatonic Sequences in 3s"]],name:"Blues and lead",cue:"I hear the note before I bend to it.",tun:["std","opene","openg","opend"],sheets:[]},
+  jazz:{pages:[["Fretboard Essentials 1","Fretboard Essentials Book 1"],["Fretboard Essentials 3","Fretboard Essentials Book 3"],["Long arpeggio studies","Long Arpeggio Studies"],["3-note jazz voicings","3-Note Jazz Voicings"],["Jazz and blues chords","Jazz and Blues Chords"]],name:"Jazz and chords",cue:"Hear the colour: root, 3rd, 5th, 7th.",tun:["std"],sheets:[]}
 };
 const DRILLS={
-  F2:{name:"Thumb stays steady",cue:"My thumb never stops.",dose:"60 bpm · three clean, +5",
+  F2:{fs:"My Drills",bm:"F2 Thumb stays steady",name:"Thumb stays steady",cue:"My thumb never stops.",dose:"60 bpm · three clean, +5",
     steps:["Am chord, my thumb alternating the bass, my palm lightly muting it.","Add the chord with my fingers on beat 1.","Then on 1 and the “and” of 3.","Change chords; my thumb finds each chord’s bass string.","A steady eighth-note thumb on one bass note, a pentatonic melody on top: quarter notes, then eighths, then swung eighths, then triplets."],
     feel:"My thumb runs on autopilot; my fingers ride on top.",fb:"The bass never stumbles when the melody moves."},
-  F3:{name:"Thumb and index",cue:"Thumb down, index up.",dose:"60 bpm · three clean, +5",
+  F3:{fs:"My Drills",bm:"F3 Thumb and index",name:"Thumb and index",cue:"Thumb down, index up.",dose:"60 bpm · three clean, +5",
     steps:["A minute of egg shaker with my click.","My thumb on quarter notes on the open low E; my index adds a two-note chord on the “and” of 2 and 4.","A short lick: my thumb plays the downstrokes, my index the upstrokes, the way my pick does.","A blues shuffle in E: my thumb right on the click, my upper notes a hair behind it.","Now and then a snap: I pull a string slightly away from the body so it clacks back. An accent, not a habit."],
     feel:"My thumb lands on the click like a kick drum. My index is relaxed and a hair late; my other fingers rest on the guitar.",fb:"The quarter notes never wobble when the lick comes in. The top never pulls ahead of the click."},
-  F4:{name:"Low D drills",cue:"The low D rings under everything.",dose:"Drop D or Double drop D · 60 bpm",
+  F4:{fs:"My Drills",bm:"F4 Low D drills",neck:true,name:"Low D drills",cue:"The low D rings under everything.",dose:"Drop D or Double drop D · 60 bpm",
     steps:["Notes in 4ths on the low D string.","One-finger chords on the low three strings.","A low-D drone under a melody.","Chord-tone targets in D: root, 3rd, 5th, 7th."],
     feel:"My thumb lets the low D ring; my fretting hand stays light.",fb:"The drone stays steady under the melody, and each target lands where I hear it."},
   R1:{name:"Drum kit on my guitar",cue:"Kick, hat, snare: one groove.",dose:"60 bpm · counting 1 & 2 & 3 & 4 &",
@@ -1174,8 +1193,9 @@ function renderPlay(){
   else{const st=STYLES[SONG.style];
     let h='<div><div class="stname">'+st.name+'</div><div class="stcue">'+st.cue+'</div></div>';
     if(st.drills){h+='<div class="blbl dlbl">Drills</div><div class="drillbtns">'+st.drills.map(k=>'<button class="drillbtn" data-d="'+k+'"><span class="num">'+k+'</span>'+DRILLS[k].name+'</button>').join("")+'</div>';}
+    if(st.pages){h+='<div class="blbl dlbl">My teachers\' pages · forScore</div><div class="drillbtns">'+st.pages.map(([lbl,fs])=>'<a class="drillbtn pagebtn" href="forscore://open?score='+encodeURIComponent(fs)+'">'+lbl+'</a>').join("")+'</div>';}
     sb.innerHTML=h;
-    sb.querySelectorAll(".drillbtn").forEach(b=>b.onclick=()=>openDrill(b.dataset.d));}
+    sb.querySelectorAll(".drillbtn[data-d]").forEach(b=>b.onclick=()=>openDrill(b.dataset.d));}
 }
 /* the song sheet */
 var F={};
@@ -1221,11 +1241,14 @@ function openLib(){const box=$("#libList");box.innerHTML="";let last="";
       if(x.key!==undefined)F.key=x.key;F.tun=x.tun||"std";F.url="";F.at="";fillSheet();$("#libSheet").hidden=true;};
     box.appendChild(b);});
   $("#libSheet").hidden=false;}
-function openDrill(k){const d=DRILLS[k];$("#dNum").textContent=k;$("#dName").textContent=d.name;$("#dDose").textContent=d.dose;$("#dCue").textContent=d.cue;
+function openDrill(k){const d=DRILLS[k];{const a=$("#dFs");a.hidden=!d.fs;if(d.fs)a.href="forscore://open?score="+encodeURIComponent(d.fs)+(d.bm?"&bookmark="+encodeURIComponent(d.bm):"");$("#dNeck").hidden=!d.neck;}$("#dNum").textContent=k;$("#dName").textContent=d.name;$("#dDose").textContent=d.dose;$("#dCue").textContent=d.cue;
   $("#dKit").textContent=d.kit||"";$("#dKit").hidden=!d.kit;$("#dSteps").innerHTML=d.steps.map(x=>"<li>"+x+"</li>").join("");
   $("#dFeel").textContent=d.feel;$("#dFb").textContent=d.fb;$("#drillSheet").hidden=false;$("#drillSheet").scrollTop=0;}
 $("#dClose").onclick=()=>{$("#drillSheet").hidden=true;};
 $("#dClick").onclick=()=>{$("#drillSheet").hidden=true;setBpm(60);showRoom("time");};
+/* F4 On my neck: Drop D, my D7 tones all over the neck; my song's tuning comes back when I leave Neck */
+$("#dNeck").onclick=()=>{$("#drillSheet").hidden=true;const t=TUN.dropd;INST.guitar={name:t.name,notes:t.notes,midi:t.midi};S.capo=0;S.std=false;S.inst="guitar";S.note=2;S.view="chord";S.cmode="all";S.drillTun=true;
+  document.querySelectorAll("#view button").forEach(b=>b.classList.toggle("on",b.dataset.v==="chord"));noteRow();showRoom("neck");toast("Drop D for F4. My song's tuning comes back when I leave Neck.");};
 $("#fLib").onclick=openLib;$("#lClose").onclick=()=>{$("#libSheet").hidden=true;};
 $("#sCancel").onclick=()=>{$("#songSheet").hidden=true;};
 /* No song: my song clears (it stays in Recent songs); Neck goes back to Standard, no capo */
