@@ -400,6 +400,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 #playRoom .stylerow{flex-direction:column;align-items:stretch;gap:14px}
 #playRoom .stylerow .stname{font-size:42px}#playRoom .stylerow .stcue{font-size:32px}
 #playRoom .stylerow .drillbtns{margin-left:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#playRoom .dlbl{font-size:24px;margin:6px 0 -4px}
 #playRoom .drillbtn{min-height:110px;font-size:34px;padding:0 22px}#playRoom .drillbtn .num{font-size:28px}
 </style>
 </head>
@@ -1172,7 +1173,7 @@ function renderPlay(){
   if(!SONG){sb.innerHTML='<div class="txt">My song picks my style and its drills.</div>';}
   else{const st=STYLES[SONG.style];
     let h='<div><div class="stname">'+st.name+'</div><div class="stcue">'+st.cue+'</div></div>';
-    if(st.drills){h+='<div class="drillbtns">'+st.drills.map(k=>'<button class="drillbtn" data-d="'+k+'"><span class="num">'+k+'</span>'+DRILLS[k].name+'</button>').join("")+'</div>';}
+    if(st.drills){h+='<div class="blbl dlbl">Drills</div><div class="drillbtns">'+st.drills.map(k=>'<button class="drillbtn" data-d="'+k+'"><span class="num">'+k+'</span>'+DRILLS[k].name+'</button>').join("")+'</div>';}
     sb.innerHTML=h;
     sb.querySelectorAll(".drillbtn").forEach(b=>b.onclick=()=>openDrill(b.dataset.d));}
 }
