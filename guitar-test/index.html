@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-20-26h · test m · not my log</title>
+<title>My guitar app · 12-20-26i · test n · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -462,6 +462,11 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .tuning .nfset[hidden]{display:none}
 #bfcFretRow,#bfcClickBox{flex-wrap:nowrap}
 @media (max-width:1300px){.tuning{gap:12px;font-size:30px}.tuning .mono{font-size:27px;letter-spacing:.04em}.tuning .tlbl{font-size:17px}.tuning .nfset{gap:5px}.tuning .nfset button{font-size:18px;padding:0 8px;min-width:38px;min-height:40px}.tuning .nfset .olbl{font-size:15px}#inst button{padding:0 10px}}
+/* 12-20-26i: Neck's play row at W1's size: my circles, tempo and buttons read the same in both places */
+#nfRow .bbeats{gap:12px}#nfRow .bbeat{width:52px;height:52px;font-size:26px}
+#nfRow .pos{font-size:30px;min-width:150px}#nfRow > button{font-size:26px;min-height:52px;min-width:58px;padding:0 14px}
+#nfRow .bgo{min-width:150px;font-size:30px}#nfRow .cnt{font-size:26px}#nfRow .cnt b{font-size:30px}
+@media (max-width:1300px){#nfRow .bbeats{gap:6px}#nfRow .bbeat{width:40px;height:40px;font-size:20px}#nfRow .pos{font-size:24px;min-width:110px}#nfRow > button{font-size:21px;min-height:44px;padding:0 10px}#nfRow .bgo{min-width:110px;font-size:24px}}
 </style>
 </head>
 <body>
@@ -636,7 +641,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-20-26h · test m · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-20-26i · test n · not my log</span></div>
   </div>
   <div id="clickSheet" class="sheet" hidden>
     <div class="shead"><span class="stitle2">My click</span><span class="spacer"></span><button id="cDone" class="sbtn on">Done</button></div>
@@ -662,7 +667,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-20-26h · test m · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-20-26i · test n · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
