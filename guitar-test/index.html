@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-19-26e · test e · not my log</title>
+<title>My guitar app · 12-20-26 · test f · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -425,7 +425,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .tsteps button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;min-height:84px;border-radius:14px;border:3px solid var(--line);background:var(--panel);color:var(--ink)}
 .tsteps button b{font:700 40px/1 var(--mono)}.tsteps button span{font:700 20px/1 var(--head);letter-spacing:.02em;color:var(--muted)}
 .tsteps button.on{border-color:var(--navy);background:var(--navy);color:var(--chip-on-ink)}.tsteps button.on span{color:var(--chip-on-ink)}
-.trow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.takeinfo{font:600 22px/1.2 var(--mono);color:var(--muted);text-align:right;min-height:1.2em;margin-top:-12px}
 .recbtn{font:700 30px/1 var(--head);min-height:76px;border-radius:14px;border:3px solid var(--cue);background:var(--panel);color:var(--ink)}
 .recbtn.rec{background:var(--cue);color:#fff}.recbtn.take{background:var(--navy);border-color:var(--navy);color:var(--chip-on-ink)}
 .dright .tsteps button b{font-size:34px}
@@ -510,6 +510,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <button id="go" class="go">Start</button>
         <div class="tsteps" id="tSteps"></div>
         <div class="trow2"><button id="topT" class="topbtn">Top clean</button><button class="recbtn" id="recT">● Record</button></div>
+        <div class="takeinfo" id="takeInfo"></div>
       </div>
     </div>
     <div class="opts">
@@ -614,7 +615,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-19-26e · test e · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-20-26 · test f · not my log</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><a id="dFs" class="sbtn on" hidden>forScore</a><button id="dNeck" class="sbtn" hidden>On my neck</button><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -625,7 +626,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-19-26e · test e · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-20-26 · test f · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -1189,16 +1190,19 @@ async function recTap(){
 /* 12-19-26e: the take is read once when it ends: how long, how loud. Before playback my iPad's sound starts fresh (iPadOS can leave it silent after the mic) */
 var TBUF=null,TPEAK=0;
 async function recRead(){try{wake();const buf=await AC.decodeAudioData(await TAKE.arrayBuffer());let pk=0;for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<d.length;i+=8){const v=Math.abs(d[i]);if(v>pk)pk=v;}}
-  TBUF=buf;TPEAK=pk;const sec=Math.round(buf.duration);toast("Take ready · "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")+" · level "+Math.min(100,Math.round(pk*100))+"%"+(pk<0.01?" (the mic heard nothing)":""));}
+  TBUF=buf;TPEAK=pk;const sec=Math.round(buf.duration),t="Take · "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")+" · level "+Math.min(100,Math.round(pk*100))+"%"+(pk<0.01?" · the mic heard nothing":"");
+  const ti=$("#takeInfo");if(ti)ti.textContent=t;toast(t+". ▶ Play back.");}
   catch(e){toast("Take ready, but my app couldn't read it.");}}
 async function recPlay(){if(!TAKE){recDrop();return;}RS="play";recLbl();
   try{if(AC){try{await AC.close();}catch(e){}AC=null;BUF={};}wake();if(AC.state!=="running"){try{await AC.resume();}catch(e){}}
     const buf=await AC.decodeAudioData(await TAKE.arrayBuffer());let pk=TPEAK;if(!pk){for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<d.length;i+=8){const v=Math.abs(d[i]);if(v>pk)pk=v;}}}
-    const g=AC.createGain();g.gain.value=pk>0.001?Math.min(6,0.9/pk):1;const src=AC.createBufferSource();src.buffer=buf;src.connect(g);g.connect(AC.destination);
-    src.onended=()=>{if(RPLAY===src)recDrop();};RPLAY=src;src.start();toast("Playing my take"+(g.gain.value>1.2?", turned up":"")+".");}
+    aSess("playback");const g=AC.createGain();g.gain.value=pk>0.001?Math.min(12,0.98/pk):1;
+    const cp=AC.createDynamicsCompressor();cp.threshold.value=-24;cp.knee.value=8;cp.ratio.value=6;cp.attack.value=0.003;cp.release.value=0.2;
+    const mk=AC.createGain();mk.gain.value=3;const src=AC.createBufferSource();src.buffer=buf;src.connect(g);g.connect(cp);cp.connect(mk);mk.connect(AC.destination);
+    src.onended=()=>{if(RPLAY===src)recDrop();};RPLAY=src;src.start();toast("Playing my take.");}
   catch(e){try{const u=URL.createObjectURL(TAKE),a=new Audio(u);a.playsInline=true;RPLAY=a;a.onended=()=>{URL.revokeObjectURL(u);recDrop();};await a.play();}
     catch(e2){toast("My iPad couldn't play the take.");recDrop();}}}
-function recDrop(){const p=RPLAY;RPLAY=null;if(p){try{p.stop?p.stop():p.pause();}catch(e){}}TAKE=null;TBUF=null;TPEAK=0;RS="idle";recLbl();}
+function recDrop(){const ti=$("#takeInfo");if(ti)ti.textContent="";const p=RPLAY;RPLAY=null;if(p){try{p.stop?p.stop():p.pause();}catch(e){}}TAKE=null;TBUF=null;TPEAK=0;RS="idle";recLbl();}
 function micClose(){if(RPEND)return;if(REC&&RS==="rec"){try{REC.onstop=null;REC.stop();}catch(e){}}micOff();recDrop();}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)micClose();});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".recbtn");if(b)recTap();});
