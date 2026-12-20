@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-19-26c · test c · not my log</title>
+<title>My guitar app · 12-19-26d · test d · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -614,7 +614,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-19-26c · test c · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-19-26d · test d · not my log</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><a id="dFs" class="sbtn on" hidden>forScore</a><button id="dNeck" class="sbtn" hidden>On my neck</button><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -625,7 +625,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-19-26c · test c · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-19-26d · test d · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -1163,15 +1163,15 @@ function paint(){
     if(NFREADY)folTick(cur);
     bbeatsEach((d,i)=>{const count=cur.bar<0;d.className="bbeat"+(i===0&&!T.flat?" one":"")+(count?" count":"")+(i===cur.beat?" lit":"");d.textContent=count?(T.beats-i):(i+1);});}
   requestAnimationFrame(paint);}
-$("#go").onclick=$("#mgo").onclick=()=>{T.run?stopT():startT();};
+$("#go").onclick=$("#mgo").onclick=()=>{if(typeof RS!=="undefined"&&RS==="rec"){recTap();return;}T.run?stopT():startT();};
 /* ---------- 12-19-26: Record. One take over my click, play it back, nothing saved. The mic stays open while my app is open, so one Allow covers the session ---------- */
 var MIC=null,REC=null,TAKE=null,RS="idle",RPLAY=null,RPEND=false;
-function recLbl(){document.querySelectorAll(".recbtn").forEach(b=>{b.textContent=RS==="rec"||RS==="play"?"■ Stop":RS==="take"?"▶ Play back":RS==="wait"?"Mic…":"● Record";
+function recLbl(){document.querySelectorAll(".recbtn").forEach(b=>{b.textContent=RS==="rec"?(b.closest("#timeRoom")?"● Recording":"■ Stop"):RS==="play"?"■ Stop":RS==="take"?"▶ Play back":RS==="wait"?"Mic…":"● Record";
   b.classList.toggle("rec",RS==="rec");b.classList.toggle("take",RS==="take"||RS==="play");});}
 function micOff(){if(MIC){MIC.getTracks().forEach(t=>t.stop());MIC=null;}}
 async function recTap(){
   if(RS==="wait")return;
-  if(RS==="rec"){try{REC.stop();}catch(e){micOff();recDrop();}return;}
+  if(RS==="rec"){try{REC.stop();}catch(e){micOff();recDrop();if(T.run)stopT();}return;}
   if(RS==="take"){recPlay();return;}
   if(RS==="play"){recDrop();return;}
   RS="wait";recLbl();RPEND=true;
@@ -1181,9 +1181,9 @@ async function recTap(){
   const mt=["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t)),ch=[];
   try{REC=new MediaRecorder(MIC,mt?{mimeType:mt}:undefined);}catch(e){micOff();RS="idle";recLbl();toast("My iPad can't record here.");return;}
   REC.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data);};
-  REC.onstop=()=>{micOff();if(!ch.length){RS="idle";recLbl();toast("That take came back empty. Record again.");return;}
+  REC.onstop=()=>{micOff();if(T.run)stopT();if(!ch.length){RS="idle";recLbl();toast("That take came back empty. Record again.");return;}
     TAKE=new Blob(ch,{type:REC.mimeType||mt||"audio/mp4"});RS="take";recLbl();toast("Take ready: ▶ Play back.");};
-  REC.start();RS="rec";recLbl();toast("Recording. ■ Stop when I'm done.");}
+  REC.start();RS="rec";recLbl();if(!T.run)startT();toast(ROOM==="time"?"Recording. Stop ends the take and my click.":"Recording. ■ Stop ends the take and my click.");}
 /* the take plays through the same sound as my click; when it ends, it's gone */
 async function recPlay(){if(!TAKE){recDrop();return;}RS="play";recLbl();
   try{wake();const buf=await AC.decodeAudioData(await TAKE.arrayBuffer());const src=AC.createBufferSource();src.buffer=buf;src.connect(AC.destination);
