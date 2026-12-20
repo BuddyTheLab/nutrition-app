@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-20-26e · test j · not my log</title>
+<title>My guitar app · 12-20-26f · test k · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -454,6 +454,8 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .ex .dose{color:var(--navy);font-weight:700;font-size:max(20px,calc(22px*var(--w)))}
 #words .ex .num{font-size:max(22px,calc(21px*var(--w)))}#words .ex .name{font-size:max(28px,calc(30px*var(--w)))}#words .ex .dose{font-size:max(20px,calc(20px*var(--w)))}
 #words .cue,.words.fold .cue{font-size:max(28px,calc(30px*var(--w)))}#words .lbl{font-size:max(17px,calc(17px*var(--w)))}#words .txt{font-size:max(22px,calc(22px*var(--w)))}
+/* 12-20-26f: the dose sits right after the name, so I read what it is and how long together */
+.ex .dose{margin-left:14px;font-family:var(--head)!important;font-weight:700;letter-spacing:.01em}.ex .dose::before{content:"· ";color:var(--muted)}#words .ex .dose{font-size:max(24px,calc(24px*var(--w)))}
 </style>
 </head>
 <body>
@@ -628,7 +630,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-20-26e · test j · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-20-26f · test k · not my log</span></div>
   </div>
   <div id="clickSheet" class="sheet" hidden>
     <div class="shead"><span class="stitle2">My click</span><span class="spacer"></span><button id="cDone" class="sbtn on">Done</button></div>
@@ -654,7 +656,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-20-26e · test j · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-20-26f · test k · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
