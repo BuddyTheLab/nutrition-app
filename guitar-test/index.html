@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-19-26d · test d · not my log</title>
+<title>My guitar app · 12-19-26e · test e · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -614,7 +614,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-19-26d · test d · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-19-26e · test e · not my log</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><a id="dFs" class="sbtn on" hidden>forScore</a><button id="dNeck" class="sbtn" hidden>On my neck</button><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -625,7 +625,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-19-26d · test d · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-19-26e · test e · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -1168,13 +1168,15 @@ $("#go").onclick=$("#mgo").onclick=()=>{if(typeof RS!=="undefined"&&RS==="rec"){
 var MIC=null,REC=null,TAKE=null,RS="idle",RPLAY=null,RPEND=false;
 function recLbl(){document.querySelectorAll(".recbtn").forEach(b=>{b.textContent=RS==="rec"?(b.closest("#timeRoom")?"● Recording":"■ Stop"):RS==="play"?"■ Stop":RS==="take"?"▶ Play back":RS==="wait"?"Mic…":"● Record";
   b.classList.toggle("rec",RS==="rec");b.classList.toggle("take",RS==="take"||RS==="play");});}
-function micOff(){if(MIC){MIC.getTracks().forEach(t=>t.stop());MIC=null;}}
+/* 12-19-26e: iPadOS's audio session. Music mode while I record (no phone-call quiet), full playback once the mic is off */
+function aSess(t){try{if(navigator.audioSession)navigator.audioSession.type=t;}catch(e){}}
+function micOff(){if(MIC){MIC.getTracks().forEach(t=>t.stop());MIC=null;}aSess("playback");}
 async function recTap(){
   if(RS==="wait")return;
   if(RS==="rec"){try{REC.stop();}catch(e){micOff();recDrop();if(T.run)stopT();}return;}
   if(RS==="take"){recPlay();return;}
   if(RS==="play"){recDrop();return;}
-  RS="wait";recLbl();RPEND=true;
+  RS="wait";recLbl();RPEND=true;aSess("play-and-record");
   try{MIC=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}
   catch(e){RPEND=false;RS="idle";recLbl();toast("No mic yet: I tap Allow when my iPad asks, then Record again.");return;}
   RPEND=false;
@@ -1182,15 +1184,21 @@ async function recTap(){
   try{REC=new MediaRecorder(MIC,mt?{mimeType:mt}:undefined);}catch(e){micOff();RS="idle";recLbl();toast("My iPad can't record here.");return;}
   REC.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data);};
   REC.onstop=()=>{micOff();if(T.run)stopT();if(!ch.length){RS="idle";recLbl();toast("That take came back empty. Record again.");return;}
-    TAKE=new Blob(ch,{type:REC.mimeType||mt||"audio/mp4"});RS="take";recLbl();toast("Take ready: ▶ Play back.");};
+    TAKE=new Blob(ch,{type:REC.mimeType||mt||"audio/mp4"});TBUF=null;RS="take";recLbl();recRead();};
   REC.start();RS="rec";recLbl();if(!T.run)startT();toast(ROOM==="time"?"Recording. Stop ends the take and my click.":"Recording. ■ Stop ends the take and my click.");}
-/* the take plays through the same sound as my click; when it ends, it's gone */
+/* 12-19-26e: the take is read once when it ends: how long, how loud. Before playback my iPad's sound starts fresh (iPadOS can leave it silent after the mic) */
+var TBUF=null,TPEAK=0;
+async function recRead(){try{wake();const buf=await AC.decodeAudioData(await TAKE.arrayBuffer());let pk=0;for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<d.length;i+=8){const v=Math.abs(d[i]);if(v>pk)pk=v;}}
+  TBUF=buf;TPEAK=pk;const sec=Math.round(buf.duration);toast("Take ready · "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")+" · level "+Math.min(100,Math.round(pk*100))+"%"+(pk<0.01?" (the mic heard nothing)":""));}
+  catch(e){toast("Take ready, but my app couldn't read it.");}}
 async function recPlay(){if(!TAKE){recDrop();return;}RS="play";recLbl();
-  try{wake();const buf=await AC.decodeAudioData(await TAKE.arrayBuffer());const src=AC.createBufferSource();src.buffer=buf;src.connect(AC.destination);
-    src.onended=()=>{if(RPLAY===src)recDrop();};RPLAY=src;src.start();}
+  try{if(AC){try{await AC.close();}catch(e){}AC=null;BUF={};}wake();if(AC.state!=="running"){try{await AC.resume();}catch(e){}}
+    const buf=await AC.decodeAudioData(await TAKE.arrayBuffer());let pk=TPEAK;if(!pk){for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<d.length;i+=8){const v=Math.abs(d[i]);if(v>pk)pk=v;}}}
+    const g=AC.createGain();g.gain.value=pk>0.001?Math.min(6,0.9/pk):1;const src=AC.createBufferSource();src.buffer=buf;src.connect(g);g.connect(AC.destination);
+    src.onended=()=>{if(RPLAY===src)recDrop();};RPLAY=src;src.start();toast("Playing my take"+(g.gain.value>1.2?", turned up":"")+".");}
   catch(e){try{const u=URL.createObjectURL(TAKE),a=new Audio(u);a.playsInline=true;RPLAY=a;a.onended=()=>{URL.revokeObjectURL(u);recDrop();};await a.play();}
     catch(e2){toast("My iPad couldn't play the take.");recDrop();}}}
-function recDrop(){const p=RPLAY;RPLAY=null;if(p){try{p.stop?p.stop():p.pause();}catch(e){}}TAKE=null;RS="idle";recLbl();}
+function recDrop(){const p=RPLAY;RPLAY=null;if(p){try{p.stop?p.stop():p.pause();}catch(e){}}TAKE=null;TBUF=null;TPEAK=0;RS="idle";recLbl();}
 function micClose(){if(RPEND)return;if(REC&&RS==="rec"){try{REC.onstop=null;REC.stop();}catch(e){}}micOff();recDrop();}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)micClose();});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".recbtn");if(b)recTap();});
