@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-20-26g · test l · not my log</title>
+<title>My guitar app · 12-20-26h · test m · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -456,6 +456,12 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 #words .cue,.words.fold .cue{font-size:max(28px,calc(30px*var(--w)))}#words .lbl{font-size:max(17px,calc(17px*var(--w)))}#words .txt{font-size:max(22px,calc(22px*var(--w)))}
 /* 12-20-26f: the dose sits right after the name, so I read what it is and how long together */
 .ex .dose{margin-left:14px;font-family:var(--head)!important;font-weight:700;letter-spacing:.01em}.ex .dose::before{content:"· ";color:var(--muted)}#words .ex .dose{font-size:max(24px,calc(24px*var(--w)))}
+/* 12-20-26h: set-up controls sit on the My tuning line; the play row keeps my click, tempo, Clean, Again, Start */
+.tuning .spacer{flex:1}.tuning .nfset{align-self:center;flex-wrap:nowrap;gap:8px;font-size:initial;letter-spacing:0}
+.tuning .nfset button{font-size:22px;min-height:44px;min-width:44px;padding:0 12px}.tuning .nfset .olbl{font-size:18px}.tuning .nfset #nfPicks{display:flex;gap:5px}
+.tuning .nfset[hidden]{display:none}
+#bfcFretRow,#bfcClickBox{flex-wrap:nowrap}
+@media (max-width:1300px){.tuning{gap:12px;font-size:30px}.tuning .mono{font-size:27px;letter-spacing:.04em}.tuning .tlbl{font-size:17px}.tuning .nfset{gap:5px}.tuning .nfset button{font-size:18px;padding:0 8px;min-width:38px;min-height:40px}.tuning .nfset .olbl{font-size:15px}#inst button{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -499,12 +505,12 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 
   <div id="neckRoom" class="roombox">
   <div class="neckwrap">
-    <div class="tuning"><div class="seg" id="inst"><button data-i="guitar" class="on">Guitar</button><button data-i="uke">Uke</button></div><span class="tlbl">My tuning</span><span id="tname">Standard</span><span class="mono" id="tnotes">E A D G B E</span><button id="stdBtn" class="stdbtn" hidden>Standard</button><span class="lastline" id="lastline"></span></div>
+    <div class="tuning"><div class="seg" id="inst"><button data-i="guitar" class="on">Guitar</button><button data-i="uke">Uke</button></div><span class="tlbl">My tuning</span><span id="tname">Standard</span><span class="mono" id="tnotes">E A D G B E</span><button id="stdBtn" class="stdbtn" hidden>Standard</button><span class="spacer"></span><span class="bfcrow nfset" id="nfSet"><span class="olbl" id="nfPerLbl">Picks</span><span id="nfPicks"></span><span class="nfper" id="nfPer" hidden>One per bar</span><button id="findBtn">Find it</button><button id="nfAcc">Accent</button><button id="nfFol">Follow</button></span><span class="lastline" id="lastline"></span></div>
     <div class="ckey" id="ckey"></div>
-    <div class="bfcrow nfrow" id="nfRow" hidden><span class="olbl" id="nfPerLbl">Picks</span><span id="nfPicks"></span><span class="nfper" id="nfPer" hidden>One per bar</span><span class="olbl" id="nfCbLbl" hidden>Each chord</span><span id="nfCbars" hidden></span>
-      <span id="nfBeats" class="bbeats"></span>
-      <span class="cnt" id="nfCnt" hidden></span><span class="nfhint" id="nfHint" hidden>Follow walks it with my click.</span><span class="spacer"></span>
-      <span class="nfpair" id="nfPair" hidden></span><button id="nfSlow">−5</button><span class="pos" id="nfBpm">80 bpm</span><button id="nfFast">+5</button><button id="findBtn">Find it</button><button id="nfAcc">Accent</button><button id="nfFol">Follow</button><button id="nfTop" class="topb">✓ Clean at 80</button><button id="nfAgain" class="again" hidden>Again</button><button id="nfGo" class="bgo">Start</button></div>
+    <div class="bfcrow nfrow" id="nfRow" hidden><span class="olbl" id="nfCbLbl" hidden>Each chord</span><span id="nfCbars" hidden></span>
+      <span id="nfBeats" class="bbeats"></span><span class="gap" style="width:16px"></span>
+      <span class="cnt" id="nfCnt" hidden></span><span class="nfhint" id="nfHint" hidden>Follow walks it with my click.</span>
+      <span class="nfpair" id="nfPair" hidden></span><button id="nfSlow">−5</button><span class="pos" id="nfBpm">80 bpm</span><button id="nfFast">+5</button><span class="spacer"></span><button id="nfTop" class="topb">✓ Clean at 80</button><button id="nfAgain" class="again" hidden>Again</button><button id="nfGo" class="bgo">Start</button></div>
     <svg id="neck" preserveAspectRatio="xMidYMax meet" aria-label="Fretboard"></svg>
   </div>
 
@@ -615,9 +621,9 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   <div id="bfcSheet" class="sheet" hidden>
     <div class="shead"><span class="wpick"><span class="olbl">Where I am</span><span class="seg" id="bfcPlace"><button data-w="home" class="on">Home</button><button data-w="class">Class</button></span></span><span class="num dnum">W1</span><span class="stitle2">Breakfast of Champions</span><span class="spacer"></span><button id="bfcSkip" class="sbtn">Not now</button><button id="bfcDone" class="sbtn on">Done</button></div>
     <div class="bfcsub">Dan's warm-up, before every practice · <b class="bfcway">up the strings 1 2 3 4, down 4 3 2 1</b></div>
-    <div class="bfcrow" id="bfcFretRow"><span class="olbl">Start fret</span><button id="bfcMinus">◀</button><span class="pos" id="bfcFret">1</span><button id="bfcPlus">▶</button><span class="gap" style="width:30px"></span><span class="olbl">Picks per note</span><span id="bfcPicks"></span><span class="spacer"></span><button id="bfcFind" class="stdbtn">Find it</button></div>
-    <div class="bfcrow" id="bfcClickBox"><span class="olbl">My click</span><span id="bfcBeats" class="bbeats"></span><span class="spacer"></span>
-      <button id="bfcSlow">−5</button><span class="pos" id="bfcBpm">80</span><button id="bfcFast">+5</button><button id="bfcAcc">Accent</button><button id="bfcFol">Follow</button><button id="bfcTop" class="topb">✓ Clean at 80</button><button id="bfcAgain" class="again" hidden>Again</button><button id="bfcGo" class="bgo">Start</button></div>
+    <div class="bfcrow" id="bfcFretRow"><span class="olbl">Start fret</span><button id="bfcMinus">◀</button><span class="pos" id="bfcFret">1</span><button id="bfcPlus">▶</button><span class="gap" style="width:30px"></span><span class="olbl">Picks per note</span><span id="bfcPicks"></span><span class="spacer"></span><button id="bfcFind" class="stdbtn">Find it</button><button id="bfcAcc">Accent</button><button id="bfcFol">Follow</button></div>
+    <div class="bfcrow" id="bfcClickBox"><span class="olbl">My click</span><span id="bfcBeats" class="bbeats"></span><span class="gap" style="width:24px"></span>
+      <button id="bfcSlow">−5</button><span class="pos" id="bfcBpm">80</span><button id="bfcFast">+5</button><span class="spacer"></span><button id="bfcTop" class="topb">✓ Clean at 80</button><button id="bfcAgain" class="again" hidden>Again</button><button id="bfcGo" class="bgo">Start</button></div>
     <svg id="bfcNeck" preserveAspectRatio="xMidYMid meet" aria-label="Breakfast of Champions on the neck"></svg>
     <div class="bfcgrid">
       <div><div class="bfch">Steps</div><ol>
@@ -630,7 +636,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-20-26g · test l · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-20-26h · test m · not my log</span></div>
   </div>
   <div id="clickSheet" class="sheet" hidden>
     <div class="shead"><span class="stitle2">My click</span><span class="spacer"></span><button id="cDone" class="sbtn on">Done</button></div>
@@ -656,7 +662,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-20-26g · test l · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-20-26h · test m · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -1673,7 +1679,7 @@ function nfPaint(){const svg=$("#neck");if(!svg)return;const old=svg.querySelect
 function nfDots(){const b=$("#nfBeats");const n=T.run?T.beats:(NF.on&&nfShown()?nfBeatsPer():TB.beats);if(T.run&&b.children.length===n)return;b.innerHTML="";
   for(let i=0;i<n;i++){const d=document.createElement("span");d.className="bbeat"+(i===0&&NF.acc?" one":"");d.textContent=i+1;b.appendChild(d);}}
 /* 12-20-26: one controls row in every Neck view, in the same place: my click, Find it, ✓ Clean, Start; Follow and Picks only where Follow walks */
-function nfRender(){const row=$("#nfRow");if(!row)return;const fv=nfShown();row.hidden=ROOM!=="neck"||!PLACES[WHERE].includes("time");row.style.visibility="visible";
+function nfRender(){const row=$("#nfRow");if(!row)return;const fv=nfShown();row.hidden=ROOM!=="neck"||!PLACES[WHERE].includes("time");row.style.visibility="visible";{const ns=$("#nfSet");if(ns)ns.hidden=row.hidden;}
   $("#mini").style.visibility=(ROOM==="time"||ROOM==="neck"||ROOM==="today"||!PLACES[WHERE].includes("time"))?"hidden":"visible";
   const on=NF.on&&fv,run=T.run&&FOL.owner==="neck",crun=T.run&&!run;
   ["#nfBeats","#nfSlow","#nfBpm","#nfFast","#nfAcc","#nfGo","#nfTop"].forEach(id=>$(id).hidden=false);
