@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-19-26 · test a · not my log</title>
+<title>My guitar app · 12-19-26b · test b · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -135,7 +135,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 .steps{display:flex;gap:10px}
 .steps button{font:700 32px/1 var(--mono);min-width:104px;min-height:72px;border:0;border-radius:12px;background:var(--chip);color:var(--ink)}
 .steps #tap{font-family:var(--head);min-width:120px}
-.tright{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.tright{display:flex;flex-direction:column;justify-content:center;gap:22px}
 .go{font:700 56px/1 var(--head);min-height:132px;border:0;border-radius:16px;background:var(--navy);color:var(--chip-on-ink)}
 .go.run{background:var(--cue);color:var(--on-cue)}
 .cm{display:flex;gap:12px}
@@ -433,7 +433,8 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 #playRoom .songrow .sbtns.four{grid-template-columns:1fr 1fr 1fr 1fr}
 @media (max-height:800px){.go{min-height:84px;font-size:46px}.tright{gap:9px}.trule{font-size:20px}.tsteps button{min-height:60px;padding:6px}.tsteps button b{font-size:30px}.tsteps button span{font-size:17px}
   .trow2 .topbtn,.trow2 .recbtn{min-height:56px;font-size:25px}.thard{font-size:19px}.thard b{font-size:16px}
-  #lLine,#lGreat{min-height:44px;font-size:21px;padding:7px 12px}.ltwo{margin-top:6px}}
+  #lLine,#lGreat{min-height:44px;font-size:21px;padding:7px 12px}.ltwo{margin-top:6px}
+  .wopen-time .bpm{font-size:120px}.wopen-time .beat{width:58px;height:58px;font-size:28px}.wopen-time .tleft{gap:8px}.wopen-time .steps button{min-height:54px;min-width:88px;font-size:26px}}
 </style>
 </head>
 <body>
@@ -507,11 +508,8 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
       </div>
       <div class="tright">
         <button id="go" class="go">Start</button>
-        <div class="trule">After three clean, one run at −10, then +5. Messy: back 10.</div>
         <div class="tsteps" id="tSteps"></div>
         <div class="trow2"><button id="topT" class="topbtn">Top clean</button><button class="recbtn" id="recT">● Record</button></div>
-        <div class="thard"><b>First</b>A minute of egg shaker with my click, so the feel is in my body.</div>
-        <div class="thard"><b>Then</b>Earn it with the click, feel it with Wheelhouse.</div>
       </div>
     </div>
     <div class="opts">
@@ -526,7 +524,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     </div>
     <div class="words tw">
       <div class="ex"><span class="num">T1</span><span class="name">Lock in with the click</span><span class="dose" id="tdose">runs of 4 bars</span></div>
-      <div class="cue" id="tcue">Bury the click.</div>
+      <div><div class="cue" id="tcue">Bury the click.</div><div class="lbl" style="margin-top:12px">First</div><div class="txt">A minute of egg shaker with my click, so the feel is in my body.</div><div class="lbl" style="margin-top:8px">Then</div><div class="txt">Earn it with the click, feel it with Wheelhouse.</div></div>
       <div><div class="lbl">Feel</div><div class="txt" id="tfeel">My picking hand swings like a pendulum: down on the beat, loose at the wrist.</div></div>
       <div><div class="lbl">Feedback</div><div class="txt" id="tfb">My note covers the click. When the click pokes out, I'm early or late.</div></div>
     </div>
@@ -616,7 +614,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-19-26 · test a · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-19-26b · test b · not my log</span></div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><a id="dFs" class="sbtn on" hidden>forScore</a><button id="dNeck" class="sbtn" hidden>On my neck</button><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -627,7 +625,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-19-26 · test a · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-19-26b · test b · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -1664,7 +1662,7 @@ function renderToday(){const D=days(),t=D[TD]||{},sn=load("tdSeen",{}),seen=sn.d
 var WOPEN=load("wopen",false);
 function wtog(){document.querySelectorAll(".words,.bfcgrid").forEach(w=>{let b=w.querySelector(".wtog");
   if(!b){b=document.createElement("button");b.className="wtog";b.onclick=()=>{WOPEN=!WOPEN;store("wopen",WOPEN);wtog();fit();if(!$("#bfcSheet").hidden)drawBfc();};w.appendChild(b);}
-  w.classList.toggle("fold",!WOPEN);b.textContent=WOPEN?"Fold":w.classList.contains("bfcgrid")?"Steps · Feel · Feedback":"Feel · Feedback";});}
+  w.classList.toggle("fold",!WOPEN);if(w.classList.contains("tw"))$("#timeRoom").classList.toggle("wopen-time",WOPEN);b.textContent=WOPEN?"Fold":w.classList.contains("bfcgrid")?"Steps · Feel · Feedback":"Feel · Feedback";});}
 wtog();
 /* every Follow action has one name, so a tap, a keyboard or a foot pedal (parked) can call it: PageUp, ↑ or Space start and stop; PageDown, ↓ or → play this count again */
 const CMD={startStop(){const b=!$("#bfcSheet").hidden?$("#bfcGo"):ROOM==="neck"&&nfShown()?$("#nfGo"):ROOM==="time"?$("#go"):null;if(b&&!b.hidden&&b.offsetParent)b.click();},
