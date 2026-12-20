@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1F3864">
 <link rel="apple-touch-icon" href="../guitar/icon-180.png">
 <link rel="icon" href="../guitar/icon-180.png">
-<title>My guitar app · 12-20-26 · test f · not my log</title>
+<title>My guitar app · 12-20-26b · test g · not my log</title>
 <style>
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(../guitar/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -435,6 +435,15 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   .trow2 .topbtn,.trow2 .recbtn{min-height:56px;font-size:25px}.thard{font-size:19px}.thard b{font-size:16px}
   #lLine,#lGreat{min-height:44px;font-size:21px;padding:7px 12px}.ltwo{margin-top:6px}
   .wopen-time .bpm{font-size:120px}.wopen-time .beat{width:58px;height:58px;font-size:28px}.wopen-time .tleft{gap:8px}.wopen-time .steps button{min-height:54px;min-width:88px;font-size:26px}}
+/* 12-20-26: Time, calm. My block runs the 10 minutes; my click's settings live on their own page */
+.tbar{flex:none;display:flex;align-items:center;gap:14px;padding:6px 0 2px}
+.tblock{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0}
+.bclock{font:700 30px/1 var(--mono);color:var(--navy);min-width:3.2em}
+.bpart{font:700 22px/1 var(--head);padding:8px 12px;border-radius:10px;border:2px solid var(--line);color:var(--muted)}
+.bpart.on{background:var(--navy);border-color:var(--navy);color:var(--chip-on-ink)}.bpart.done{color:var(--ink);border-style:dashed}
+.csum{font:600 20px/1.2 var(--body);color:var(--muted);white-space:nowrap}
+.copts{display:flex;flex-direction:column;gap:26px;padding:20px 8px}.copts .opts{gap:30px}
+@media (max-width:1300px){.bpart{font-size:19px;padding:6px 9px}.csum{font-size:17px}.bclock{font-size:26px}}
 </style>
 </head>
 <body>
@@ -513,19 +522,13 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="takeinfo" id="takeInfo"></div>
       </div>
     </div>
-    <div class="opts">
-      <div class="opt"><span class="olbl">Count-in</span><div class="seg" id="o-count"><button data-v="1" class="on">1 bar</button><button data-v="0">Off</button></div></div>
-      <div class="opt"><span class="olbl">Beats</span><div class="seg" id="o-beats"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="8">8</button></div></div>
-      <div class="opt"><span class="olbl">Click on</span><div class="seg" id="o-click"><button data-v="all" class="on">Every beat</button><button data-v="24">2 and 4</button></div></div>
-      <div class="opt"><span class="olbl">Gap</span><div class="seg" id="o-gap"><button data-v="0" class="on">Off</button><button data-v="1">2 on · 2 off</button></div></div>
-
-    </div>
-    <div class="opts">
-      <div class="opt"><span class="olbl">Sound</span><div class="seg" id="o-sound"><button data-v="beep" class="on">Beep</button><button data-v="wood">Wood</button><button data-v="rim">Rim</button><button data-v="shaker">Shaker</button></div></div>
+    <div class="tbar">
+      <button class="tblock" id="tBlock"><span class="olbl">My block · one thing</span><span class="bclock" id="bClock">10:00</span><span class="bpart" data-p="0">Shaker 1</span><span class="bpart" data-p="1">Click 6</span><span class="bpart" data-p="2">Wheelhouse 3</span></button>
+      <span class="spacer"></span><span class="csum" id="cSum"></span><button class="sbtn" id="cChange">Change</button>
     </div>
     <div class="words tw">
       <div class="ex"><span class="num">T1</span><span class="name">Lock in with the click</span><span class="dose" id="tdose">runs of 4 bars</span></div>
-      <div><div class="cue" id="tcue">Bury the click.</div><div class="lbl" style="margin-top:12px">First</div><div class="txt">A minute of egg shaker with my click, so the feel is in my body.</div><div class="lbl" style="margin-top:8px">Then</div><div class="txt">Earn it with the click, feel it with Wheelhouse.</div></div>
+      <div class="cue" id="tcue">Bury the click.</div>
       <div><div class="lbl">Feel</div><div class="txt" id="tfeel">My picking hand swings like a pendulum: down on the beat, loose at the wrist.</div></div>
       <div><div class="lbl">Feedback</div><div class="txt" id="tfb">My note covers the click. When the click pokes out, I'm early or late.</div></div>
     </div>
@@ -615,7 +618,22 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-20-26 · test f · not my log</span></div>
+    <div class="foot"><span>My guitar app · 12-20-26b · test g · not my log</span></div>
+  </div>
+  <div id="clickSheet" class="sheet" hidden>
+    <div class="shead"><span class="stitle2">My click</span><span class="spacer"></span><button id="cDone" class="sbtn on">Done</button></div>
+    <div class="copts">
+    <div class="opts">
+      <div class="opt"><span class="olbl">Count-in</span><div class="seg" id="o-count"><button data-v="1" class="on">1 bar</button><button data-v="0">Off</button></div></div>
+      <div class="opt"><span class="olbl">Beats</span><div class="seg" id="o-beats"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="8">8</button></div></div>
+      <div class="opt"><span class="olbl">Click on</span><div class="seg" id="o-click"><button data-v="all" class="on">Every beat</button><button data-v="24">2 and 4</button></div></div>
+      <div class="opt"><span class="olbl">Gap</span><div class="seg" id="o-gap"><button data-v="0" class="on">Off</button><button data-v="1">2 on · 2 off</button></div></div>
+
+    </div>
+    <div class="opts">
+      <div class="opt"><span class="olbl">Sound</span><div class="seg" id="o-sound"><button data-v="beep" class="on">Beep</button><button data-v="wood">Wood</button><button data-v="rim">Rim</button><button data-v="shaker">Shaker</button></div></div>
+    </div>
+    </div>
   </div>
   <div id="drillSheet" class="sheet" hidden>
     <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><a id="dFs" class="sbtn on" hidden>forScore</a><button id="dNeck" class="sbtn" hidden>On my neck</button><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
@@ -626,7 +644,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-20-26 · test f · not my log</span><span id="size"></span></div>
+  <div class="foot"><span>My guitar app · 12-20-26b · test g · not my log</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -1139,7 +1157,7 @@ function schedule(){
     T.next+=spb;T.beat++;if(T.beat>=T.beats){T.beat=0;T.bar++;}
   }}
 var WL=null;
-function startT(lead){wake();if(!AC)return;T.run=true;
+function startT(lead){wake();if(!AC)return;T.run=true;if(ROOM==="time"&&typeof BLK!=="undefined"&&!BLK.t0){BLK.t0=Date.now();BLK.said=0;blkTick();toast("My block: a minute of egg shaker with my click.");}
   T.beat=0;T.bar=(T.count||lead)?-1:0;T.next=AC.currentTime+0.08;T.q=[];
   schedule();T.timer=setInterval(schedule,25);
   try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>WL=w).catch(()=>{});}catch(e){}
@@ -1216,7 +1234,8 @@ const WORDS={
   t3:["T3","Keep time in the gap","The beat lives in me.","My pendulum hand and my foot keep going through the quiet bars.","When the click comes back, I land right on it, not before, not after."],
   t4:["T4","8 beats to a riff","I lift my left toes on every beat, heel down.","My toes land with the click, and my pick arrives with them.","When my foot drifts off the click, I stop, count 1 to 8 out loud, and start again.","my riff in 8 beats · foot tapping every time"]};
 const TDOSE="runs of 4 bars";
-function words(){const w=T.gap?WORDS.t3:T.click==="24"?WORDS.t2:T.beats===8?WORDS.t4:WORDS.t1;$("#tdose").textContent=w[5]||TDOSE;
+function cSumUpd(){const c=$("#cSum");if(!c)return;c.textContent=(T.count?"1-bar count-in":"no count-in")+" · "+T.beats+" beats · "+(T.click==="24"?"2 and 4":"every beat")+(T.gap?" · gap":"")+" · "+({beep:"Beep",wood:"Wood",rim:"Rim",shaker:"Shaker"}[T.sound]||T.sound);}
+function words(){if(typeof cSumUpd==="function")cSumUpd();const w=T.gap?WORDS.t3:T.click==="24"?WORDS.t2:T.beats===8?WORDS.t4:WORDS.t1;$("#tdose").textContent=w[5]||TDOSE;
   const b=$(".tw");b.querySelector(".num").textContent=w[0];b.querySelector(".name").textContent=w[1];
   $("#tcue").textContent=w[2];$("#tfeel").textContent=w[3];$("#tfb").textContent=w[4];}
 function opt(id,key,num){const bs=document.querySelectorAll(id+" button");
@@ -1227,6 +1246,17 @@ opt("#o-count","count",1);opt("#o-beats","beats",1);opt("#o-click","click",0);op
 /* a tap on a sound plays it once, so I hear it before I start */
 document.querySelectorAll("#o-sound button").forEach(b=>b.addEventListener("click",()=>{wake();if(AC&&!T.run)click(AC.currentTime+0.03,1);}));
 setBpm(T.bpm);beatBox();words();
+$("#cChange").onclick=()=>{$("#clickSheet").hidden=false;};$("#cDone").onclick=()=>{$("#clickSheet").hidden=true;cSumUpd();};
+/* 12-20-26: my 10-minute Time block. Shaker 1 · Click 6 · Wheelhouse 3; it starts with my first Start here, a tap starts it again */
+var BLK={t0:null,said:0};const BPARTS=[60,420,600];
+function blkTick(){const c=$("#bClock");if(!c)return;const e=BLK.t0?Math.floor((Date.now()-BLK.t0)/1000):0,left=Math.max(0,600-e),p=!BLK.t0?-1:e<60?0:e<420?1:e<600?2:3;
+  c.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+  document.querySelectorAll(".bpart").forEach((b,i)=>{b.classList.toggle("on",i===p);b.classList.toggle("done",p>i);});
+  if(BLK.t0){if(p>=1&&BLK.said<1){BLK.said=1;toast("Click: my one thing, three clean, easy run, +5.");}
+    if(p>=2&&BLK.said<2){BLK.said=2;toast("Earn it with the click, feel it with Wheelhouse: I stop my click, same thing at "+(ANCH||T.bpm)+" bpm.");}
+    if(p>=3&&BLK.said<3){BLK.said=3;toast("Block done: Top clean, then Made great in my Log.");}}}
+setInterval(blkTick,1000);blkTick();
+$("#tBlock").onclick=()=>{BLK.t0=null;BLK.said=0;blkTick();toast("My block starts again with Start.");};
 
 
 /* ---------- 12-18-26: Top clean. One tap at the end of a drill logs my top clean bpm for that drill; its trend is my one number ---------- */
