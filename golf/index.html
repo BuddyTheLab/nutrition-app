@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>Golf · Dwight Clarke · v2026-12-08</title>
+<title>Golf · Dwight Clarke · v2026-12-26</title>
 <style>
 :root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1D2421;--muted:#5b6675;--line:#e2dccd;--navy:#1F3864;--good:#3f7a3a;--soft:#efe9dc;--warn:#9c6b14;--rust:#B4532A;--rustText:#A34A25;--golf:#2F6B3F;--four:#f3ece0}
 @media (prefers-color-scheme:dark){:root{--bg:#14181e;--card:#1d232b;--ink:#eef1f4;--muted:#9aa5b2;--line:#2e3742;--navy:#8fb3e0;--good:#7cc072;--soft:#252d37;--warn:#e0b25c;--rust:#e58a5f;--rustText:#e58a5f;--golf:#3f7d5e;--four:#2a2520}}
@@ -158,7 +158,8 @@ body.screen{padding-bottom:env(safe-area-inset-bottom)}body.screen.one main{padd
 .sbar{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}.sbar button{font-size:1.15rem;padding:8px 16px;background:var(--soft);color:var(--ink);border:3px solid transparent;border-radius:12px}
 .sbar button.mixb{color:#fff;background:var(--mc);min-width:58px}.sbar button.mixb:not(.on){opacity:.45}.sbar button.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--card) inset}
 .sbar .lb{font-family:"HS Head","HS Body",sans-serif;font-weight:700;color:var(--rustText);text-transform:uppercase;letter-spacing:.04em;font-size:1rem}
-.sbar .all{margin-left:auto;background:var(--navy);color:#fff}
+body.screen .scr .tdy{background:var(--card);color:var(--navy);border:2px solid var(--navy);opacity:1}.scr.all .pick{position:-webkit-sticky;position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0;flex-wrap:nowrap;margin:8px 0}.scr.all .pick button{font-size:1.15rem;padding:10px 16px;min-width:58px;white-space:nowrap}
+.sbar button{white-space:nowrap}.sbar .all{margin-left:auto;background:var(--navy);color:#fff}
 .tapz{cursor:pointer;user-select:none;-webkit-user-select:none;min-height:calc(var(--vh) - 150px);display:flex;flex-direction:column}.one .nh{margin-top:auto;padding-top:14px}
 body.screen.one .foot{margin:2px 0 0}
 .one .og{font-family:"HS Head","HS Body",sans-serif;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:.95rem;margin:0 0 4px}
@@ -196,7 +197,7 @@ body.screen .one .nh{font-size:1.05rem}body.screen .tapz{min-height:0}
 <nav id="nav"></nav>
 <script>
 'use strict';
-const VERSION = 'v2026-12-08';
+const VERSION = 'v2026-12-26';
 const KEY = 'golfPractice.v1';
 
 // ================= MY DRILLS =================
@@ -307,7 +308,7 @@ const DR = {
     steps:['I pick a target on the bay screen as my start line.','Hinge it, throw it, hold the finish.','A word after each ball, then the next one from Point A.'],
     start:'When I see my line, I set the face to it first.',
     feel:'The throw sends the clubhead through the ball to my channel.', feedback:'The ball starts on my line; every finish holds.',
-    q:'Did the ball start where I threw it?', log:[R('l','On my start line',10)],
+    q:'Did the ball start where I threw it?', log:[R('l','On my start line',10)], clog:[R('ml','Middle balls on my start line',4)],
     contrast:'3 balls throwing early, 3 throwing late, then the rest in the middle. The start line tells me which was which.'},
   dots:{name:'8 · Join the Dots', coach:'Karl Morris', dose:'10 balls · same club · sticker or foot powder', img:'dots',
     cue:'Join the dot on the face to the circle on the ball.',
@@ -358,7 +359,7 @@ const DR = {
     steps:['Two hands, the same throw; left arm a rope.','Slow; shaft L back, L through.'],
     start:'When I set it, I throw it.',
     feel:'The same push I had with one hand.', feedback:'A held finish; the divot starts ahead of the ball.',
-    q:'Where did the divot start?', log:[R('d','Divot ahead',10)],
+    q:'Where did the divot start?', log:[R('d','Divot ahead',10)], clog:[R('md','Middle balls, divot ahead',6)],
     contrast:'2 throws too early, 2 too late, then the middle; the divot shows each one.'},
   clock:{name:'Wedge clock ladder', coach:'Pelz · Ridyard', dose:'5 balls each at 7:30 · 9:00 · 10:30 · 52°, 54°, 56°', img:'impact3d', type:'clock',
     cue:'Land the plane; hold each finish.',
@@ -372,11 +373,11 @@ const DR = {
     start:'When I pick the flag, I see the landing spot.',
     feel:'Committed, one length.', feedback:'Tight, long or short: the pattern tells me.',
     q:'Was the miss distance or line?', log:[R('g','On the green',10)]},
-  chipSetup:{name:'Joyner chip', coach:'Randy Joyner', dose:'8–10 reps · low runner and Hinge & Drop', img:'chip3d',
+  chipSetup:{name:'Joyner chip', coach:'Randy Joyner', dose:'8–10 reps of each · low runner and Hinge & Drop', img:'chip3d',
     cue:'Land the plane; a crisp thump.',
     steps:['Feet a clubhead apart, 50/50, zipper over the ball, right arm long.','Low runner: little hinge. Hinge & Drop: steeper hinge, clubhead drops onto it.'],
     start:'When I see the lie, I pick the shot first.',
-    feel:'A quiet body; the club brushes and goes.', feedback:'One runs out, one pops up and checks.',
+    feel:'An underhand toss; the club brushes and goes.', feedback:'One runs out, one pops up and checks.',
     q:'Did the ball land where I pictured it?', logHead:'Same strike',
     log:[R('lr','Low runner',5),R('hd','Hinge & Drop',5)],
     contrast:'2 too steep, 2 too shallow, then the middle.'},
@@ -420,15 +421,15 @@ const DR = {
     q:'Which five felt most like my normal swing?', log:[R('l','On my start line',25)]},
   recoil:{name:'Recoil after the ball', coach:'Woods week', dose:'10 balls · driver · 5 normal, then 5 after recoil rehearsals', img:'release3d',
     cue:'Let it go, then let it come back.',
-    steps:['5 normal drivers.','A few recoil rehearsals: a free release, then the club rebounds.','5 more drivers; ball speed and strike to my Running Log.'],
+    steps:['5 normal drivers.','A few recoil rehearsals: a free release, then the club rebounds.','5 more drivers; ball speed and strike go in My note.'],
     start:'When I pick up my driver, 5 normal first.',
     feel:'A free release through the ball, then the club rebounds.', feedback:'Ball speed and strike against my 5 normal; my irons keep the held finish.',
     q:'Did the recoil 5 come off the face faster or cleaner?', log:[R('n','Normal, center-face',5),R('r','Recoil, center-face',5)]},
-  corners:{name:'Corners', coach:'Home Board mirror', dose:'1 min · a few slow swings at my mirror', img:'hinge3d',
+  corners:{name:'Corners', dose:'1 min · a few slow swings, my phone’s camera on me', img:'hinge3d',
     cue:'The club stands up, then levels out.',
-    steps:['Slow swings at my Home Board mirror.','At each corner the club stands up over my hands.','Then it levels out in front; no dragged handle.'],
-    start:'When I see my mirror, I go slow.',
-    feel:'Slow, the club stands up over my hands at each corner.', feedback:'At my mirror, the club levels out in front; no dragged handle.',
+    steps:['Slow swings with my phone’s camera on me.','At each corner the club stands up over my hands.','Then it levels out in front; no dragged handle.'],
+    start:'When my camera is on, I go slow.',
+    feel:'Slow, the club stands up over my hands at each corner.', feedback:'On my phone’s camera, the club levels out in front; no dragged handle.',
     q:'Where did the handle want to drag?'}
 };
 
@@ -437,7 +438,7 @@ const PUTT = ['puttGate','puttLadder','puttEyes'];
 const DIST = [
   {name:'Wedge clocks', clubs:['52° 7:30','52° 9:00','52° 10:30','54° 7:30','54° 9:00','54° 10:30','56° 7:30','56° 9:00','56° 10:30'], note:'my numbers to gather'},
   {name:'Irons', clubs:['6-iron','7-iron','8-iron','9-iron','PW']},
-  {name:'Woods', clubs:['Driver','Mini driver','4-Rescue','9-wood','7-wood (trial)']}
+  {name:'Woods', clubs:['Driver','Mini driver','4-Rescue','9-wood','7-wood']}
 ];
 const CLOCKW = ['52°','54°','56°'], CLOCKL = ['7:30','9:00','10:30'];
 const PLACES = {
@@ -483,20 +484,27 @@ const fmt = k => fromKey(k).toLocaleDateString(undefined,{weekday:'short',month:
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.sessions) return s; }catch(e){} return null; }
-let S = load() || { start: mondayOf(todayKey()), next:{home:0,dome:0,range:0}, putt:0, dist:0, sessions:[], cur:null };
+let S = load() || { next:{home:0,dome:0,range:0}, putt:0, dist:0, sessions:[], cur:null };
 if(S.note == null) S.note = '';
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function fixCur(c){ if(!c) return; c.log = c.log || {}; c.ver = c.ver || {}; c.con = c.con || {}; c.ticks = c.ticks || {};
   if(c.counts){ Object.keys(c.counts).forEach(id => { if(c.counts[id] !== '' && DR[id]) { c.log[id] = c.log[id] || {}; c.log[id].old = c.counts[id]; } }); delete c.counts; } }
 fixCur(S.cur);
 
-function weekNo(k){ return Math.floor((fromKey(mondayOf(k)) - fromKey(S.start)) / 864e5 / 7) + 1; }
+const START = '2026-11-30'; // week 1 with my Training Cards app: easy weeks Dec 28, Feb 1, Mar 8
+const utc = k => { const [y,m,d] = k.split('-').map(Number); return Date.UTC(y,m-1,d); };
+function weekNo(k){ return Math.floor((utc(mondayOf(k)) - utc(START)) / 864e5 / 7) + 1; }
 function isEasy(k){ const w = weekNo(k); return w > 0 && w % 5 === 0; }
 function nextMix(place, k){
   const P = PLACES[place];
   if(place === 'dome'){ if(dow(k) === 6) return 2; return S.next.dome % 2; }
   return S.next[place] % P.mixes.length;
 }
+// Where my mixes stand after a session: an easy day has no build drills, so its mix waits.
+function nextAfter(cur, nx){ const P = PLACES[cur.place], M = P.mixes[cur.mix], n = Object.assign({}, nx);
+  if(isEasy(cur.date) || M.sunday) return n;
+  n[cur.place] = (cur.mix + 1) % (cur.place === 'dome' ? 2 : P.mixes.length); return n; }
+const easyName = M => M.sunday ? 'Easy day · short game' : 'Easy day';
 function drillsFor(cur){
   const P = PLACES[cur.place], M = P.mixes[cur.mix], easy = isEasy(cur.date);
   const out = [];
@@ -516,13 +524,15 @@ function drillsFor(cur){
 // ---- what a drill logged, in words (for my log and my week text) ----
 function distGroup(cur){ return DIST[(cur && cur.distIdx != null ? cur.distIdx : S.dist) % DIST.length]; }
 function gradeTotal(g){ return (g||[]).reduce((a,b)=>a+(+b||0),0); }
+// On a contrast day a drill with its own middle-ball rows (clog) logs those.
+function rowsFor(id, cur){ const d = DR[id], M = cur && PLACES[cur.place] && PLACES[cur.place].mixes[cur.mix]; return d.clog && M && M.contrast && M.build.includes(id) ? d.clog : d.log; }
 function summary(id, L, cur){
   const d = DR[id]; if(!L) return '';
   if(L.old != null && Object.keys(L).length === 1) return String(L.old);
   if(d.type === 'grades'){ const g = L.g || [], n = g.filter(x=>x).length; if(!n && !L.weak) return ''; return `${gradeTotal(g)}${n<10?` (${n} of 10 balls)`:''}${L.weak?' · weakest: '+L.weak:''}`; }
   if(d.type === 'holes'){ const h = (L.h||[]).filter(x=>x!==''&&x!=null); if(!h.length) return ''; return `${h.reduce((a,b)=>a+(+b||0),0)}${h.length<9?` (${h.length} of 9 holes)`:''}`; }
   if(d.type === 'carry' || d.type === 'clock'){ const keys = Object.keys(L).filter(k => k!=='old' && L[k] && (L[k].c||L[k].o)); return keys.map(k => `${k} ${L[k].c||'–'}${L[k].o?' ('+L[k].o+')':''}`).join(', '); }
-  return (d.log||[]).filter(r => L[r.k] !== '' && L[r.k] != null).map(r => `${r.l.split(' · ')[0].toLowerCase()} ${L[r.k]}${r.of?'/'+r.of:''}`).join(', ');
+  return (rowsFor(id, cur)||[]).filter(r => L[r.k] !== '' && L[r.k] != null).map(r => `${r.l.split(' · ')[0].toLowerCase()} ${L[r.k]}${r.of?'/'+r.of:''}`).join(', ');
 }
 function hasAny(c){ return c && (c.flow || c.word || c.best || Object.values(c.ticks||{}).some(x=>x) || Object.keys(c.log||{}).some(id => summary(id, c.log[id], c))); }
 
@@ -538,7 +548,9 @@ function fourBox(cue, steps, start){
 function today(){
   const k = todayKey(), pl = PLAN[dow(k)], easy = isEasy(k);
   let h = `<div class="band"><h1>Golf</h1><div class="sub">${fmt(k)} · week ${Math.max(1,weekNo(k))}${easy?' · easy week':''}</div></div>`;
-  h += fourBox(CUE, 'Point A · anchor · two drills · putting at home · see it · play it · log it.', pl.p==='dome'?PLACES.dome.start:PLACES.home.start);
+  if(padHere()) h += `<div class="card"><h2>My iPad by my mat</h2><div class="sub">Big pictures here; I log on my iPhone.</div><button class="big" onclick="setScreen(1)">Back to my iPad screen</button></div>`;
+  if(pl.p === 'rest') h += fourBox(DR.imagery.cue, 'Driver · 7-iron · wedge, each at my real speed · log it.', DR.imagery.start);
+  else h += fourBox(CUE, easy ? 'Point A · anchor · putting · play it · log it.' : 'Point A · anchor · two drills · putting at home · see it · play it · log it.', pl.p==='dome'?PLACES.dome.start:PLACES.home.start);
   if(S.cur){
     const P = PLACES[S.cur.place], M = P.mixes[S.cur.mix];
     h += `<div class="card"><h2>In progress</h2><div class="sub">${esc(P.name)} · ${mixLabel(M)} · ${fmt(S.cur.date)}</div><button class="big" onclick="go('session')">Pick up where I left off</button><button class="small ghost wide" onclick="dropCur()">Set it aside</button></div>`;
@@ -548,7 +560,7 @@ function today(){
     h += `<div class="card"><h2>Today: rest · imagery</h2><div class="sub">2 minutes, standing at address, club in hand</div><button class="big" onclick="go('drill',{id:'imagery', log:true})">Two minutes of imagery</button></div>`;
   } else if(!S.cur){
     const i = nextMix(pl.p, k), M = PLACES[pl.p].mixes[i];
-    h += `<div class="card"><h2>Today: ${esc(PLACES[pl.p].name)} · ${mixLabel(M)}</h2><div class="sub">${esc(PLACES[pl.p].sub)}</div><button class="big" onclick="startSession('${pl.p}',${i})">Start</button></div>`;
+    h += `<div class="card"><h2>Today: ${esc(PLACES[pl.p].name)} · ${easy ? esc(easyName(M)) : mixLabel(M)}</h2><div class="sub">${esc(PLACES[pl.p].sub)}</div><button class="big" onclick="startSession('${pl.p}',${i})">Start</button></div>`;
   }
   h += `<div class="card"><h2>Somewhere else today?</h2><div class="sub">My next mix waits for each place.</div><div class="places">`
     + Object.keys(PLACES).map(p => `<button onclick="startSession('${p}',${nextMix(p,k)})">${PLACES[p].name}<br>${mb(PLACES[p].mixes[nextMix(p,k)].id)}</button>`).join('')
@@ -589,7 +601,7 @@ function logRows(id, d, cur){
   }
   if(!d.log) return '';
   h += `<div class="lab">Log${d.logHead?' · '+esc(d.logHead):''}</div>`;
-  d.log.forEach(r => { const v = L[r.k];
+  rowsFor(id, cur).forEach(r => { const v = L[r.k];
     h += `<div class="lg-row"><span>${esc(r.l)}</span><input type="number" inputmode="numeric" value="${esc(v==null?'':v)}" oninput="setL('${id}','${r.k}',this.value)">${r.of?`<button class="of ${String(v)===String(r.of)?'on':''}" onclick="fillL('${id}','${r.k}',${r.of})" aria-label="All ${r.of}">${r.of}</button>`:'<span></span>'}</div>`; });
   return h;
 }
@@ -647,7 +659,7 @@ function setVideo(v){ S.cur.video = v; render(); }
 function session(){
   const cur = S.cur; if(!cur) return today();
   const P = PLACES[cur.place], M = P.mixes[cur.mix];
-  let h = `<div class="top"><button class="back" onclick="go('today')">‹ Today</button></div><div class="band"><h1>${mb(M.id, true)}${esc(short(M))}</h1><div class="sub">${esc(P.name)} · ${esc(P.sub)}${isEasy(cur.date)?' · easy week':''}${cur.place==='home'?` · my iPad: ${esc(M.id)} · ${PUTTSHORT[S.putt % PUTT.length]}`:''}</div></div>`;
+  let h = `<div class="top"><button class="back" onclick="go('today')">‹ Today</button></div><div class="band"><h1>${mb(M.id, true)}${esc(isEasy(cur.date) ? easyName(M) : short(M))}</h1><div class="sub">${esc(P.name)} · ${esc(P.sub)}${isEasy(cur.date)?' · easy week':''}${cur.place==='home'?` · my iPad: ${esc(M.id)} · ${PUTTSHORT[S.putt % PUTT.length]}`:''}</div></div>`;
   const items = drillsFor(cur).filter(x => x.id).map(x => DR[x.id].name.replace(/^Play It · /,'Play it: '));
   h += fourBox(CUE, items.join(' · then '), P.start);
   h += `<div class="choices">${P.mixes.map((m,i)=>`<button class="mix ${i===cur.mix?'on':''}" style="--mc:${MIXC[m.id]}" onclick="swapMix(${i})">${esc(m.id)}</button>`).join('')}</div>`;
@@ -661,7 +673,7 @@ function session(){
   h += `<div class="grp">Log it · 30 seconds</div><div class="card"><h2>Flow 1–10</h2><div class="sub">How smooth and whole it felt with my attention on the feel.</div><div class="scale">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="${cur.flow===n?'on':''}" onclick="setFlow(${n})">${n}</button>`).join('')}</div>
     <h2 style="margin-top:14px">One word</h2><input type="text" value="${esc(cur.word)}" placeholder="smooth, rushed, pure…" oninput="S.cur.word=this.value;save()">
     <h2 style="margin-top:14px">Best feel today?</h2><textarea placeholder="In my words" oninput="S.cur.best=this.value;save()">${esc(cur.best)}</textarea>
-    <button class="big" onclick="finish()">Done · queue my next mix</button><div class="sub" style="margin-top:6px">Everything saves as I go. If I forget this button, my session logs itself the next day.</div></div>`;
+    <button class="big" onclick="finish()">${isEasy(cur.date) ? 'Done · my mix waits for me' : 'Done · queue my next mix'}</button><div class="sub" style="margin-top:6px">Everything saves as I go. If I forget this button, my session logs itself the next day.</div></div>`;
   return h;
 }
 function swapMix(i){ S.cur.mix = i; render(); }
@@ -675,12 +687,12 @@ function closeCur(partial){
   Object.keys(cur.con||{}).forEach(id => { if(cur.con[id]) counts[DR[id].name + ' · contrast reps'] = 'done'; });
   const done = Object.keys(cur.ticks).filter(id => cur.ticks[id]).map(id => DR[id].name);
   S.sessions.push({date:cur.date, place:cur.place, mix:M.id, mixName:M.name, flow:cur.flow, num:cur.num, word:cur.word, best:cur.best, video:cur.video, done, counts, easy:isEasy(cur.date), partial:!!partial});
-  if(cur.place === 'dome'){ if(!M.sunday) S.next.dome = (cur.mix + 1) % 2; }
-  else S.next[cur.place] = (cur.mix + 1) % P.mixes.length;
+  S.next = nextAfter(cur, S.next);
   if(P.putt) S.putt = (S.putt + 1) % PUTT.length;
   if(cur.ticks.distLog || summary('distLog', (cur.log||{}).distLog, cur)) S.dist = (S.dist + 1) % DIST.length;
   S.cur = null;
-  return cur.place === 'dome' ? 'D' + (S.next.dome + 1) : P.mixes[S.next[cur.place]].id;
+  const w = dow(cur.date), nd = 'D' + (S.next.dome + 1);
+  return cur.place === 'dome' ? (w >= 4 && w < 6 ? 'D3 on Sunday, then ' + nd : nd) : P.mixes[S.next[cur.place]].id;
 }
 function finish(){ const place = PLACES[S.cur.place].name.toLowerCase(), nx = closeCur(false); go('today'); toast(`Logged. Next ${place} session: ${nx}.`); }
 
@@ -693,15 +705,17 @@ function drillView(){
 
 // What each day of this week holds: done sessions, then the planned mix for today and the days ahead.
 function planWeek(mon){
-  const k = todayKey(), nx = {home:S.next.home, dome:S.next.dome}, out = [];
-  if(S.cur && S.cur.place !== 'range') { /* in progress counts as today's */ }
+  const k = todayKey(), out = []; let nx = Object.assign({}, S.next);
+  const did = S.sessions.some(s => s.date === k && s.place !== 'rest'), cur = S.cur && S.cur.date === k ? S.cur : null;
+  if(cur) nx = nextAfter(cur, nx);
   for(let i=0;i<7;i++){
-    const d = addDays(mon,i), pl = PLAN[i];
+    const d = addDays(mon,i), pl = PLAN[i], easy = isEasy(d);
     let label = esc(pl.l);
-    if(d >= k && pl.p !== 'rest'){
-      if(pl.p === 'home'){ const M = PLACES.home.mixes[nx.home % 3]; label = `Home · ${mixLabel(M)}`; nx.home++; }
-      else if(dow(d) === 6) label = `Dome · ${mixLabel(PLACES.dome.mixes[2])}`;
-      else { label = `Dome · ${mixLabel(PLACES.dome.mixes[nx.dome % 2])}${dow(d)===4?' + Par 18':''}`; nx.dome++; }
+    if(d === k && cur){ const P = PLACES[cur.place], M = P.mixes[cur.mix]; label = `${esc(P.name)} · ${easy ? esc(easyName(M)) : mixLabel(M)} · in progress`; }
+    else if(d >= k && pl.p !== 'rest' && !(d === k && did)){
+      const sun = pl.p === 'dome' && i === 6, n = pl.p === 'home' ? 3 : 2, m = sun ? 2 : nx[pl.p] % n, M = PLACES[pl.p].mixes[m];
+      label = `${PLACES[pl.p].name} · ${easy ? esc(easyName(M)) : mixLabel(M)}${pl.p === 'dome' && i === 4 ? ' + Par 18' : ''}`;
+      nx = nextAfter({place:pl.p, mix:m, date:d}, nx);
     }
     out.push(label);
   }
@@ -728,7 +742,7 @@ function noteCard(){ return `<div class="card"><h2>My note</h2><div class="sub">
 
 function logView(){
   let h = `<div class="band"><h1>My log</h1><div class="sub">Newest first</div></div>`;
-  h += `<div class="card"><button class="wide" onclick="shareWeek()">Send my week to Claude</button><div class="sub" style="margin-top:6px">Any day: this text goes to Claude in Golf for my Running Log.</div>
+  h += `<div class="card"><button class="wide" onclick="shareWeek()">Send my week to Claude</button><div class="sub" style="margin-top:6px">Any day: this text goes to Claude in Golf.</div>
     <div class="row" style="margin-top:10px"><button class="small ghost" onclick="exportData()">Back up</button><label class="small ghost" style="background:var(--soft);border-radius:10px;padding:7px 12px;font-size:0.9412rem;font-weight:600;cursor:pointer">Restore<input type="file" accept="application/json,.json" style="display:none" onchange="importData(this.files[0])"></label></div>
     ${backupLine()}<div class="sub" style="margin-top:6px">My iPhone keeps my one log. Back up when I send my week; Restore only on a new phone.</div></div>
   <div class="card"><h2>My iPad screen</h2><div class="sub">On my iPad by my mat: today's home practice in big pictures, awake the whole session. I log on my iPhone.</div><button class="wide ghost" onclick="setScreen(1)">This iPad is my screen</button><div class="sub" style="margin-top:6px">Guided Access holds my iPad on this app: Settings › Accessibility › Guided Access on, then a triple-click of the top (or Home) button starts it.</div></div>`;
@@ -778,7 +792,7 @@ function drills(){
   const seen = new Set();
   Object.keys(PLACES).forEach(p => {
     const P = PLACES[p]; h += `<div class="grp">${esc(P.name)} · ${esc(P.sub)}</div><div class="card">`;
-    const ids = [...P.anchor]; P.mixes.forEach(m => { ids.push(...m.build, m.play); }); if(P.putt) ids.push(...PUTT); if(P.see) ids.push('see30'); if(p==='home') ids.push('imagery');
+    const ids = [...P.anchor]; P.mixes.forEach(m => { ids.push(...m.build, m.play); }); if(P.putt) ids.push(...PUTT); if(P.see) ids.push('see30'); if(p==='home') ids.push('corners','imagery'); if(p==='dome') ids.push('awareness','recoil','kenyon');
     ids.filter(id => { const k = p+id; if(seen.has(k)) return false; seen.add(k); return true; })
       .forEach(id => h += `<div class="mrow" onclick="go('drill',{id:'${id}'})"><span class="sp"><b>${esc(DR[id].name)}</b><br><span class="sub">${esc(DR[id].cue)}</span></span><span class="arr">›</span></div>`);
     h += `</div>`;
@@ -810,7 +824,10 @@ function roundView(){
 // My iPhone shows today's mix and putting; I tap the same on my iPad.
 let SCREEN = false; try{ SCREEN = localStorage.getItem('golfScreen') === '1'; }catch(e){}
 let SCM = 0, SCP = 0; try{ SCM = +(localStorage.getItem('golfScreenMix')||0) % 3; SCP = +(localStorage.getItem('golfScreenPutt')||0) % 3; }catch(e){}
-function setScreen(on){ try{ on ? localStorage.setItem('golfScreen','1') : localStorage.removeItem('golfScreen'); }catch(e){} SCREEN = !!on; document.body.classList.toggle('screen', SCREEN); if(on) wake(); else { releaseWake(); view = 'today'; } render(); window.scrollTo(0,0); }
+// This device has been my iPad screen: Today offers the way back to it.
+function padHere(){ try{ return localStorage.getItem('golfScreenDevice') === '1' && Math.min(window.innerWidth, window.innerHeight) >= 600; }catch(e){ return false; } }
+const TODAYB = '<button class="tdy" onclick="setScreen(0)">‹ Today</button>';
+function setScreen(on){ try{ if(on) localStorage.setItem('golfScreenDevice','1'); on ? localStorage.setItem('golfScreen','1') : localStorage.removeItem('golfScreen'); }catch(e){} SCREEN = !!on; document.body.classList.toggle('screen', SCREEN); if(on) wake(); else { releaseWake(); view = 'today'; } render(); window.scrollTo(0,0); }
 let WL = null;
 async function wake(){ try{ if(SCREEN && !WL && 'wakeLock' in navigator && !document.hidden){ WL = await navigator.wakeLock.request('screen'); WL.addEventListener('release', () => { WL = null; }); } }catch(e){ WL = null; } }
 function releaseWake(){ try{ if(WL) WL.release(); }catch(e){} WL = null; }
@@ -824,7 +841,7 @@ function scrItems(){
 let SCV = 'one', SCI = 0;
 function scrList(){ const out = []; let g = '', pre = []; scrItems().forEach(x => { if(x.grp){ g = x.grp; return; } if(x.easy || !x.id) return; if(!DR[x.id].img){ pre.push(x.id); return; } out.push({id:x.id, mix:x.mix, grp:g, pre}); pre = []; }); if(pre.length) out.push({id:pre[0], grp:g, pre:pre.slice(1)}); return out; }
 function scrBar(){
-  return `<div class="sbar"><span class="lb">My mix</span>${PLACES.home.mixes.map((m,i)=>`<button class="mixb ${i===SCM?'on':''}" style="--mc:${MIXC[m.id]}" onclick="scrSet(${i},null)">${esc(m.id)}</button>`).join('')}
+  return `<div class="sbar">${TODAYB}<span class="lb">My mix</span>${PLACES.home.mixes.map((m,i)=>`<button class="mixb ${i===SCM?'on':''}" style="--mc:${MIXC[m.id]}" onclick="scrSet(${i},null)">${esc(m.id)}</button>`).join('')}
     <span class="lb" style="margin-left:12px">Putting</span>${PUTTSHORT.map((p,i)=>`<button class="${i===SCP?'on':''}" onclick="scrSet(null,${i})">${p}</button>`).join('')}
     ${SCV==='one'?`<button class="all" onclick="scrAll()">All pictures</button>`:''}</div>`;
 }
@@ -862,7 +879,7 @@ function scrOne(i){ SCV = 'one'; SCI = i; render(); window.scrollTo(0,0); }
 function allView(){
   const k = todayKey(), M = PLACES.home.mixes[SCM], easy = isEasy(k);
   let h = `<div class="scr"><div class="band" style="background:${MIXC[M.id]}"><h1>Home · ${esc(M.name)}</h1><div class="sub">${fmt(k)} · ${easy?'easy week · ':''}I log on my iPhone</div></div>`;
-  h += `<div class="pick"><span class="lb">My mix</span>${PLACES.home.mixes.map((m,i)=>`<button class="mixb ${i===SCM?'on':''}" style="--mc:${MIXC[m.id]}" onclick="scrSet(${i},null)">${esc(m.id)}</button>`).join('')}
+  h = h.replace('<div class="scr">', '<div class="scr all">'); h += `<div class="pick">${TODAYB}<span class="lb">My mix</span>${PLACES.home.mixes.map((m,i)=>`<button class="mixb ${i===SCM?'on':''}" style="--mc:${MIXC[m.id]}" onclick="scrSet(${i},null)">${esc(m.id)}</button>`).join('')}
     <span class="lb" style="margin-left:18px">Putting</span>${PUTTSHORT.map((p,i)=>`<button class="${i===SCP?'on':''}" onclick="scrSet(null,${i})">${p}</button>`).join('')}</div>`;
   if(easy) h += `<div class="note easy" style="font-size:1.2rem">Easy week: anchor, putting and play it.</div>`;
   h += '<div class="pgrid">';
@@ -872,7 +889,7 @@ function allView(){
     const d = DR[x.id], L = scrList(), i = Math.max(0, L.findIndex(y => y.id === x.id || (y.pre||[]).includes(x.id)));
     h += `<div class="ptile${x.mix?' mixed':''}${d.img?'':' nopic'}"${x.mix?` style="--mc:${MIXC[x.mix]}"`:''} onclick="scrOne(${i})">${d.img?thumb(d.img):''}<div class="pn">${esc(d.name)}</div><div class="pd">${esc(d.dose)}</div><div class="pc">${esc(d.cue)}</div></div>`;
   });
-  h += `</div><div class="hint">Tap a picture to see it on its own; tap the right half for the next one. Triple-click the Home button for Guided Access.</div><div style="text-align:center"><button class="ghost" onclick="setScreen(0)">Leave screen mode</button></div></div>`;
+  h += `</div><div class="hint">Tap a picture to see it on its own; tap the right half for the next one. Triple-click the Home button for Guided Access.</div></div>`;
   return h;
 }
 document.addEventListener('visibilitychange', () => { if(!document.hidden) wake(); });
