@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>My guitar app · 12-20-26</title>
+<title>My guitar app · 12-26-26</title>
 <style>
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"HS Head";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -478,6 +478,118 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
 #playRoom .stylerow .drillbtns:has(> :nth-child(4)){grid-template-columns:repeat(4,1fr);gap:14px}
 #playRoom .stylerow .drillbtns:has(> :nth-child(4)) .drillbtn{font-size:30px;padding:0 16px}
 #playRoom .stylerow .drillbtns:has(> :nth-child(4)) .drillbtn .num{font-size:24px}
+/* ================= 12-26-26: one next thing, a calmer neck, my click where my drill is ================= */
+#mini{display:none!important}
+.didbtn{font:700 24px/1 var(--head);min-height:48px;padding:0 18px;margin-left:10px;border-radius:10px;border:3px solid #3a8a5a;background:transparent;color:var(--ink);white-space:nowrap}
+.didbtn[hidden]{display:none}
+#view button{white-space:nowrap}
+.linkbtn{font:700 24px/1 var(--head);color:var(--navy);background:transparent;border:0;border-radius:10px;min-height:44px;padding:0 10px;white-space:nowrap;text-transform:none;letter-spacing:0}
+.linkbtn[hidden]{display:none}
+.lblrow{display:flex;align-items:center;justify-content:space-between}.lblrow .linkbtn{margin:-14px 0 -10px;font-size:22px}
+/* Today */
+#todayRoom{gap:0}
+.tdq{display:flex;align-items:center;gap:16px;padding:14px 0 0}.tdq .seg button{font-size:24px;padding:10px 20px}
+.tdgreat{font:600 23px/1.2 var(--body);color:var(--ink);max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tdgreat b{font:700 19px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--cue-small);margin-right:10px}
+.hero{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
+.hk{font:700 30px/1 var(--head);color:var(--muted);display:flex;align-items:baseline;gap:14px;margin-bottom:18px}.hk span{font:600 28px/1 var(--mono);color:var(--ink)}
+.ht{font:700 108px/.98 var(--head);color:var(--navy);letter-spacing:-.005em;overflow-wrap:break-word}.ht.long{font-size:78px}.ht.xlong{font-size:54px}
+.hc{font:700 48px/1.1 var(--head);color:var(--cue);margin-top:20px}
+.hw{font:600 26px/1.25 var(--body);color:var(--muted);margin-top:14px;min-height:1.25em}
+.hr{display:flex;flex-direction:column;align-items:stretch;gap:16px;width:340px}
+.hb{font:600 150px/.9 var(--mono);letter-spacing:-.05em;color:var(--ink);text-align:center;white-space:nowrap}.hb small{font:700 28px/1 var(--head);letter-spacing:0;color:var(--muted);margin-left:10px}
+.hgo{font:700 60px/1 var(--head);min-height:132px;border:0;border-radius:16px;background:var(--navy);color:var(--chip-on-ink)}
+.h2{display:grid;grid-template-columns:1fr;gap:12px}.h2 button{font:700 26px/1 var(--head);min-height:58px;border:0;border-radius:12px;background:var(--chip);color:var(--ink)}
+#tdPath{width:100%;flex:0 0 auto;display:block;margin-bottom:6px}
+/* Neck: what I play on two quiet lines; the choices live in Set up */
+.neckwrap{position:relative}
+.backchip{font:700 24px/1 var(--head);min-height:46px;padding:0 16px;border-radius:10px;border:3px solid var(--navy);background:var(--panel);color:var(--navy);align-self:center;white-space:nowrap}.backchip[hidden]{display:none}
+.tuning{align-items:center;min-height:52px}
+.tuning #tname{font-size:32px}.tuning .mono{font-size:29px}
+.tuning .nfset button{font:700 24px/1 var(--head)!important;min-height:48px;padding:0 18px;color:var(--ink)}
+#ckey{min-height:52px;padding:6px 2px 6px;margin:14px 0 27px}#ckey .krow{gap:20px;min-height:50px;width:100%}
+#ckey.two{gap:0}.ckey .krow .kch{margin-left:26px;gap:6px}.ckey .kch b{margin-right:6px}
+.ckey .kc.tap{padding:11px 8px;border-radius:9px;cursor:pointer}.ckey .kc.lit{background:var(--chip-on);color:var(--chip-on-ink)}.ckey .kc.lit small{color:var(--chip-on-ink)}
+.stepper{margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap}.stepper button{font:700 24px/1 var(--head);min-width:58px;min-height:48px;border:0;border-radius:10px;background:var(--chip);color:var(--ink)}
+.stepper .pos{font:600 24px/1 var(--mono);min-width:150px;text-align:center}
+#neckRoom.nokey #nfRow{margin-top:66px;margin-bottom:47px}
+.nfsum{font:600 22px/1 var(--body);color:var(--muted);margin-left:14px;white-space:nowrap}
+.setpanel{position:absolute;left:0;right:0;top:128px;z-index:5;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:16px;box-shadow:0 14px 40px rgba(20,25,22,.28)}
+.setpanel[hidden],.sprow[hidden]{display:none}
+.sprow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}.sprow .olbl{min-width:112px;font-size:20px;white-space:nowrap}.sprow .also{font:600 21px/1.2 var(--body);color:var(--muted)}
+.sprow button{font:700 24px/1 var(--head)!important;min-height:54px;min-width:54px;padding:0 16px;border-radius:10px;border:0!important;background:var(--chip);color:var(--ink);white-space:nowrap}
+.sprow button.on{background:var(--setup)!important;color:#fff!important}.sprow #inst button.on{background:var(--setup)!important}
+#nfPicks{display:flex;gap:6px}.tuning #lastline{display:none}.sprow .stdbtn[hidden]{display:none}
+.sprow .setdone{background:var(--navy)!important;color:var(--chip-on-ink)!important;min-width:130px}
+#nfSet #setBtn.on{background:var(--setup);color:#fff}
+/* one click row: W1, Neck, a drill, my song */
+.crow{flex-wrap:nowrap}.crow button{font-size:26px;min-height:56px;min-width:64px}.crow .pos{min-width:140px}.crow .bbeats{margin-right:18px}.crow .bgo{min-width:170px}
+.topb.easy,.topbtn.easy{border-color:var(--line)!important;color:var(--muted)!important}
+#dRow{padding:4px 0 14px;border-bottom:2px solid var(--line);margin-bottom:14px}
+.dright .cue{font-size:50px}
+.bfctun{float:right;font:600 21px/1.2 var(--mono);color:var(--muted)}
+/* Play */
+#playRoom .bands{gap:16px}
+.phead{display:flex;align-items:center;gap:20px}.phead .sl{flex:1;min-width:0}.phead .sbtn{flex:none;font-size:26px;min-height:54px}
+#playRoom .songrow{gap:14px}#playRoom .songcard .stitle{font-size:76px}#playRoom .smeta{margin-top:0}#playRoom .pchip{font-size:26px;padding:9px 16px}
+#playRoom .songrow .bigbtn{min-height:96px;font-size:38px}#playRoom #bSong.ghost{font-size:32px}
+.bigbtn.mem{background:var(--panel);color:var(--ink);border:3px solid #3a8a5a}.bigbtn.mem.done{background:#3a8a5a;color:#fff}
+.prow{border-bottom:2px solid var(--line);padding-bottom:14px;display:flex;flex-direction:column;gap:12px}.prow[hidden]{display:none}
+.prtop{display:flex;align-items:center;gap:22px}.hline{font:700 36px/1.1 var(--head);color:var(--cue);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsteps.slim{gap:8px;margin-left:18px}.tsteps.slim button{min-height:56px;min-width:112px;padding:4px 8px;gap:1px}.tsteps.slim button b{font-size:25px}.tsteps.slim button span{font-size:16px}
+.sthead{display:flex;align-items:center;justify-content:space-between;gap:20px}#playRoom .stylerow .stname{font-size:34px}#playRoom .stylerow .stcue{font-size:28px;margin-left:18px}
+#playRoom .drillbtn{min-height:84px;font-size:29px}#playRoom .drillbtn .num{font-size:24px}#playRoom .stylerow{gap:12px}
+#playRoom .pages .drillbtn{min-height:60px;font-size:25px;padding:0 16px}#playRoom .dlbl{font-size:20px;margin:2px 0 -4px}
+.astyle{padding:16px 0 20px;border-bottom:2px solid var(--line)}.abtns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.abtns .drillbtn{min-height:70px;font-size:26px;text-decoration:none}.abtns a.drillbtn{background:var(--panel);border:3px solid var(--navy);color:var(--navy)}
+/* Log */
+.lsong{font:600 26px/1.35 var(--body);color:var(--ink)}.lsong b{font:700 32px/1.1 var(--head);color:var(--navy)}
+.drows{grid-template-columns:120px minmax(0,1.5fr) minmax(0,1fr)}.drows .dt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.drows .dt b{font-weight:700}.drows em{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toplist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.toplist .tp{border-radius:12px;background:var(--chip);padding:12px 16px}.toplist .h{display:flex;align-items:baseline;gap:10px}.toplist b{flex:1;font:700 26px/1.15 var(--head);color:var(--navy)}.toplist .n{font:600 36px/1 var(--mono);white-space:nowrap}.toplist .n small{font-size:18px;color:var(--muted)}.toplist .tr{font:600 19px/1.4 var(--mono);color:var(--muted)}
+/* My key */
+.kgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start}
+.kr{display:grid;grid-template-columns:74px repeat(7,1fr);gap:4px;align-items:center;border-radius:10px;padding:2px 4px;cursor:pointer}.kr.kh{font:600 20px/1 var(--mono);color:var(--muted);text-align:center;padding-bottom:4px;cursor:default}.kr.kh span:first-child{text-align:left;padding-left:8px}
+.kr>b{font:700 30px/1 var(--head);color:var(--navy);padding-left:8px}.kr button{font:600 23px/1 var(--body);min-height:50px;border:0;border-radius:8px;background:transparent;color:var(--ink);padding:0}
+.kr.on{background:var(--chip)}.kr button.on{background:var(--navy);color:var(--chip-on-ink)}
+.kdetail{display:flex;flex-direction:column;gap:18px}.kdetail .seg button{font-size:22px;padding:10px 14px;flex:1}
+.kname{font:700 70px/1 var(--head);color:var(--navy)}
+.knotes{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center}.knotes span b{display:flex;align-items:center;justify-content:center;height:64px;border-radius:12px;background:var(--quiet);color:var(--quiet-ink);font:700 28px/1 var(--body)}.knotes i{font:600 20px/1.7 var(--mono);color:var(--muted);font-style:normal}
+.knotes .root b,.ktri .root{background:var(--root);color:#fff}.knotes .third b,.ktri .third{background:var(--third);color:#1D2421}.knotes .fifth b,.ktri .fifth{background:var(--fifth);color:#fff}
+.knote{font:600 21px/1.3 var(--body);color:var(--muted);margin-top:-10px}
+.kchs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.kchs button{font:700 23px/1.1 var(--head);min-height:72px;border:0;border-radius:10px;background:var(--chip);color:var(--ink);padding:0}.kchs small{display:block;font:600 16px/1.3 var(--mono);color:var(--muted)}.kchs button.on{background:var(--navy);color:var(--chip-on-ink)}.kchs button.on small{color:inherit}
+.ktri{display:flex;align-items:center;gap:14px}.ktri b{font:700 44px/1 var(--head);color:var(--navy);margin-right:10px}.ktri span{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 30px/1 var(--body)}
+/* my iPad mini and Safari's shorter heights */
+@media (max-height:980px){.ht{font-size:92px}.ht.long{font-size:66px}.hb{font-size:128px}.hgo{min-height:108px}#playRoom .songcard .stitle{font-size:62px}#playRoom .songrow .bigbtn{min-height:82px;font-size:34px}#playRoom .drillbtn{min-height:70px;font-size:27px}.kr button{min-height:45px}}
+@media (max-width:1300px){
+  .didbtn{font-size:20px;padding:0 11px;margin-left:4px;min-height:44px}#view button{padding:9px 8px;font-size:18px}
+  .tuning #tname{font-size:26px}.tuning .mono{font-size:24px}.tuning .nfset button{font-size:21px!important;padding:0 13px;min-height:44px}.backchip{font-size:20px;padding:0 11px;min-height:44px}
+  #ckey{margin:12px 0 31px;min-height:44px}#ckey .krow{gap:12px;min-height:44px;font-size:19px}.ckey .krow .kch{margin-left:8px;gap:1px;font-size:21px}.ckey .kc.tap{padding:10px 5px}.stepper .pos{min-width:116px;font-size:19px}.stepper button{min-width:46px;min-height:44px}.nfsum{font-size:18px;margin-left:6px}
+  #neckRoom.nokey #nfRow{margin-top:58px;margin-bottom:49px}
+  .setpanel{top:108px;padding:14px}.sprow button{font-size:20px!important;padding:0 11px;min-height:48px;min-width:44px}.sprow .olbl{min-width:0;font-size:17px}.sprow{gap:7px}
+  .tsteps.slim{margin-left:4px}.tsteps.slim button{min-width:84px}.crow button{font-size:22px;min-width:52px;padding:0 10px}.crow .pos{min-width:104px;font-size:25px}.crow .bgo{min-width:120px;font-size:26px}.crow .bbeats{gap:6px;margin-right:6px}.crow .bbeat{width:42px;height:42px;font-size:21px}
+}
+@media (max-height:800px){.hk{margin-bottom:8px;font-size:24px}.ht{font-size:72px}.ht.long{font-size:52px}.ht.xlong{font-size:38px}.hc{font-size:36px;margin-top:10px}.hw{font-size:21px;margin-top:6px}.hr{width:270px;gap:10px}.hb{font-size:96px}.hgo{min-height:84px;font-size:46px}.h2 button{min-height:48px;font-size:22px}.tdq{padding-top:4px}
+  #tdPath{height:150px}#playRoom .bands{gap:10px;padding-top:0}#playRoom .songcard .stitle{font-size:46px}#playRoom .songcard .sartist{font-size:26px}#playRoom .pchip{font-size:21px;padding:7px 12px}#playRoom .songrow{gap:9px}#playRoom .songrow .bigbtn{min-height:62px;font-size:27px}#playRoom #bSong.ghost{font-size:23px}
+  #playRoom .drillbtn,#playRoom .stylerow .drillbtns:has(> :nth-child(4)) .drillbtn{min-height:54px;font-size:21px;padding:0 12px}#playRoom .stylerow .stname{font-size:26px}#playRoom .stylerow .stcue{font-size:22px}#playRoom .pages .drillbtn{min-height:46px;font-size:19px}.prow{gap:7px;padding-bottom:9px}.hline{font-size:27px}
+  .dsteps{font-size:25px;gap:8px}.dright .cue{font-size:38px}.dright .txt{font-size:24px}.dright{gap:10px}.dkit{font-size:22px}
+  .kr button{min-height:44px;font-size:20px}.kname{font-size:48px}.kdetail{gap:10px}.knotes span b{height:50px;font-size:23px}.kchs button{min-height:56px;font-size:19px}.ktri span{width:56px;height:56px;font-size:24px}}
+/* upright: everything stays on the page, and W1 always has a way out */
+@media (orientation:portrait){
+  .hero{grid-template-columns:1fr;gap:20px;align-content:center}.hr{width:auto}.h2{max-width:none}.hb{text-align:left}
+  .tdq{flex-wrap:wrap}.tdgreat{max-width:100%;flex-basis:100%}
+  .kgrid{grid-template-columns:1fr;gap:20px}.abtns,.toplist{grid-template-columns:1fr 1fr}
+  #playRoom .songrow .sbtns.four{grid-template-columns:1fr 1fr}#playRoom .stylerow .drillbtns,#playRoom .stylerow .drillbtns:has(> :nth-child(4)){grid-template-columns:1fr 1fr}
+  .bar{flex-wrap:nowrap}.didbtn{font-size:19px;padding:0 9px}
+  .sprow{flex-wrap:wrap}.crow{flex-wrap:wrap}.dgrid{gap:24px}
+  #neckRoom .krow,#neckRoom .ckey{flex-wrap:wrap;white-space:normal}#neckRoom .nfrow,#neckRoom .tuning{flex-wrap:wrap}
+  #bfcSheet .shead,#bfcFretRow,#bfcClickBox{flex-wrap:wrap}.bfctun{float:none;display:block}.wpick{margin-right:6px}
+  #view{flex-shrink:1}#view button{padding:9px 7px;font-size:18px}
+}
+@media (orientation:portrait) and (max-width:900px){.ht{font-size:64px}.ht.long{font-size:48px}.dgrid{grid-template-columns:1fr}#app .bar{flex-wrap:wrap}#bfcSheet .stitle2{font-size:30px}#bfcSheet .shead .sbtn{padding:0 12px;font-size:22px}.tbar{flex-wrap:wrap}.tmain{grid-template-columns:1fr}}
+.sprow [hidden]{display:none!important}.nfsum[hidden]{display:none}
+@media (orientation:portrait) and (max-width:900px){.roombox{min-height:0}.hero{gap:10px}.wopen-time .tleft{gap:8px}#timeRoom .bpm{font-size:110px}#timeRoom .go{min-height:70px;font-size:40px}#timeRoom .tmain{gap:14px;align-content:center}#timeRoom .tright{gap:10px;justify-content:flex-start}#timeRoom .beat{width:60px;height:60px;font-size:28px}#timeRoom .steps button{min-height:54px;min-width:88px}.wopen-time .words .txt,.dw .txt{font-size:20px}.ht{font-size:56px}.ht.long{font-size:42px}.hb{font-size:90px}.hgo{min-height:80px}}
+#bfcPicks{display:flex;gap:6px}#bfcFretRow .olbl,#bfcClickBox .olbl{white-space:nowrap}
+@media (max-width:1300px){#bfcFretRow{gap:8px}#bfcFretRow .pos{min-width:58px}#bfcFretRow .gap{width:10px!important}#bfcFretRow button{font-size:23px;min-width:50px;padding:0 11px}}
+@media (orientation:portrait) and (max-width:900px){#bfcSheet .shead{gap:6px}#bfcSheet .stitle2{font-size:25px}#bfcSheet .dnum{font-size:24px}#bfcPlace button{font-size:20px;padding:0 12px}#bfcSheet .shead .sbtn{font-size:20px;padding:0 11px}}
 </style>
 </head>
 <body>
@@ -496,6 +608,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
       <button id="mbpm"><span id="mbpmn">80</span> <small>bpm</small></button>
       <span id="mdots"></span>
     </div>
+    <button class="didbtn" id="didBtn" hidden>Did it · next</button>
     <div class="spacer"></div>
     <div class="seg neckonly" id="view">
       <button data-v="one" class="on">One note</button>
@@ -507,26 +620,30 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   </div>
 
   <div id="todayRoom" class="roombox" hidden>
-    <div class="bands">
-      <div class="band"><div class="blbl">Next time</div><div class="tdlast" id="tdLast"></div></div>
-      <div class="tdtiles" id="tdTiles"></div>
-    </div>
+    <div class="tdq"><span class="olbl">How long have I got?</span><span class="seg" id="tdMin"><button data-v="10">10 min</button><button data-v="30">30 min</button><button data-v="60">60 min</button></span><span class="spacer"></span><span class="tdgreat" id="tdGreat"></span></div>
+    <div class="hero" id="hero"></div>
+    <svg id="tdPath" viewBox="0 0 1320 190" aria-label="My practice today, step by step"></svg>
     <div class="words dw">
-      <div class="ex"><span class="num">D1</span><span class="name">My practice today</span><span class="dose">any order · skip any · the rooms stay one tap away</span></div>
+      <div class="ex"><span class="num">D1</span><span class="name">My practice today</span><span class="dose">one next thing · any order, skip any</span></div>
       <div class="cue">One small thing today, made excellent.</div>
-      <div><div class="lbl">Feel</div><div class="txt">Read my line; my hands know where to go.</div></div>
+      <div><div class="lbl">Feel</div><div class="txt">I read one line; my hands know where to go.</div></div>
       <div><div class="lbl">Feedback</div><div class="txt">No deciding. The first sound is music.</div></div>
     </div>
   </div>
 
   <div id="neckRoom" class="roombox">
   <div class="neckwrap">
-    <div class="tuning"><div class="seg" id="inst"><button data-i="guitar" class="on">Guitar</button><button data-i="uke">Uke</button></div><span class="tlbl">My tuning</span><span id="tname">Standard</span><span class="mono" id="tnotes">E A D G B E</span><button id="stdBtn" class="stdbtn" hidden>Standard</button><span class="spacer"></span><span class="bfcrow nfset" id="nfSet"><span class="olbl" id="nfPerLbl">Picks</span><span id="nfPicks"></span><span class="nfper" id="nfPer" hidden>One per bar</span><button id="findBtn">Find it</button><button id="nfAcc">Accent</button><button id="nfFol">Follow</button></span><span class="lastline" id="lastline"></span></div>
+    <div class="tuning"><button id="nkBack" class="backchip" hidden></button><span class="tlbl">My tuning</span><span id="tname">Standard</span><span class="mono" id="tnotes">E A D G B E</span><span class="spacer"></span><span class="bfcrow nfset" id="nfSet"><button id="findBtn">Find it</button><button id="setBtn">Set up</button></span><span class="lastline" id="lastline"></span></div>
     <div class="ckey" id="ckey"></div>
-    <div class="bfcrow nfrow" id="nfRow" hidden><span class="olbl" id="nfCbLbl" hidden>Each chord</span><span id="nfCbars" hidden></span>
+    <div class="bfcrow nfrow" id="nfRow" hidden>
       <span id="nfBeats" class="bbeats"></span><span class="gap" style="width:16px"></span>
       <span class="cnt" id="nfCnt" hidden></span><span class="nfhint" id="nfHint" hidden>Follow walks it with my click.</span>
-      <span class="nfpair" id="nfPair" hidden></span><button id="nfSlow">−5</button><span class="pos" id="nfBpm">80 bpm</span><button id="nfFast">+5</button><span class="spacer"></span><button id="nfTop" class="topb">✓ Clean at 80</button><button id="nfAgain" class="again" hidden>Again</button><button id="nfGo" class="bgo">Start</button></div>
+      <span class="nfpair" id="nfPair" hidden></span><button id="nfSlow">−5</button><span class="pos" id="nfBpm">80 bpm</span><button id="nfFast">+5</button><span class="nfsum" id="nfSum"></span><span class="spacer"></span><button id="nfTop" class="topb">✓ Clean at 80</button><button id="nfAgain" class="again" hidden>Again</button><button id="nfGo" class="bgo">Start</button></div>
+    <div id="setPanel" class="setpanel" hidden>
+      <div class="sprow" id="setView"></div><div class="sprow" id="setShow"></div>
+      <div class="sprow bfcrow"><span class="olbl">Follow my click</span><button id="nfFol">Follow</button><button id="nfAcc">Accent</button><span class="gap" style="width:18px"></span><span class="olbl" id="nfPerLbl">Picks per note</span><span id="nfPicks"></span><span class="nfper" id="nfPer" hidden>One per bar</span><span class="olbl" id="nfCbLbl" hidden>Each chord</span><span id="nfCbars" hidden></span></div>
+      <div class="sprow bfcrow"><span class="olbl">Instrument</span><div class="seg" id="inst"><button data-i="guitar" class="on">Guitar</button><button data-i="uke">Uke</button></div><button id="stdBtn" class="stdbtn" hidden>Standard</button><button id="keyBtn">My key ›</button><span class="spacer"></span><button id="setDone" class="setdone">Done</button></div>
+    </div>
     <svg id="neck" preserveAspectRatio="xMidYMax meet" aria-label="Fretboard"></svg>
   </div>
 
@@ -572,14 +689,10 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   <div id="playRoom" class="roombox" hidden>
     <div class="bands">
       <div class="band songcard" id="songcard"></div>
+      <div class="prow" id="pRow"></div>
       <div class="stylerow" id="stylebox"></div>
     </div>
-    <div class="words pw">
-      <div class="ex"><span class="num">P1</span><span class="name">Listen, sing it, play it</span><span class="dose">15 min or more · a phrase at a time, then the whole song</span></div>
-      <div class="cue">Hear it, then play it.</div>
-      <div><div class="lbl">Feel</div><div class="txt">Soft under the record, then come up. Drums, not me.</div></div>
-      <div><div class="lbl">Feedback</div><div class="txt">On the beat, not ahead. Drift: stop, listen again.</div></div>
-    </div>
+    <div class="words pw" id="pWords"></div>
   </div>
 
 
@@ -591,7 +704,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="ltwo"><label><span class="olbl">Made great</span><input enterkeyhint="done" id="lGreat" autocomplete="off" placeholder="What went well, e.g. the G run clean at 85"></label>
         <label><span class="olbl">Next time</span><input enterkeyhint="done" id="lLine" autocomplete="off" placeholder="Where I start, e.g. the B part at 70"></label></div></div>
       <div class="band"><div class="blbl" id="lWeekLbl">My week</div><div class="week" id="lWeek"></div></div>
-      <div class="band"><div class="blbl">My top clean bpm</div><div class="ltop" id="lTop"></div></div>
+      <div class="band"><div class="blbl lblrow"><span>My top clean bpm</span><button class="linkbtn" id="lAll" hidden></button></div><div class="ltop" id="lTop"></div></div>
       <div><div class="blbl">Recent days</div><div class="drows" id="lDays"></div>
         <div class="lfoot"><span class="lold" id="lOld"></span><span class="lkeep" id="lKeep"></span><button class="sbtn" id="lCopy">Copy my log</button><a class="sbtn" id="lBack">Back up</a><label class="sbtn" for="lFile">Restore</label><input type="file" id="lFile" accept=".json,application/json" hidden></div></div>
     </div>
@@ -636,7 +749,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
   </div>
   <div id="bfcSheet" class="sheet" hidden>
     <div class="shead"><span class="wpick"><span class="olbl">Where I am</span><span class="seg" id="bfcPlace"><button data-w="home" class="on">Home</button><button data-w="class">Class</button></span></span><span class="num dnum">W1</span><span class="stitle2">Breakfast of Champions</span><span class="spacer"></span><button id="bfcSkip" class="sbtn">Not now</button><button id="bfcDone" class="sbtn on">Done</button></div>
-    <div class="bfcsub">Dan's warm-up, before every practice · <b class="bfcway">up the strings 1 2 3 4, down 4 3 2 1</b></div>
+    <div class="bfcsub">Dan's warm-up, before every practice · <b class="bfcway">up the strings 1 2 3 4, down 4 3 2 1</b><span class="bfctun" id="bfcTun"></span></div>
     <div class="bfcrow" id="bfcFretRow"><span class="olbl">Start fret</span><button id="bfcMinus">◀</button><span class="pos" id="bfcFret">1</span><button id="bfcPlus">▶</button><span class="gap" style="width:30px"></span><span class="olbl">Picks per note</span><span id="bfcPicks"></span><span class="spacer"></span><button id="bfcFind" class="stdbtn">Find it</button><button id="bfcAcc">Accent</button><button id="bfcFol">Follow</button></div>
     <div class="bfcrow" id="bfcClickBox"><span class="olbl">My click</span><span id="bfcBeats" class="bbeats"></span><span class="gap" style="width:24px"></span>
       <button id="bfcSlow">−5</button><span class="pos" id="bfcBpm">80</span><button id="bfcFast">+5</button><span class="spacer"></span><button id="bfcTop" class="topb">✓ Clean at 80</button><button id="bfcAgain" class="again" hidden>Again</button><button id="bfcGo" class="bgo">Start</button></div>
@@ -652,7 +765,7 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div class="bfcff"><b>Feedback</b>Every note clean and even, no buzz.</div>
         <div class="bfcdose">5 min · a new start fret every day</div></div>
     </div>
-    <div class="foot"><span>My guitar app · 12-20-26</span></div>
+    <div class="foot"><span>My guitar app · 12-26-26</span></div>
   </div>
   <div id="clickSheet" class="sheet" hidden>
     <div class="shead"><span class="stitle2">My click</span><span class="spacer"></span><button id="cDone" class="sbtn on">Done</button></div>
@@ -669,8 +782,13 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
     </div>
     </div>
   </div>
+  <div id="allSheet" class="sheet" hidden>
+    <div class="shead"><span class="stitle2">All my drills</span><span class="spacer"></span><button id="aClose" class="sbtn">Back</button></div>
+    <div id="allList"></div>
+  </div>
   <div id="drillSheet" class="sheet" hidden>
-    <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><a id="dFs" class="sbtn on" hidden>forScore</a><button id="dNeck" class="sbtn" hidden>On my neck</button><button id="dClick" class="sbtn">My click</button><button id="dClose" class="sbtn">Back</button></div>
+    <div class="shead"><span class="num dnum" id="dNum"></span><span class="stitle2" id="dName"></span><span class="spacer"></span><a id="dFs" class="sbtn on" hidden>forScore</a><button id="dNeck" class="sbtn" hidden>On my neck</button><button id="dClose" class="sbtn">Back</button></div>
+    <div class="bfcrow crow" id="dRow"><span class="bbeats" id="dBeats"></span><button id="dSlow">−5</button><span class="pos" id="dBpm">60 bpm</span><button id="dFast">+5</button><span class="spacer"></span><button id="dTop" class="topb">✓ Clean at 60</button><button id="dGo" class="bgo">Start</button></div>
     <div class="dgrid">
       <div><div class="lbl">Steps</div><div class="dkit" id="dKit"></div><ol class="dsteps" id="dSteps"></ol></div>
       <div class="dright"><div class="dose" id="dDose"></div><div class="tsteps" id="dSteps3"></div><div class="cue" id="dCue"></div>
@@ -678,7 +796,15 @@ svg#neck{width:100%;flex:1 1 auto;min-height:0;display:block;touch-action:manipu
         <div><div class="lbl">Feedback</div><div class="txt" id="dFb"></div></div></div>
     </div>
   </div>
-  <div class="foot"><span>My guitar app · 12-20-26</span><span id="size"></span></div>
+  <div id="topSheet" class="sheet" hidden>
+    <div class="shead"><span class="stitle2">My top clean bpm</span><span class="spacer"></span><button id="tsClose" class="sbtn">Back</button></div>
+    <div id="topList" class="toplist"></div>
+  </div>
+  <div id="keySheet" class="sheet" hidden>
+    <div class="shead"><span class="stitle2">My key</span><span class="spacer"></span><button id="kNeck" class="sbtn on">On my neck</button><button id="kClose" class="sbtn">Back</button></div>
+    <div class="kgrid"><div id="kTable" class="ktable"></div><div id="kDetail" class="kdetail"></div></div>
+  </div>
+  <div class="foot"><span>My guitar app · 12-26-26</span><span id="size"></span></div>
 </div>
 
 <script>
@@ -689,7 +815,7 @@ const INST={
 };
 const S={inst:"guitar",view:"one",note:0,frets:12,capo:0};
 /* my Scale view: major and minor pentatonic, major and natural minor, any key, whole neck or Position 0 to 12 (index finger at that fret) */
-S.scale=load("scale","maj");S.pos=load("pos",-1);S.move=load("scalemove",false);S.std=load("scalestd",false);S.pw=load("pw","3");S.pair=load("pair",{});
+S.scale=load("scale","maj");S.num=load("num",false);S.kn=null;S.pos=load("pos",-1);S.move=load("scalemove",false);S.std=load("scalestd",false);S.pw=load("pw","3");S.pair=load("pair",{});
 /* Chord › Shape (12-13-26): open chord shapes from chords-db (MIT, tombatossals, v0.5.1), standard tuning, low E first; -1 = not played; fingers 1-4, 0 = open */
 const SHAPES={
   C:{r:0,q:"maj",f:[-1,3,2,0,1,0],g:[0,3,2,0,1,0]},A:{r:9,q:"maj",f:[-1,0,2,2,2,0],g:[0,0,1,2,3,0]},
@@ -762,10 +888,17 @@ function shapeWords(gr){const open=gr.base===0,W=open?SHAPE_WORDS[gr.q==="min"?g
 const SCALES={maj:{name:"major pentatonic",btn:"Major pent",md:"maj",roles:{0:"root",2:"other",4:"third",7:"fifth",9:"other"},steps:{0:0,2:1,4:2,7:4,9:5},deg:{0:"1",2:"2",4:"3",7:"5",9:"6"}},
   min:{name:"minor pentatonic",btn:"Minor pent",md:"min",roles:{0:"root",3:"third",5:"other",7:"fifth",10:"seventh"},steps:{0:0,3:2,5:3,7:4,10:6},deg:{0:"1",3:"♭3",5:"4",7:"5",10:"♭7"}},
   major:{name:"major",btn:"Major",md:"maj",roles:{0:"root",2:"other",4:"third",5:"other",7:"fifth",9:"other",11:"seventh"},steps:{0:0,2:1,4:2,5:3,7:4,9:5,11:6},deg:{0:"1",2:"2",4:"3",5:"4",7:"5",9:"6",11:"7"}},
-  natmin:{name:"natural minor",btn:"Natural minor",md:"min",roles:{0:"root",2:"other",3:"third",5:"other",7:"fifth",8:"other",10:"seventh"},steps:{0:0,2:1,3:2,5:3,7:4,8:5,10:6},deg:{0:"1",2:"2",3:"♭3",5:"4",7:"5",8:"♭6",10:"♭7"}}};
-if(!SCALES[S.scale])S.scale="maj";
+  natmin:{name:"natural minor",btn:"Natural minor",md:"min",roles:{0:"root",2:"other",3:"third",5:"other",7:"fifth",8:"other",10:"seventh"},steps:{0:0,2:1,3:2,5:3,7:4,8:5,10:6},deg:{0:"1",2:"2",3:"♭3",5:"4",7:"5",8:"♭6",10:"♭7"}},
+  harm:{name:"harmonic minor",btn:"Harmonic minor",md:"min",roles:{0:"root",2:"other",3:"third",5:"other",7:"fifth",8:"other",11:"seventh"},steps:{0:0,2:1,3:2,5:3,7:4,8:5,11:6},deg:{0:"1",2:"2",3:"♭3",5:"4",7:"5",8:"♭6",11:"7"}},
+  mel:{name:"melodic minor",btn:"Melodic minor",md:"min",roles:{0:"root",2:"other",3:"third",5:"other",7:"fifth",9:"other",11:"seventh"},steps:{0:0,2:1,3:2,5:3,7:4,9:5,11:6},deg:{0:"1",2:"2",3:"♭3",5:"4",7:"5",9:"6",11:"7"}}};
+const HELD=["harm","mel"]; /* waiting for my teacher; an empty list shows them in Set up */
+if(!SCALES[S.scale]||HELD.includes(S.scale))S.scale="maj";
 /* in my Scale view the chord stands out: root, 3rd and 5th in colour, every other scale note quiet grey */
-function scaleRole(iv){const r=SCALES[S.scale].roles[iv];return r===undefined?null:(r==="root"||r==="third"||r==="fifth")?r:"quiet";}
+var LIT=null; /* a chord of my key, lit inside my scale: {x,pc,q,name} */
+const QIV={"":[0,4,7],m:[0,3,7],dim:[0,3,6],aug:[0,4,8]};
+function litRole(pc){const i=QIV[LIT.q].indexOf(((pc-LIT.pc)%12+12)%12);return i<0?"quiet":["root","third","fifth"][i];}
+function scaleRole(iv){if(LIT&&SCALES[S.scale].roles[iv]!==undefined)return litRole(S.note+iv);const r=SCALES[S.scale].roles[iv];return r===undefined?null:(r==="root"||r==="third"||r==="fifth")?r:"quiet";}
+function litClear(){LIT=null;}
 /* my fret numbers under the neck: 0 at the open strings, then every fret */
 const FRETS="num",ROMAN=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"];
 function fretName(k){return FRETS==="roman"?ROMAN[k]:String(k);}
@@ -780,7 +913,12 @@ function isPent(){return S.inst==="guitar"&&!!SCALES[S.scale];} /* all four scal
 const CAGED_BASE={major:"maj",natmin:"min"};
 function curMidi(){return (S.std&&(INST.guitar.name!=="Standard"||S.capo)?TUN.std:INST.guitar).midi;}
 function scaleIvs(sc){return Object.keys(SCALES[sc||S.scale].roles).map(Number).sort((a,b)=>a-b);}
-function boxesFor(midi,note){const base=CAGED_BASE[S.scale];if(!base)return pentBoxes(midi,note,S.scale);
+/* harmonic and melodic minor: my natural minor boxes with the 7th (and the 6th) raised one fret; a raised note past the box moves to the next string */
+function raisedBoxes(midi,note,sc){const keep=S.scale;S.scale="natmin";const L=boxesFor(midi,note);S.scale=keep;const up=sc==="mel"?[8,10]:[10];
+  return L.map(b=>{const cells=b.cells.map(([st,k])=>{const iv=((midi[st]+k-note)%12+12)%12;if(!up.includes(iv))return [st,k];
+      const m=midi[st]+k+1;if(k+1>b.max&&st<midi.length-1){const f=m-midi[st+1];if(f>=0&&f>=b.lo-1)return [st+1,f];}return [st,k+1];}).sort((x,y)=>midi[x[0]]+x[1]-midi[y[0]]-y[1]);
+    const ks=cells.map(c=>c[1]);return {j:b.j,min:b.min,lo:Math.min(...ks),max:Math.max(...ks),cells,set:new Set(cells.map(c=>c[0]+","+c[1]))};});}
+function boxesFor(midi,note){if(S.scale==="harm"||S.scale==="mel")return raisedBoxes(midi,note,S.scale);const base=CAGED_BASE[S.scale];if(!base)return pentBoxes(midi,note,S.scale);
   const full=scaleIvs(),inF=m=>full.includes(((m-note)%12+12)%12);
   return pentBoxes(midi,note,base).map(b=>{const ps=b.cells.map(([st,k])=>({st,k,m:midi[st]+k})).sort((x,y)=>x.m-y.m),cells=[];
     for(let q=0;q<ps.length;q++){cells.push([ps[q].st,ps[q].k]);if(q===ps.length-1)break;
@@ -845,23 +983,27 @@ function pluck(midi){
 const LET="CDEFGAB",LPC=[0,2,4,5,7,9,11];
 function chordMode(){return (typeof SONG!=="undefined"&&SONG&&SONG.mode==="min")?"min":"maj";}
 function rolesFor(md){return md==="min"?{0:"root",3:"third",7:"fifth",10:"seventh"}:{0:"root",4:"third",7:"fifth",10:"seventh"};}
-function rootName(n,md){return (md==="min"?{1:"C♯",3:"E♭",6:"F♯",8:"G♯",10:"B♭"}:{1:"D♭",3:"E♭",6:"G♭",8:"A♭",10:"B♭"})[n]||P[n];}
+function rootName(n,md){if(S.kn&&S.kn.pc===n&&S.kn.md===md&&S.view==="scale")return S.kn.name;return (md==="min"?{1:"C♯",3:"E♭",6:"F♯",8:"G♯",10:"B♭"}:{1:"D♭",3:"E♭",6:"G♭",8:"A♭",10:"B♭"})[n]||P[n];}
 function spell(n,md,iv){const rn=rootName(n,md),steps={0:0,3:2,4:2,7:4,10:6}[iv],L=LET[(LET.indexOf(rn[0])+steps)%7];
   let d=(((n+iv)%12-LPC[LET.indexOf(L)])%12+12)%12;if(d>6)d-=12;return L+(d===1?"♯":d===-1?"♭":d===2?"♯♯":d===-2?"♭♭":"");}
 function spellScale(n,sc,iv){const s=SCALES[sc],rn=rootName(n,s.md),L=LET[(LET.indexOf(rn[0])+s.steps[iv])%7];
-  let d=(((n+iv)%12-LPC[LET.indexOf(L)])%12+12)%12;if(d>6)d-=12;return L+(d===1?"♯":d===-1?"♭":"");}
+  let d=(((n+iv)%12-LPC[LET.indexOf(L)])%12+12)%12;if(d>6)d-=12;return L+(d===1?"♯":d===-1?"♭":d===2?"♯♯":d===-2?"♭♭":"");}
 /* chords in my key, Dan's order: major I ii iii IV V vi vii; minor (natural) i ii III iv v VI VII */
 const KCH={maj:{sc:"major",ivs:[0,2,4,5,7,9,11],q:["","m","m","","","m","dim"],rn:["I","ii","iii","IV","V","vi","vii"]},
-  min:{sc:"natmin",ivs:[0,2,3,5,7,8,10],q:["m","dim","","m","m","",""],rn:["i","ii","III","iv","v","VI","VII"]}};
-function chordsLine(n,md){const K=KCH[md];
-  return '<span class="kch'+(S.view==="scale"?' mid':'')+'"><b>Chords</b>'+K.ivs.map((iv,x)=>(()=>{const ch=spellScale(n,K.sc,iv)+K.q[x],t=canShape(ch)&&S.inst==="guitar";return '<span class="kc'+(x===0?' home':'')+(t?' tap" data-ch="'+ch:'')+'"><small>'+K.rn[x]+'</small>'+ch+'</span>';})()).join("")+'</span>';}
+  min:{sc:"natmin",ivs:[0,2,3,5,7,8,10],q:["m","dim","","m","m","",""],rn:["i","ii","III","iv","v","VI","VII"]},
+  harm:{sc:"harm",ivs:[0,2,3,5,7,8,11],q:["m","dim","aug","m","","","dim"],rn:["i","ii","III","iv","V","VI","vii"]},
+  mel:{sc:"mel",ivs:[0,2,3,5,7,9,11],q:["m","m","aug","","","dim","dim"],rn:["i","ii","III","IV","V","vi","vii"]}};
+function kchOf(md){return KCH[S.scale]||KCH[md];}
+function chordsLine(n,md){const K=kchOf(md);
+  return '<span class="kch"'+'><b>Chords</b>'+K.ivs.map((iv,x)=>(()=>{const ch=spellScale(n,K.sc,iv)+K.q[x],t=true;return '<span class="kc'+(x===0?' home':'')+(LIT&&LIT.x===x?' lit':'')+' tap" data-x="'+x+'" data-ch="'+ch+'"><small>'+K.rn[x]+'</small>'+ch+'</span>';})()).join("")+'</span>';}
 function scaleKey(box){const s=SCALES[S.scale],ivs=Object.keys(s.roles).map(Number);box.classList.add("two");
   const posTxt=S.pos<0?"Whole neck":"Position "+fretName(S.pos),ct=ivs.filter(iv=>scaleRole(iv)!=="quiet"),rest=ivs.filter(iv=>scaleRole(iv)==="quiet");
-  box.innerHTML=ct.map(iv=>'<span><i style="background:var(--'+scaleRole(iv)+')"></i>'+spellScale(S.note,S.scale,iv)+'</span>').join("")+
-   '<span class="also"><i style="background:var(--quiet)"></i>'+rest.map(iv=>spellScale(S.note,S.scale,iv)).join(" ")+'</span>'+chordsLine(S.note,s.md)+
-   '<span class="sbar">'+Object.keys(SCALES).map(k=>'<button data-sc="'+k+'"'+(S.scale===k?' class="on"':"")+'>'+SCALES[k].btn+'</button>').join("")+'<span class="grow"></span>'+
+  if(LIT)ct.sort((p,q)=>["root","third","fifth"].indexOf(scaleRole(p))-["root","third","fifth"].indexOf(scaleRole(q)));
+  box.innerHTML=(LIT?'<span class="cn">'+LIT.name+'</span>':'')+ct.map(iv=>'<span><i style="background:var(--'+scaleRole(iv)+')"></i>'+spellScale(S.note,S.scale,iv)+'</span>').join("")+
+   '<span class="also"><i style="background:var(--quiet)"></i>'+rest.map(iv=>spellScale(S.note,S.scale,iv)).join(" ")+'</span>'+(LIT&&canShape(LIT.name)&&S.inst==="guitar"?'<button class="linkbtn" id="litShape">Shape ›</button>':'')+chordsLine(S.note,s.md)+
+   '<span class="sbar">'+Object.keys(SCALES).filter(k=>!HELD.includes(k)).map(k=>'<button data-sc="'+k+'"'+(S.scale===k?' class="on"':"")+'>'+SCALES[k].btn+'</button>').join("")+'<span class="grow"></span>'+
 
-   '<button data-pos="-">◀</button><span class="pos">'+posTxt+'</span><button data-pos="+">▶</button>'+(S.inst==="guitar"?'<button data-move="1"'+(boxMoving()?' class="on"':"")+'>Move my box</button>':"")+'<button data-pos="all"'+(S.pos<0?' class="on"':"")+'>Whole neck</button></span>';}
+   '<button data-pos="-">◀</button><span class="pos">'+posTxt+'</span><button data-pos="+">▶</button>'+(S.inst==="guitar"?'<button data-move="1"'+(boxMoving()?' class="on"':"")+'>Move my box</button>':"")+'<button data-num="1"'+(S.num?' class="on"':"")+'>Numbers</button><button data-pos="all"'+(S.pos<0?' class="on"':"")+'>Whole neck</button></span>';}
 /* my Power view: power chords (2 or 3 notes) and double-stops (3rds and 6ths, two strings together) */
 const PAIRS={guitar:{"3rds":[[3,4,"G and B"],[4,5,"B and E"]],"6ths":[[2,4,"D and B"],[3,5,"G and E"]]},
   uke:{"3rds":[[1,2,"C and E"],[2,3,"E and A"]],"6ths":[[1,3,"C and A"],[0,2,"G and E"]]}};
@@ -880,19 +1022,26 @@ function powerKey(box){box.classList.add("two");const md=chordMode(),r=rootName(
 /* one row per line, so no browser has to work out where the line wraps */
 function krows(box){const r=document.createElement("div");r.className="krow";
   [...box.childNodes].forEach(n=>{if(!(n.classList&&n.classList.contains("sbar")))r.appendChild(n);});box.insertBefore(r,box.firstChild);}
-function chordKey(){const box=$("#ckey");if(!box)return;$("#neckRoom").classList.remove("nokey");const md=chordMode(),RO=rolesFor(md);box.classList.remove("two");
+function chordKey(){chordKey0();const box=$("#ckey"),sb=box.querySelector(".sbar"),sv=$("#setView");sv.innerHTML="";
+  if(sb){const step=[...sb.children].filter(e=>e.matches('[data-pos="-"],[data-pos="+"],[data-cg],.pos'));
+    if(step.length){const st=document.createElement("span");st.className="stepper";step.forEach(e=>st.appendChild(e));(box.querySelector(".krow")||box).appendChild(st);}
+    sv.innerHTML='<span class="olbl">'+({scale:"Scale",power:"Power",chord:"Chord"}[S.view]||"")+'</span>';[...sb.children].forEach(e=>{if(!e.classList.contains("grow"))sv.appendChild(e);});sb.remove();
+    const sh=$("#setShow");sh.innerHTML='<span class="olbl">Show</span>';sv.querySelectorAll('[data-move],[data-num],[data-pos="all"],[data-cw]').forEach(e=>sh.appendChild(e));}
+  else $("#setShow").innerHTML="";$("#setShow").hidden=!$("#setShow").querySelector("button");
+  sv.hidden=!sv.querySelector("button");}
+function chordKey0(){const box=$("#ckey");if(!box)return;$("#neckRoom").classList.remove("nokey");const md=chordMode(),RO=rolesFor(md);box.classList.remove("two");
   if(S.view==="scale"){scaleKey(box);krows(box);return;}
   if(S.view==="power"){powerKey(box);krows(box);return;}
   if(S.view==="one"){box.innerHTML="";$("#neckRoom").classList.add("nokey");return;}
   const nm={root:"root",third:"3rd",fifth:"5th",seventh:"7th"};box.classList.add("two");let h;
   if(shapeOn()){const c=shownGrip(),n=c.ch,R3=rolesFor(c.q),sa=soundsAs(n);
-    h='<span class="cn">'+shapeName(n)+'</span><span class="also">'+gripLabel(c)+'</span>'+[0,c.q==="min"?3:4,7].map(iv=>'<span><i style="background:var(--'+R3[iv]+')"></i>'+spell(c.r,c.q,iv)+' '+nm[R3[iv]]+'</span>').join("")+
-      (sa?'<span class="also">sounds '+sa+' with my capo</span>':'')+(INST.guitar.name!=="Standard"&&!S.std?'<span class="also">shapes in standard tuning</span>':'');}
+    h='<span class="cn">'+shapeName(n)+'</span>'+(c.q==="min"||c.part?'<span class="also">'+(c.part?"top four strings":"open shape")+'</span>':'')+[0,c.q==="min"?3:4,7].map(iv=>'<span><i style="background:var(--'+R3[iv]+')"></i>'+spell(c.r,c.q,iv)+' '+nm[R3[iv]]+'</span>').join("")+
+      (sa?'<span class="also">sounds '+sa+'</span>':'')+(INST.guitar.name!=="Standard"&&!S.std?'<span class="also">standard tuning</span>':'');}
   else h='<span class="cn">'+rootName(S.note,md)+(md==="min"?"m7":"7")+'</span>'+Object.keys(RO).map(iv=>'<span><i style="background:var(--'+RO[iv]+')"></i>'+spell(S.note,md,+iv)+' '+nm[RO[iv]]+'</span>').join("");
   const so=shapeOn();
   box.innerHTML=h+'<span class="sbar"><button data-cm="all"'+(so?'':' class="on"')+'>All over</button><button data-cm="shape"'+(so?' class="on"':'')+'>Shape</button><span class="grow"></span>'+
     (so&&chordDef(S.shape).q==="maj"?'<button data-cg="-">◀</button><span class="pos">'+(()=>{const g=gripOf(S.shape);return g.base===0?"Open":g.sh+" shape · "+g.base+"fr";})()+'</span><button data-cg="+">▶</button><button data-cw="1"'+(S.cwhole?' class="on"':'')+'>Whole neck</button>':'')+
-    (so&&chordDef(S.shape).q==="min"?'<span class="also">open shape; up the neck comes later</span>':'')+'</span>';if(S.view==="all"){const sb=box.querySelector(".sbar");if(sb)sb.remove();}krows(box);}
+    ''+'</span>';if(S.view==="all"){const sb=box.querySelector(".sbar");if(sb)sb.remove();}krows(box);}
 function draw(){
   const SONGTUNE=S.inst==="guitar"&&(INST.guitar.name!=="Standard"||S.capo),STD=S.std&&SONGTUNE,SHP=shapeOn(),SHPT=SHP&&!STD&&INST.guitar.name!=="Standard",I=(STD||SHPT)?{midi:TUN.std.midi}:INST[S.inst],CAP=STD?0:S.capo,strings=I.midi.length;
   if(NROW!==SHP){NROW=SHP;noteRow();}
@@ -990,7 +1139,7 @@ function draw(){
       const q=role==="quiet",big=SC&&role&&!q,rr=q?R*0.82:big?R*1.06:R,fs=q?FS*0.85:FS;
       el("circle",{cx:mx(k),cy:sy(i),r:rr,fill:role?"var(--"+role+")":"var(--panel)",stroke:q?"none":role?"#fff":"var(--line)","stroke-width":q?0:big?4.5:role?3:2,"data-role":role||""},g);
       const t=el("text",{x:mx(k),y:sy(i)+fs*0.35,"text-anchor":"middle","font-family":"'HS Body','Source Sans 3',-apple-system,sans-serif","font-weight":q?600:700,"font-size":fs,fill:role==="third"?"#1D2421":q?"var(--quiet-ink)":role==="other"?"var(--other-ink)":role?"#fff":"var(--ink)"},g);
-      if(S.view==="one"||!role)twoNames(t,m,sy(i),fs);else t.innerHTML=sharpSplit(SC?spellScale(S.note,S.scale,iv):spell(S.note,md,iv));
+      if(S.view==="one"||!role)twoNames(t,m,sy(i),fs);else t.innerHTML=sharpSplit(SC?(S.num?SCALES[S.scale].deg[iv]:spellScale(S.note,S.scale,iv)):spell(S.note,md,iv));
       g.addEventListener("touchstart",e=>{e.preventDefault();pluck(m);},{passive:false});g.addEventListener("mousedown",()=>pluck(m));READY.push(m);
     }
   }
@@ -1059,10 +1208,11 @@ const N4WORDS='<div class="ex"><span class="num">N4</span><span class="name">6th
  '<div><div class="lbl">Feel</div><div class="txt">Pluck both together; middle string quiet.</div></div>'+
  '<div><div class="lbl">Feedback</div><div class="txt">Two notes, never three.</div></div>';
 function neckWords(){const w=$("#words");if(!w)return;{const tg=w.querySelector(".wtog");if(tg)tg.remove();}if(N1WORDS===null)N1WORDS=w.innerHTML;w.classList.toggle("shp",shapeOn());const want=shapeOn()?shapeWords(shownGrip()):FIND?FINDWORDS:S.view==="scale"?S1WORDS:S.view==="power"?(S.pw==="3rds"?N3WORDS:S.pw==="6ths"?N4WORDS:(S.pw==="2"?N2WORDS.replace("Root, 5th, octave;","Root and 5th;"):N2WORDS).replace("root on the 6th, then the 5th string",S.inst==="uke"?"root on the C string":"root on the 6th, then the 5th string")):S.view==="chord"?N8WORDS:S.view==="all"?N9WORDS:N1WORDS;if(w.innerHTML!==want)w.innerHTML=want;if(typeof wtog==="function")wtog();}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#ckey .sbar button");if(!b)return;
-  if(b.dataset.pw){S.pw=b.dataset.pw;store("pw",S.pw);}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#ckey .stepper button,#setView button,#setShow button");if(!b)return;
+  if(b.dataset.num){S.num=!S.num;store("num",S.num);}
+  else if(b.dataset.pw){S.pw=b.dataset.pw;store("pw",S.pw);}
   else if(b.dataset.pair!==undefined){S.pair[S.pw]=+b.dataset.pair;store("pair",S.pair);}
-  else if(b.dataset.sc){S.scale=b.dataset.sc;store("scale",S.scale);}
+  else if(b.dataset.sc){litClear();S.scale=b.dataset.sc;if(S.kn&&S.kn.md!==SCALES[S.scale].md)S.kn=null;store("scale",S.scale);}
   else if(b.dataset.std){S.std=!S.std;store("scalestd",S.std);}
   else if(b.dataset.cg){const L=gripsFor(S.shape),cur=gripOf(S.shape).sh,i=L.findIndex(x=>x.sh===cur),j=Math.max(0,Math.min(L.length-1,i+(b.dataset.cg==="+"?1:-1)));S.cpos[S.shape]=L[j].sh;store("cpos",S.cpos);}
   else if(b.dataset.cw){S.cwhole=!S.cwhole;store("cwholeE",S.cwhole);}
@@ -1070,7 +1220,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   else if(isPent()&&(b.dataset.move||b.dataset.pos==="+"||b.dataset.pos==="-")){const M=curMidi(),d=b.dataset.pos==="+"?1:b.dataset.pos==="-"?-1:0;
     if(b.dataset.move){S.move=!S.move;store("scalemove",S.move);if(S.move&&S.pos<0){const L=boxesFor(M,S.note);S.pos=(L.find(x=>x.j===0&&x.min>=1)||L[0]).min;}}
     else if(boxMoving()){const cur=boxAt(M,S.note,S.pos),nn=(S.note+d+12)%12,t=cur&&boxesFor(M,nn).find(x=>x.j===cur.j&&x.min===cur.min+d);
-      if(t){S.note=nn;S.pos=t.min;noteRow();if(NFREADY)NF.carry=true;}}
+      if(t){litClear();S.kn=null;S.note=nn;S.pos=t.min;noteRow();if(NFREADY)NF.carry=true;}}
     else{const L=boxesFor(M,S.note).map(x=>x.min);if(S.pos<0)S.pos=d>0?L[0]:L[L.length-1];
       else{const n=d>0?L.find(x=>x>S.pos):L.filter(x=>x<S.pos).pop();if(n!==undefined)S.pos=n;}}}
   else if(b.dataset.move){S.move=!S.move;store("scalemove",S.move);if(S.move){if(S.pos<0)S.pos=boxFor(S.note);S.note=boxKey(S.pos);noteRow();}}
@@ -1092,17 +1242,23 @@ function noteRow(){
   nb.innerHTML="Next: "+g(P[nx])+(FL[nx]?" / "+g(FL[nx]):"");
   nb.onclick=()=>pickNote(nx);box.appendChild(nb);
 }
-document.addEventListener("click",e=>{const k=e.target.closest&&e.target.closest("#ckey .kc.tap");if(!k)return;const d0=chordDef(k.dataset.ch),ch=d0.q==="maj"?rootName(d0.r,"maj"):k.dataset.ch;
-  S.view="chord";store("view","chord");S.cmode="shape";store("cmode","shape");if(ch!==S.shape){S.shapePrev=S.shape;S.shape=ch;store("shape",ch);store("shapePrev",S.shapePrev);}
-  document.querySelectorAll("#view button").forEach(x=>x.classList.toggle("on",x.dataset.v==="chord"));fit();});
+/* a chord of my key: a tap lights its three notes inside my scale, a second tap puts my scale back; Shape opens its shapes */
+document.addEventListener("click",e=>{const k=e.target.closest&&e.target.closest("#ckey .kc.tap");if(!k)return;const x=+k.dataset.x,K=kchOf(SCALES[S.scale].md);
+  LIT=LIT&&LIT.x===x?null:{x,pc:(S.note+K.ivs[x])%12,q:K.q[x],name:k.dataset.ch};if(LIT&&(S.scale==="maj"||S.scale==="min")){const h={maj:"major",min:"natmin"}[S.scale];S.scale=h;store("scale",h);}
+  fit();});
+document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("#litShape"))||!LIT)return;const d0=chordDef(LIT.name),nm=LIT.name;litClear();S.kn=null;
+  S.view="chord";store("view","chord");const ch=d0.q==="maj"?rootName(d0.r,"maj"):nm;S.cmode="shape";store("cmode","shape");if(ch!==S.shape){S.shapePrev=S.shape;S.shape=ch;store("shape",ch);store("shapePrev",S.shapePrev);}
+  viewOn();fit();});
+function viewOn(){document.querySelectorAll("#view button").forEach(x=>x.classList.toggle("on",x.dataset.v===S.view));}
 /* picking a note while my box moves takes the box to that note on the 6th string */
 function pickNote(n){
+  litClear();S.kn=null;
   if(boxMoving()&&isPent()){const M=curMidi(),cur=boxAt(M,S.note,S.pos),L=cur?boxesFor(M,n).filter(x=>x.j===cur.j):[];
     if(L.length){S.pos=L.reduce((b,x)=>Math.abs(x.min-cur.min)<Math.abs(b.min-cur.min)?x:b,L[0]).min;store("pos",S.pos);if(NFREADY)NF.carry=true;}S.note=n;}
   else{S.note=n;if(boxMoving()){S.pos=boxFor(n);store("pos",S.pos);if(NFREADY)NF.carry=true;}}
   noteRow();draw();}
 function seg(id,key){document.querySelectorAll(id+" button").forEach(b=>b.onclick=()=>{
-  S[key]=b.dataset[key==="inst"?"i":"v"];if(key==="view")store("view",S.view);document.querySelectorAll(id+" button").forEach(x=>x.classList.toggle("on",x===b));
+  S[key]=b.dataset[key==="inst"?"i":"v"];if(key==="view"){litClear();store("view",S.view);}document.querySelectorAll(id+" button").forEach(x=>x.classList.toggle("on",x===b));
   if(key==="inst"){$("#tname").textContent=INST[S.inst].name;$("#tnotes").textContent=INST[S.inst].notes;}
   fit();});}
 
@@ -1130,42 +1286,45 @@ function setWhere(w){WHERE=w;store("where",w);$("#wname").textContent=PLACE_NAME
   document.querySelectorAll(".room[data-r]").forEach(b=>b.classList.toggle("gone",!PLACES[w].includes(b.dataset.r)));
   if(!PLACES[w].includes("time")&&typeof T!=="undefined"&&T.run&&typeof stopT==="function")stopT();
   showRoom(PLACES[w].includes(ROOM)?ROOM:PLACES[w][0]);}
-function showRoom(r){if(!PLACES[WHERE].includes(r))r=PLACES[WHERE][0];if(r!=="neck")NECKDRILL=null;if(r!=="time"&&typeof DRILLCTX!=="undefined"&&DRILLCTX){DRILLCTX=null;topLbl();}if(r!=="neck"&&S.drillTun){S.drillTun=false;applySong();}if(r!=="neck")MINN=false;if(r!=="neck"&&NFREADY&&FOL.owner==="neck"&&T.run)stopT();ROOM=r;store("room",r);
+function showRoom(r){if(!PLACES[WHERE].includes(r))r=PLACES[WHERE][0];if(typeof rollDay==="function")rollDay();if(r!==ROOM&&typeof T!=="undefined"){if(typeof RS!=="undefined"&&RS==="rec")recTap();if(T.run)stopT();}if(r!=="neck"){NECKDRILL=null;if($("#setPanel"))setUp(false);}if(r!=="neck"&&S.drillTun){S.drillTun=false;applySong();}if(r!=="neck")MINN=false;if(r!=="neck"&&NFREADY&&FOL.owner==="neck"&&T.run)stopT();ROOM=r;store("room",r);
   document.querySelectorAll(".room[data-r]").forEach(b=>b.classList.toggle("on",b.dataset.r===r));
   $("#todayRoom").hidden=r!=="today";$("#neckRoom").hidden=r!=="neck";$("#timeRoom").hidden=r!=="time";$("#playRoom").hidden=r!=="play";
   $("#logRoom").hidden=r!=="log";if(r==="log")renderLog();if(r==="today")renderToday();
-  if(r==="play"&&typeof SONG!=="undefined"&&SONG&&typeof TD!=="undefined"){const o=load("tdSeen",{}),on=o.day===TD?o.on:[];if(!on.includes("play")){on.push("play");store("tdSeen",{day:TD,on});}}
+  if(r!=="play")HARD=false;if(r==="play"&&typeof renderPlay==="function"&&typeof SONG!=="undefined")renderPlay();
   $("#mini").style.visibility=(r==="time"||r==="today"||!PLACES[WHERE].includes("time"))?"hidden":"visible";
   document.querySelectorAll(".neckonly").forEach(x=>x.classList.toggle("hide",r!=="neck"));
-  fit();syncTempo();}
+  if($("#didBtn"))didShow();fit();syncTempo();if(r==="play"&&typeof pRow==="function")pRow();}
+var HARD=false;
 document.querySelectorAll(".room[data-r]").forEach(b=>b.onclick=()=>showRoom(b.dataset.r));
 
 /* ---------- time room: metronome ---------- */
 const T={sound:load("sound","beep"),bpm:load("bpm",80),beats:load("beats",4),count:load("count",1),click:load("click","all"),gap:load("gap",0),
   run:false,next:0,beat:0,bar:0,timer:null,q:[],taps:[]};
-const TODAY=new Date().toDateString();
 function clampBpm(v){return Math.max(30,Math.min(260,Math.round(v)));}
-function setBpm(v,quiet){T.bpm=clampBpm(v);store("bpm",T.bpm);$("#bpm").textContent=T.bpm;$("#mbpmn").textContent=T.bpm;
+function setBpm(v,quiet){T.bpm=clampBpm(v);if(!STEPPING)store("bpm",T.bpm);$("#bpm").textContent=T.bpm;$("#mbpmn").textContent=T.bpm;
   if($("#bfcBpm"))$("#bfcBpm").textContent=T.bpm+" bpm";if($("#nfBpm"))$("#nfBpm").textContent=T.bpm+" bpm";
   if(!quiet&&TKEY){const m=load("bpms",{});m[TKEY]=T.bpm;store("bpms",m);}
-  if(!STEPPING){EASY=false;ANCH=T.bpm;}if(typeof renderSteps==="function")renderSteps();if(typeof topLbl==="function"&&typeof DRILLCTX!=="undefined")topLbl();}
+  if(!STEPPING){EASY=false;ANCH=T.bpm;}["#dBpm","#pBpm"].forEach(id=>{if($(id))$(id).textContent=T.bpm+" bpm";});if(typeof renderSteps==="function")renderSteps();if(typeof topLbl==="function"&&typeof LOGGED!=="undefined")topLbl();}
 /* ---------- 12-19-26: my three steps. Three clean at my tempo, one easy run 10 slower, then +5. Clean or messy stays in my head ---------- */
 var ANCH=null,EASY=false,STEPPING=false;
 function stepsHTML(a){return '<button data-st="0"><b>'+a+'</b><span>three clean</span></button><button data-st="1"><b>'+Math.max(30,a-10)+'</b><span>one easy run</span></button><button data-st="2"><b>'+(a+5)+'</b><span>next</span></button>';}
-function renderSteps(){const box=$("#tSteps");if(!box)return;const a=ANCH||T.bpm;box.innerHTML=stepsHTML(a);const on=EASY?1:T.bpm===a?0:-1;
-  box.querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("on",i===on);b.onclick=()=>stepTo(i);});}
+function renderSteps(){const a=ANCH||T.bpm,on=EASY?1:T.bpm===a?0:-1;["#tSteps","#dSteps3","#pSteps"].forEach(id=>{const box=$(id);if(!box)return;box.innerHTML=stepsHTML(a);
+  box.querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("on",i===on);b.onclick=()=>stepTo(i);});});}
 function stepTo(i){const a=ANCH||T.bpm;if(i===1){STEPPING=true;EASY=true;setBpm(a-10,true);STEPPING=false;}else setBpm(i===2?a+5:a);renderSteps();}
 /* 12-16-26: each thing I practise keeps its own tempo: my warm-up, each kind of neck drill, Time, each song */
-var TKEY=null,NECKDRILL=null;
+var TKEY=null,NECKDRILL=null,DOPEN=null;
+function hardKey(){return "hard:"+(typeof SONG!=="undefined"&&SONG?SONG.title:"my line");}
 function tKey(){if($("#bfcSheet")&&!$("#bfcSheet").hidden)return "bfc";
-  if(ROOM==="neck")return NECKDRILL&&S.view==="scale"&&S.scale==="min"&&S.note===9?"drill:"+NECKDRILL:neckKey();
-  if(ROOM==="time")return typeof DRILLCTX!=="undefined"&&DRILLCTX?"drill:"+DRILLCTX:"time";
-  if(ROOM==="play")return typeof SONG!=="undefined"&&SONG?"song:"+SONG.title:"play";
+  if(DOPEN)return "drill:"+DOPEN;
+  if(ROOM==="neck")return NECKDRILL?"drill:"+NECKDRILL:neckKey();
+  if(ROOM==="time")return "time";
+  if(ROOM==="play")return HARD?hardKey():typeof SONG!=="undefined"&&SONG?"song:"+SONG.title:"play";
   return TKEY;}
 function neckKey(){return "neck:"+(typeof shapeOn==="function"&&shapeOn()?"shape":S.view==="scale"?"scale:"+S.scale:S.view==="power"?"power:"+S.pw:S.view);}
 function bpmOf(k){const m=load("bpms",{});return m[k]||null;}
-function syncTempo(){if(typeof T==="undefined"||T.run)return;const k=tKey();if(!k||k===TKEY)return;TKEY=k;const b=bpmOf(k);if(b)setBpm(b,true);}
+function syncTempo(){if(typeof T==="undefined"||T.run)return;const k=tKey();if(!k||k===TKEY)return;TKEY=k;setBpm(bpmOf(k)||(typeof lastTop==="function"&&typeof TD!=="undefined"&&lastTop(k))||(/^(drill|hard):/.test(k)?60:80),true);}
 function beatBox(){const m=$("#mdots");m.innerHTML="";m.classList.toggle("eight",T.beats>4);$("#beats").classList.toggle("eight",T.beats>4);for(let i=0;i<T.beats;i++){const d=document.createElement("span");d.className="mdot"+(i===0?" one":"");m.appendChild(d);}
+  if(typeof miniBeats==="function")miniBeats();
   const b=$("#beats");b.innerHTML="";for(let i=0;i<T.beats;i++){const d=document.createElement("div");d.className="beat"+(i===0?" one":"");d.textContent=i+1;b.appendChild(d);}}
 /* 12-16-26 test e: my click's sound, one choice on Time for everywhere it plays: Beep, Wood, Rim, Shaker; the timing never moves */
 var NOISE=null;
@@ -1198,14 +1357,22 @@ function schedule(){
     T.q.push({t:T.next,beat:T.beat,bar:T.bar,k});
     T.next+=spb;T.beat++;if(T.beat>=T.beats){T.beat=0;T.bar++;}
   }}
-var WL=null;
+/* 12-26-26: my screen stays awake while I practise: with my click, and for 20 minutes after my last tap; then my iPad sleeps as usual */
+var WL=null,WAKET=0;
+function awake(){WAKET=Date.now();if(WL||document.hidden)return;try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>{WL=w;w.addEventListener("release",()=>{if(WL===w)WL=null;});}).catch(()=>{});}catch(e){}}
+document.addEventListener("pointerdown",awake,{passive:true});
+setInterval(()=>{if(T.run)WAKET=Date.now();else if(WL&&Date.now()-WAKET>12e5){try{WL.release();}catch(e){}WL=null;}},30000);
+function goLbl(on){["#pGo","#dGo"].forEach(id=>{const b=$(id);if(b){b.textContent=on?"Stop":"Start";b.classList.toggle("run",on);}});}
+function miniBeats(){["#pBeats","#dBeats"].forEach(id=>{const c=$(id);if(!c)return;c.innerHTML="";for(let i=0;i<T.beats;i++){const d=document.createElement("span");d.className="bbeat"+(i===0?" one":"");d.textContent=i+1;c.appendChild(d);}});}
+/* the same click on a drill page and on Play: it starts and stops where I am */
+function plainGo(){T.flat=false;if(T.run)stopT();else{T.beats=TB.beats;miniBeats();startT();}}
 function startT(lead){wake();if(!AC)return;T.run=true;if(ROOM==="time"&&typeof BLK!=="undefined"&&!BLK.t0){BLK.t0=Date.now();BLK.said=0;blkTick();toast("My block: a minute of egg shaker with my click.");}
   T.beat=0;T.bar=(T.count||lead)?-1:0;T.next=AC.currentTime+0.08;T.q=[];
   schedule();T.timer=setInterval(schedule,25);
-  try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>WL=w).catch(()=>{});}catch(e){}
+  awake();goLbl(true);
   $("#go").textContent="Stop";$("#go").classList.add("run");$("#mgo").textContent="■";$("#mgo").classList.add("run");requestAnimationFrame(paint);}
 function stopT(){T.run=false;clearInterval(T.timer);T.q=[];
-  try{WL&&WL.release();}catch(e){}WL=null;
+  goLbl(false);
   $("#go").textContent="Start";$("#go").classList.remove("run");$("#mgo").textContent="▶";$("#mgo").classList.remove("run");
   document.querySelectorAll(".mdot").forEach((d,i)=>d.className="mdot"+(i===0?" one":""));
   document.querySelectorAll(".beat").forEach((d,i)=>{d.className="beat"+(i===0?" one":"");d.textContent=i+1;});
@@ -1296,31 +1463,39 @@ function blkTick(){const c=$("#bClock");if(!c)return;const e=BLK.t0?Math.floor((
   document.querySelectorAll(".bpart").forEach((b,i)=>{b.classList.toggle("on",i===p);b.classList.toggle("done",p>i);});
   if(BLK.t0){if(p>=1&&BLK.said<1){BLK.said=1;toast("Click: my one thing, three clean, easy run, +5.");}
     if(p>=2&&BLK.said<2){BLK.said=2;toast("Earn it with the click, feel it with Wheelhouse: I stop my click, same thing at "+(ANCH||T.bpm)+" bpm.");}
-    if(p>=3&&BLK.said<3){BLK.said=3;toast("Block done: Top clean, then Made great in my Log.");}}}
+    if(p>=3&&BLK.said<3){BLK.said=3;toast("Block done. ✓ Clean, then Made great in my Log.");}}}
 setInterval(blkTick,1000);blkTick();
 $("#tBlock").onclick=()=>{BLK.t0=null;BLK.said=0;blkTick();toast("My block starts again with Start.");};
 
 
 /* ---------- 12-18-26: Top clean. One tap at the end of a drill logs my top clean bpm for that drill; its trend is my one number ---------- */
 const NECKNM={one:"One note",chord:"Chord, all over",all:"All notes",shape:"Chord shapes","power:2":"Power 2","power:3":"Power 3","power:3rds":"3rds","power:6ths":"6ths"};
-function topName(k){if(k==="bfc")return "W1 Breakfast";if(k==="time")return "Time";if(k==="play")return "My song";
+function topName(k){if(k==="bfc")return "W1 Breakfast";if(k==="time")return "Time";if(k==="play")return "My song";if(k.startsWith("hard:"))return "Hard bit · "+k.slice(5);
   if(k.startsWith("drill:")){const d=k.slice(6);return d+" "+(DRILLS[d]?DRILLS[d].name:"");}
   if(k.startsWith("song:"))return k.slice(5);
   if(k.startsWith("neck:scale:")){const s=SCALES[k.slice(11)];return s?s.btn:"Scale";}
   if(k.startsWith("neck:"))return NECKNM[k.slice(5)]||k.slice(5);return k;}
-function logTop(btn){const k=tKey()||"time",b=T.bpm,D=days(),top=Object.assign({},(D[TD]||{}).top||{});top[k]=Math.max(top[k]||0,b);touchDay({top});
-  toast("Top clean: "+b+" bpm · "+topName(k)+". In my log.");
-  if(btn){btn.classList.add("done");btn.textContent="Saved · "+b+" bpm";clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove("done");topLbl();},2400);}}
-function topLbl(){["#topT","#nfTop","#bfcTop"].forEach(id=>{const t=$(id);if(t&&!t.classList.contains("done"))t.textContent="✓ Clean at "+T.bpm;});}
+/* 12-26-26: a tap logs it; the same button takes it back for six seconds. An easy run stays out of my log */
+var LOGGED=null;
+function logTop(btn){rollDay();if(btn&&btn.classList.contains("done")&&LOGGED){const D=days(),d=D[LOGGED.day]||{},t=Object.assign({},d.top||{});if(LOGGED.was===undefined)delete t[LOGGED.k];else t[LOGGED.k]=LOGGED.was;
+    if(Object.keys(t).length)d.top=t;else delete d.top;if(!Object.keys(d).length)delete D[LOGGED.day];store("days",D);LOGGED=null;btn.classList.remove("done");clearTimeout(btn._t);topLbl();toast("Taken back out of my log.");return;}
+  if(EASY){toast("An easy run stays out of my log.");return;}
+  const k=tKey()||"time",b=T.bpm,D=days(),top=Object.assign({},(D[TD]||{}).top||{}),was=top[k];top[k]=Math.max(top[k]||0,b);
+  touchDay(Object.assign({top},/^(song|hard):/.test(k)?songF():{}));LOGGED={day:TD,k,was};
+  toast("Clean at "+b+" · "+topName(k)+". In my log.");
+  if(btn){btn.classList.add("done");btn.textContent="Saved "+b+" · undo";clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.classList.remove("done");LOGGED=null;topLbl();},6000);}}
+function songF(){return SONG?{song:SONG.title,artist:SONG.artist||""}:{};}
+function topLbl(){["#topT","#nfTop","#bfcTop","#dTop","#pTop"].forEach(id=>{const t=$(id);if(!t)return;if(t.classList.contains("done"))return;t.textContent=EASY?"Easy run":"✓ Clean at "+T.bpm;t.classList.toggle("easy",EASY);});}
 /* every drill's top clean bpm, newest drill first: today's number, then the last five */
 function topTrend(){const D=days(),by={};Object.keys(D).sort().forEach(d=>{const t=D[d].top;if(t)Object.keys(t).forEach(k=>{(by[k]=by[k]||[]).push([d,t[k]]);});});
   return Object.keys(by).map(k=>({k,list:by[k]})).sort((a,b)=>a.list[a.list.length-1][0]<b.list[b.list.length-1][0]?1:-1);}
-function renderTop(){const L=topTrend().slice(0,4),box=$("#lTop");
-  if(!L.length){box.innerHTML='<div class="none">One tap on Top clean at the end of a drill, and its number shows here.</div>';return;}
-  box.innerHTML=L.map(x=>{const v=x.list.map(p=>p[1]),last=x.list[x.list.length-1],first=x.list[0];
+function topCard(x){const v=x.list.map(p=>p[1]),last=x.list[x.list.length-1],first=x.list[0];
     return '<div class="tp"><div class="h"><b>'+esc(topName(x.k))+'</b><span class="n">'+last[1]+' <small>bpm</small></span></div><div class="tr">'+
-      (v.length>1?first[1]+" → "+last[1]+" since "+first[0].slice(5).replace("-","/").replace(/^0/,""):"my first one, "+mdy(last[0]))+'</div></div>';}).join("");}
-var DRILLCTX=null;
+      (v.length>1?first[1]+" → "+last[1]+" since "+mdy(first[0]):"my first one, "+mdy(last[0]))+'</div></div>';}
+function renderTop(){const A=topTrend(),n=innerWidth<1300?3:4,L=A.slice(0,n),box=$("#lTop"),al=$("#lAll");al.hidden=A.length<=n;al.textContent="All "+A.length+" ›";
+  if(!L.length){box.innerHTML='<div class="none">One tap on ✓ Clean at the end of a drill, and its number shows here.</div>';return;}
+  box.innerHTML=L.map(topCard).join("");}
+$("#lAll").onclick=()=>{$("#topList").innerHTML=topTrend().map(topCard).join("");$("#topSheet").hidden=false;};$("#tsClose").onclick=()=>{$("#topSheet").hidden=true;};
 $("#topT").onclick=()=>logTop($("#topT"));
 $("#bfcTop").onclick=()=>logTop($("#bfcTop"));
 $("#nfTop").onclick=()=>logTop($("#nfTop"));
@@ -1340,15 +1515,20 @@ const TUN={
   opena:{name:"Open A",notes:"E A E A C♯ E",midi:[40,45,52,57,61,64]}
 };
 const STYLES={
-  bg:{drills:["F5"],pages:[["Bluegrass exercises","Bluegrass Exercises - Jake Workman"],["Major sequences in 4s","Major Sequences in 4s"],["6th and 5th string root chords","6th and 5th String Root Chords"]],name:"Bluegrass and flatpicking",cue:"Down on the beat, up in between. The pick stays small.",tun:["std","dropd","ddropd","opena"],
-      sheets:[["B1","My bluegrass sheet, from my binder"]]},
-  folk:{name:"Folk, fingerstyle and Celtic",cue:"My thumb keeps the bass. My fingers sing on top.",tun:["std","dropd","ddropd","dadgad","opend","opendm","openc"],
-      sheets:[["F1","My fingerstyle sheet, from my binder"]],drills:["F2","F3","F4","F5"]},
-  rock:{name:"Folk rock and acoustic rhythm",cue:"My strumming hand never stops. It just misses the strings.",tun:["std","openg","dropd","ddropd","rain","opene"],sheets:[],drills:["R1","G1"]},
-  blues:{drills:["G1"],pages:[["Pentatonic sequences in 3s","Pentatonic Sequences in 3s"]],name:"Blues and lead",cue:"I hear the note before I bend to it.",tun:["std","opene","openg","opend"],sheets:[]},
-  jazz:{pages:[["Fretboard Essentials 1","Fretboard Essentials Book 1"],["Fretboard Essentials 3","Fretboard Essentials Book 3"],["Long arpeggio studies","Long Arpeggio Studies"],["3-note jazz voicings","3-Note Jazz Voicings"],["Jazz and blues chords","Jazz and Blues Chords"]],name:"Jazz and chords",cue:"Hear the colour: root, 3rd, 5th, 7th.",tun:["std"],sheets:[]}
+  bg:{drills:["B1","B2","F5"],pages:[["Bluegrass exercises","Bluegrass Exercises - Jake Workman"],["Major sequences in 4s","Major Sequences in 4s"],["6th and 5th string root chords","6th and 5th String Root Chords"]],name:"Bluegrass and flatpicking",cue:"Down on the beat, up in between. The pick stays small.",tun:["std","dropd","ddropd","opena"]},
+  folk:{name:"Folk, fingerstyle and Celtic",cue:"My thumb keeps the bass. My fingers sing on top.",tun:["std","dropd","ddropd","dadgad","opend","opendm","openc"],drills:["F2","F3","F4","F5"]},
+  rock:{name:"Folk rock and acoustic rhythm",cue:"My strumming hand never stops. It just misses the strings.",tun:["std","openg","dropd","ddropd","rain","opene"],drills:["R1","G1"]},
+  blues:{drills:["G1"],pages:[["Pentatonic sequences in 3s","Pentatonic Sequences in 3s"]],name:"Blues and lead",cue:"I hear the note before I bend to it.",tun:["std","opene","openg","opend"]},
+  jazz:{pages:[["Fretboard Essentials 1","Fretboard Essentials Book 1"],["Fretboard Essentials 3","Fretboard Essentials Book 3"],["Long arpeggio studies","Long Arpeggio Studies"],["3-note jazz voicings","3-Note Jazz Voicings"],["Jazz and blues chords","Jazz and Blues Chords"]],name:"Jazz and chords",cue:"Hear the colour: root, 3rd, 5th, 7th.",tun:["std"]}
 };
 const DRILLS={
+  /* 12-26-26: my picking hand, from my two bluegrass sheets (Right Hand Exercise Packet; Bluegrass Rhythm and G Runs) */
+  B1:{fs:"Right Hand Exercise Packet - Jake Workman",name:"My picking hand, string to string",cue:"Small pick, same swing.",dose:"60 bpm to start · my three steps",
+    steps:["Open strings, down-up all the way: two strings, back and forth (1 and 2 on my page).","Two notes on each string, then three (3 to 6).","Three strings, one note each: crosspicking, down-up, forward then backward (9 and 10).","All six strings, low to high and back (15 and 16)."],
+    feel:"My wrist stays in close to the top, loose; the pick swings small and even.",fb:"Downs and ups sound the same; crossing a string makes no bump."},
+  B2:{fs:"Bluegrass Rhythm and G Runs - Jake Workman",name:"Bass, strum, G run",cue:"Bass rings, strum snaps.",dose:"60 bpm to start · my three steps",
+    steps:["G chord: bass on 1 and 3, strum on 2 and 4, all downstrokes.","Beats 3 and 4 go down-up.","Beats 2, 3 and 4 go down-up; the bass on 1 stays a down.","Three bars of rhythm, then a G run from my page; I land on the open G.","The waltz: bass, strum, strum."],
+    feel:"My wrist lifts off the top and loosens; my forearm carries the strum.",fb:"The bass note rings clear, the strum snaps on 2 and 4, and the run is as loud as the rhythm."},
   F2:{fs:"My Drills - Dwight Clarke",bm:"F2 Thumb stays steady",name:"Thumb stays steady",cue:"My thumb never stops.",dose:"60 bpm to start · my three steps",
     steps:["Am chord, my thumb alternating the bass, my palm lightly muting it.","Add the chord with my fingers on beat 1.","Then on 1 and the “and” of 3.","Change chords; my thumb finds each chord’s bass string.","A steady eighth-note thumb on one bass note, a pentatonic melody on top: quarter notes, then eighths, then swung eighths, then triplets."],
     feel:"My thumb runs on autopilot; my fingers ride on top.",fb:"The bass never stumbles when the melody moves."},
@@ -1380,7 +1560,7 @@ var SONG=load("song",null),RECENT=load("recent",[]);
 function applySong(){
   const t=TUN[(SONG&&SONG.tun&&TUN[SONG.tun]?SONG.tun:"std")];INST.guitar={name:t.name,notes:t.notes,midi:t.midi};
   S.capo=SONG&&SONG.capo||0;
-  if(SONG){S.note=SONG.key;S.inst=SONG.inst||"guitar";document.querySelectorAll("#inst button").forEach(b=>b.classList.toggle("on",b.dataset.i===S.inst));noteRow();}
+  if(SONG){if(!TUN[SONG.tun])SONG.tun="std";if(!STYLES[SONG.style])SONG.style="folk";S.note=SONG.key>=0&&SONG.key<12?SONG.key:0;S.inst=SONG.inst||"guitar";document.querySelectorAll("#inst button").forEach(b=>b.classList.toggle("on",b.dataset.i===S.inst));noteRow();}
   if(S.inst==="uke"){$("#tname").textContent=INST.uke.name;$("#tnotes").textContent=INST.uke.notes;}
   if(S.inst==="guitar"){$("#tname").textContent=t.name;$("#tnotes").textContent=t.notes;}
 }
@@ -1388,32 +1568,53 @@ function applySong(){
 function fsHref(x){let u="forscore://open?score="+encodeURIComponent(x.fs);const a=(x.at||"").trim();
   if(/^\d+$/.test(a))u+="&page="+a;else if(a)u+="&bookmark="+encodeURIComponent(a);return u;}
 function songsterrUrl(){return SONG.url||("https://www.songsterr.com/?pattern="+encodeURIComponent((SONG.title+" "+(SONG.artist||"")).trim()));}
+/* 12-26-26: Play. From memory first, then my page; my click sits under my song, for the whole song or my hard bit */
+const PW={p1:["P1","Listen, sing it, play it","Hear it, then play it.","15 min or more · a phrase at a time, then the whole song","Soft under the record, then come up. Drums, not me.","On the beat, not ahead. Drift: stop, listen again."],
+  p2:["P2","My hard bit","Find it, slow it, bring it back.","5 min · my three steps, then back into the phrase","Slow enough that my hands stay soft.","Three clean in a row, and it still holds inside the phrase."]};
+function playWords(){const W=HARD?PW.p2:PW.p1,w=$("#pWords");w.innerHTML='<div class="ex"><span class="num">'+W[0]+'</span><span class="name">'+W[1]+'</span><span class="dose">'+W[3]+'</span></div><div class="cue">'+W[2]+'</div><div><div class="lbl">Feel</div><div class="txt">'+W[4]+'</div></div><div><div class="lbl">Feedback</div><div class="txt">'+W[5]+'</div></div>';if(typeof wtog==="function"&&typeof WOPEN!=="undefined")wtog();}
+/* my hard bit is my last Next time line; "the B part at 70" sets its click to 70 */
+function hardLine(){const l=lastLine();return l?l.line:"";}
+function hardBpm(t){const m=/\bat\s+(\d{2,3})\b/i.exec(t)||/\b(\d{2,3})\s*bpm\b/i.exec(t);const v=m?+m[1]:0;return v>=30&&v<=260?v:0;}
+function hardSet(){const t=hardLine(),k=hardKey();if(!t||load("hardLine","")===k+"|"+t)return;store("hardLine",k+"|"+t);const m=load("bpms",{});m[k]=hardBpm(t)||m[k]||60;store("bpms",m);if(TKEY===k)TKEY=null;}
+function setHard(on){if(T.run)stopT();HARD=on;if(on)hardSet();pRow();playWords();TKEY=null;syncTempo();fit();didShow();}
+function pRow(){const r=$("#pRow");if(!r)return;const home=PLACES[WHERE].includes("time");r.hidden=!home||(!SONG&&!hardLine());if(r.hidden){r.innerHTML="";return;}
+  r.innerHTML='<div class="prtop"><span class="seg" id="pWhich"><button data-h="0"'+(HARD?'':' class="on"')+'>Whole song</button><button data-h="1"'+(HARD?' class="on"':'')+'>My hard bit</button></span>'+(HARD?'<span class="hline">'+(esc(hardLine())||"The spot that trips me")+'</span>':'')+'</div>'+
+    '<div class="bfcrow crow"><span class="bbeats" id="pBeats"></span><button id="pSlow">−5</button><span class="pos" id="pBpm">'+T.bpm+' bpm</span><button id="pFast">+5</button>'+(HARD?'<span class="tsteps slim" id="pSteps"></span>':'')+'<span class="spacer"></span><button id="pTop" class="topb">✓ Clean at '+T.bpm+'</button><button id="pGo" class="bgo">Start</button></div>';
+  r.querySelectorAll("#pWhich button").forEach(b=>b.onclick=()=>setHard(b.dataset.h==="1"));$("#pSlow").onclick=()=>setBpm(T.bpm-5);$("#pFast").onclick=()=>setBpm(T.bpm+5);$("#pTop").onclick=()=>logTop($("#pTop"));
+  $("#pGo").onclick=()=>{if(RS==="rec"){recTap();return;}if(!T.run&&SONG)touchDay(songF());plainGo();};miniBeats();renderSteps();topLbl();goLbl(T.run);}
 function renderPlay(){
   const c=$("#songcard");
   if(!SONG){c.innerHTML='<div class="songrow"><div class="sl"><div class="nosong">What am I playing?</div></div><div class="sbtns"><button class="bigbtn" id="chg">Choose my song</button></div></div>';}
-  else{const st=STYLES[SONG.style];
-    c.innerHTML='<div class="songrow"><div class="sl"><div class="stitle"></div><div class="sartist"></div><div class="smeta">'+
+  else{const mem=(days()[TD]||{}).mem===SONG.title;
+    c.innerHTML='<div class="songrow"><div class="phead"><div class="sl"><div class="stitle"></div><div class="sartist"></div></div><button class="sbtn" id="chg">Change song</button></div><div class="smeta">'+
       '<span class="pchip"><b>KEY</b>'+gl(keyName(SONG.key,SONG.mode))+'</span>'+
       (SONG.capo?'<span class="pchip"><b>CAPO</b>'+SONG.capo+' · '+gl(keyName((SONG.key-SONG.capo+12)%12,SONG.mode))+' shapes</span>':'')+
-      '<span class="pchip"><b>TUNING</b>'+(SONG.inst==="uke"?"Tenor uke":TUN[SONG.tun].name)+'</span></div>'+
-      ((SONG.gtr||SONG.pre)?'<div class="srig"><b>MY RIG</b></div>':'')+'</div>'+
-      '<div class="sbtns"><a class="bigbtn" id="bSong">Songsterr</a><a class="bigbtn" id="bFs">forScore</a><button class="bigbtn recbtn">● Record</button><button class="bigbtn ghost" id="chg">Change song</button></div></div>';
+      '<span class="pchip"><b>TUNING</b>'+(SONG.inst==="uke"?"Tenor uke":TUN[SONG.tun].name)+'</span>'+
+      ([SONG.gtr,SONG.pre].some(Boolean)?'<span class="pchip rig"><b>MY RIG</b></span>':'')+'</div>'+
+      '<div class="sbtns four"><button class="bigbtn mem'+(mem?" done":"")+'" id="bMem">'+(mem?"✓ From memory":"From memory first")+'</button><a class="bigbtn" id="bFs">forScore</a><button class="bigbtn recbtn">● Record</button><a class="bigbtn ghost" id="bSong">Songsterr</a></div></div>';
     c.querySelector(".stitle").textContent=SONG.title;c.querySelector(".sartist").textContent=SONG.artist||"";
-    const rg=c.querySelector(".srig");if(rg)rg.appendChild(document.createTextNode([SONG.gtr,SONG.inst==="uke"?"Tenor uke":TUN[SONG.tun].name+(SONG.capo?" · Capo "+SONG.capo:""),SONG.pre].filter(Boolean).join(" · ")));
-    c.querySelector(".sbtns").classList.add("four");recLbl();
-    $("#bSong").href=songsterrUrl();if(!SONG.url){$("#bSong").textContent="Find in Songsterr";$("#bSong").classList.add("ghost");}else if(!/songsterr\.com/i.test(SONG.url))$("#bSong").textContent="Listen";
-    const fs=$("#bFs");if(SONG.fs){fs.href=fsHref(SONG);if(SONG.at){const sm=document.createElement("small");sm.textContent=/^\d+$/.test(SONG.at)?"p "+SONG.at:SONG.at;fs.appendChild(sm);}}else fs.classList.add("off");}
+    const rg=c.querySelector(".rig");if(rg)rg.appendChild(document.createTextNode([SONG.gtr,SONG.pre].filter(Boolean).join(" · ")));
+    recLbl();
+    $("#bMem").onclick=()=>{const was=(days()[TD]||{}).mem===SONG.title;touchDay(Object.assign({mem:was?"":SONG.title},songF()));renderPlay();toast(was?"Taken back.":"Played from memory. Now I open my page and check.");};
+    $("#bSong").href=songsterrUrl();if(!SONG.url)$("#bSong").textContent="Find in Songsterr";else if(!/songsterr\.com/i.test(SONG.url))$("#bSong").textContent="Listen";
+    const fs=$("#bFs");if(SONG.fs){fs.href=fsHref(SONG);if(SONG.at){const sm=document.createElement("small");sm.textContent=/^\d+$/.test(SONG.at)?"p "+SONG.at:SONG.at;fs.appendChild(sm);}}else fs.classList.add("off");
+    /* opening my page or the recording logs my song for today; choosing a song doesn't */
+    [fs,$("#bSong"),c.querySelector(".recbtn")].forEach(x=>x.addEventListener("click",()=>touchDay(songF())));}
   $("#chg").onclick=openSheet;
-  // style panel
-  const sb=$("#stylebox");
-  if(!SONG){sb.innerHTML='<div class="txt">My song picks my style and its drills.</div>';}
+  const sb=$("#stylebox"),all='<button class="linkbtn" id="allBtn">All my drills ›</button>';
+  if(!SONG){sb.innerHTML='<div class="blbl dlbl lblrow"><span>My song picks my style and its drills.</span>'+all+'</div>';}
   else{const st=STYLES[SONG.style];
-    let h='<div><div class="stname">'+st.name+'</div><div class="stcue">'+st.cue+'</div></div>';
-    if(st.drills){h+='<div class="blbl dlbl">Drills</div><div class="drillbtns">'+st.drills.map(k=>'<button class="drillbtn" data-d="'+k+'"><span class="num">'+k+'</span>'+DRILLS[k].name+'</button>').join("")+'</div>';}
-    if(st.pages){h+='<div class="blbl dlbl">My teachers\' pages · forScore</div><div class="drillbtns">'+st.pages.map(([lbl,fs])=>'<a class="drillbtn pagebtn" href="forscore://open?score='+encodeURIComponent(fs)+'">'+lbl+'</a>').join("")+'</div>';}
-    sb.innerHTML=h;
-    sb.querySelectorAll(".drillbtn[data-d]").forEach(b=>b.onclick=()=>openDrill(b.dataset.d));}
-}
+    let h='<div class="sthead"><div><span class="stname">'+st.name+'</span><span class="stcue">'+st.cue+'</span></div>'+all+'</div>';
+    if(st.drills)h+='<div class="drillbtns">'+st.drills.map(drillBtn).join("")+'</div>';
+    if(st.pages)h+='<div class="blbl dlbl">My teachers\' pages · forScore</div><div class="drillbtns pages">'+st.pages.map(pageBtn).join("")+'</div>';
+    sb.innerHTML=h;drillTaps(sb);}
+  $("#allBtn").onclick=openAll;pRow();playWords();}
+function drillBtn(k){return '<button class="drillbtn" data-d="'+k+'"><span class="num">'+k+'</span>'+DRILLS[k].name+'</button>';}
+function pageBtn([lbl,fs]){return '<a class="drillbtn pagebtn" href="forscore://open?score='+encodeURIComponent(fs)+'">'+lbl+'</a>';}
+function drillTaps(box){box.querySelectorAll(".drillbtn[data-d]").forEach(b=>b.onclick=()=>openDrill(b.dataset.d));}
+/* every drill and every page, by style, whatever my song is */
+function openAll(){const box=$("#allList");box.innerHTML=Object.keys(STYLES).map(k=>{const st=STYLES[k];return '<div class="astyle"><div class="stname">'+st.name+'</div><div class="abtns">'+(st.drills||[]).map(drillBtn).join("")+(st.pages||[]).map(pageBtn).join("")+'</div></div>';}).join("");drillTaps(box);$("#allSheet").hidden=false;$("#allSheet").scrollTop=0;}
+$("#aClose").onclick=()=>{$("#allSheet").hidden=true;};
 /* the song sheet */
 var F={};
 function chipSet(id,items,val,onPick){const box=$(id);box.innerHTML="";items.forEach(([v,label])=>{const b=document.createElement("button");b.innerHTML=label;b.dataset.v=v;if(String(v)===String(val))b.className="on";
@@ -1439,9 +1640,9 @@ function fillSheet(){
     b.textContent=x.title+(x.artist?" · "+x.artist:"")+(isCur?" · now · edit":"");
     b.onclick=isCur?()=>{F=Object.assign({inst:"guitar",capo:0},SONG);fillSheet();}:()=>{SONG=Object.assign({},x);finishSong();};r.appendChild(b);});
   $("#fNeed").hidden=true;findHref();$("#sNone").hidden=!SONG;$("#songSheet").hidden=false;}
-function finishSong(){store("song",SONG);{const o=load("tdSeen",{}),on=o.day===TD?o.on:[];if(!on.includes("play")){on.push("play");store("tdSeen",{day:TD,on});}}touchDay({song:SONG.title,artist:SONG.artist||""});
+function finishSong(){store("song",SONG);TKEY=null;
   RECENT=[SONG].concat(RECENT.filter(x=>x.title!==SONG.title)).slice(0,5);store("recent",RECENT);
-  $("#songSheet").hidden=true;applySong();renderPlay();fit();}
+  $("#songSheet").hidden=true;applySong();renderPlay();fit();syncTempo();pRow();}
 
 function findHref(){const q=($("#fTitle").value+" "+$("#fArtist").value).trim();$("#fFind").href="https://www.songsterr.com/?pattern="+encodeURIComponent(q);}
 ["#fTitle","#fArtist"].forEach(id=>$(id).addEventListener("input",()=>{findHref();if($("#fTitle").value.trim())$("#fNeed").hidden=true;}));
@@ -1458,18 +1659,53 @@ function openLib(){const box=$("#libList");box.innerHTML="";let last="";
       if(x.key!==undefined)F.key=x.key;F.tun=x.tun||"std";F.url="";F.at="";fillSheet();$("#libSheet").hidden=true;};
     box.appendChild(b);});
   $("#libSheet").hidden=false;}
-function openDrill(k){const d=DRILLS[k];{const a=$("#dFs");a.hidden=!d.fs;if(d.fs)a.href="forscore://open?score="+encodeURIComponent(d.fs)+(d.bm?"&bookmark="+encodeURIComponent(d.bm):"");$("#dNeck").hidden=!d.neck;}$("#dNum").textContent=k;$("#dName").textContent=d.name;$("#dDose").textContent=d.dose;$("#dCue").textContent=d.cue;
+/* 12-26-26: a drill page carries its own click, so I read it, start it and log it in one place; Back lands where I was */
+function openDrill(k){const d=DRILLS[k],home=PLACES[WHERE].includes("time");if(T.run)stopT();DOPEN=k;{const a=$("#dFs");a.hidden=!d.fs;if(d.fs)a.href="forscore://open?score="+encodeURIComponent(d.fs)+(d.bm?"&bookmark="+encodeURIComponent(d.bm):"");$("#dNeck").hidden=!d.neck||!home;}$("#dNum").textContent=k;$("#dName").textContent=d.name;$("#dDose").textContent=d.dose;$("#dCue").textContent=d.cue;
   $("#dKit").textContent=d.kit||"";$("#dKit").hidden=!d.kit;$("#dSteps").innerHTML=d.steps.map(x=>"<li>"+x+"</li>").join("");
-  {const a=bpmOf("drill:"+k)||60,box=$("#dSteps3");box.innerHTML=stepsHTML(a);box.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{$("#dClick").click();setBpm(a);stepTo(i);});}
-  $("#dFeel").textContent=d.feel;$("#dFb").textContent=d.fb;$("#drillSheet").hidden=false;$("#drillSheet").scrollTop=0;}
-$("#dClose").onclick=()=>{$("#drillSheet").hidden=true;};
-$("#dClick").onclick=()=>{$("#drillSheet").hidden=true;DRILLCTX=$("#dNum").textContent;showRoom("time");if(!bpmOf("drill:"+DRILLCTX))setBpm(60);topLbl();};
-/* F4 On my neck: Drop D, my D7 tones all over the neck; my song's tuning comes back when I leave Neck */
-$("#dNeck").onclick=()=>{const dk=$("#dNum").textContent;if(dk==="G1"){$("#drillSheet").hidden=true;S.view="scale";store("view","scale");S.scale="min";store("scale","min");S.note=9;S.pos=5;store("pos",5);S.move=false;
-    document.querySelectorAll("#view button").forEach(b=>b.classList.toggle("on",b.dataset.v==="scale"));noteRow();NECKDRILL="G1";showRoom("neck");TKEY=null;syncTempo();if(!bpmOf("drill:G1"))setBpm(60);
-    toast("G1: A minor pentatonic, my click at "+T.bpm+". Then Wheelhouse at the same bpm.");return;}
-  $("#drillSheet").hidden=true;const t=TUN.dropd;INST.guitar={name:t.name,notes:t.notes,midi:t.midi};S.capo=0;S.std=false;S.inst="guitar";S.note=2;S.view="chord";S.cmode="all";S.drillTun=true;
-  document.querySelectorAll("#view button").forEach(b=>b.classList.toggle("on",b.dataset.v==="chord"));noteRow();showRoom("neck");toast("Drop D for F4. My song's tuning comes back when I leave Neck.");};
+  $("#dFeel").textContent=d.feel;$("#dFb").textContent=d.fb;$("#dRow").style.display=home?"":"none";$("#dSteps3").style.display=home?"":"none";$("#drillSheet").hidden=false;$("#drillSheet").scrollTop=0;
+  const t=$("#dTop");t.classList.remove("done");miniBeats();TKEY=null;syncTempo();renderSteps();topLbl();goLbl(false);}
+function closeDrill(){if(T.run)stopT();$("#drillSheet").hidden=true;DOPEN=null;TKEY=null;syncTempo();topLbl();}
+$("#dClose").onclick=closeDrill;
+$("#dSlow").onclick=()=>setBpm(T.bpm-5);$("#dFast").onclick=()=>setBpm(T.bpm+5);$("#dTop").onclick=()=>logTop($("#dTop"));$("#dGo").onclick=plainGo;
+/* On my neck: F4 in Drop D, G1 in standard; my song's tuning comes back when I leave Neck, and ‹ takes me back to my drill */
+$("#dNeck").onclick=()=>{const dk=DOPEN,t=dk==="G1"?TUN.std:TUN.dropd;closeDrill();$("#allSheet").hidden=true;litClear();S.kn=null;
+  INST.guitar={name:t.name,notes:t.notes,midi:t.midi};S.capo=0;S.std=false;S.inst="guitar";S.drillTun=true;document.querySelectorAll("#inst button").forEach(b=>b.classList.toggle("on",b.dataset.i==="guitar"));
+  if(dk==="G1"){S.view="scale";S.scale="min";S.note=9;S.pos=5;S.move=false;}else{S.note=2;S.view="chord";S.cmode="all";}
+  viewOn();noteRow();showRoom("neck");NECKDRILL=dk;TKEY=null;syncTempo();fit();nfRender();
+  toast(dk==="G1"?"G1: A minor pent, standard tuning. Then Wheelhouse at the same bpm.":"F4: Drop D. My song's tuning comes back when I leave Neck.");};
+$("#nkBack").onclick=()=>{const k=NECKDRILL;showRoom("play");openDrill(k);};
+/* Set up: every choice for my neck in one place, out of the way while I play */
+function setUp(on){const p=$("#setPanel");p.hidden=!on;$("#setBtn").classList.toggle("on",on);}
+$("#setBtn").onclick=()=>setUp($("#setPanel").hidden);$("#setDone").onclick=()=>setUp(false);
+$("#neck").addEventListener("pointerdown",()=>setUp(false));
+/* ---------- 12-26-26: My key. All 15 keys round the circle, Dan's order; notes 1 to 7 (★ the 4th and 7th stay out of the pentatonic), the relative and the parallel minor; a chord shows its three notes ---------- */
+const KEYS15=["C♯","F♯","B","E","A","D","G","C","F","B♭","E♭","A♭","D♭","G♭","C♭"];
+function pcOf(nm){return ((LPC[LET.indexOf(nm[0])]+[...nm.slice(1)].reduce((a,c)=>a+(c==="♯"?1:-1),0))%12+12)%12;}
+/* spelled by letter from any root name */
+function spellFrom(root,step,iv){const L=LET[(LET.indexOf(root[0])+step)%7];let d=((pcOf(root)+iv-LPC[LET.indexOf(L)])%12+12)%12;if(d>6)d-=12;return L+(d>0?"♯".repeat(d):"♭".repeat(-d));}
+const KS={key:"C",md:"major",x:0};
+function keyRoot(k,md){if(md==="major")return k;if(md==="rel")return spellFrom(k,5,9);const r=k;return {"D♭":"C♯","G♭":"F♯","C♭":"B"}[r]||r;} /* a parallel minor that needs double flats takes its plain name, as on my sheet */
+function keyNotes(root,maj){const s=SCALES[maj?"major":"natmin"];return Object.keys(s.steps).map(Number).sort((a,b)=>a-b).map(iv=>({iv,n:spellFrom(root,s.steps[iv],iv),deg:s.deg[iv]}));}
+function qName(q){return q==="dim"?"dim":q;}
+function openKey(){const nm=rootName(S.note,SCALES[S.scale].md);if(SCALES[S.scale].md==="maj"&&KEYS15.includes(nm)){KS.key=nm;KS.md="major";}
+  else{const k=KEYS15.filter(k=>pcOf(keyRoot(k,"rel"))===S.note&&SCALES[S.scale].md==="min");if(k.length){KS.key=k.find(x=>keyRoot(x,"rel")===nm)||k[0];KS.md="rel";}}
+  KS.x=0;drawKey();$("#keySheet").hidden=false;}
+function drawKey(){const M=KCH.maj;$("#kTable").innerHTML='<div class="kr kh"><span>Key</span>'+M.rn.map(r=>'<span>'+r+'</span>').join("")+'</div>'+KEYS15.map(k=>{const ns=keyNotes(k,true);
+    return '<div class="kr'+(k===KS.key?' on':'')+'" data-k="'+k+'"><b>'+gl(k)+'</b>'+ns.map((o,x)=>'<button data-x="'+x+'"'+(k===KS.key&&KS.md==="major"&&KS.x===x?' class="on"':'')+'>'+gl(o.n)+M.q[x]+'</button>').join("")+'</div>';}).join("");
+  const maj=KS.md==="major",root=keyRoot(KS.key,KS.md),ns=keyNotes(root,maj),K=maj?KCH.maj:KCH.min,q=K.q[KS.x],c=ns[KS.x],ivs=QIV[q],tri=ivs.map((iv,i)=>spellFrom(c.n,[0,2,4][i],iv)),R3=["root","third","fifth"];
+  $("#kDetail").innerHTML='<div class="seg" id="kMd"><button data-m="major">Major</button><button data-m="rel">Relative minor</button><button data-m="par">Parallel minor</button></div>'+
+    '<div class="kname">'+gl(root)+(maj?" major":" minor")+'</div>'+
+    '<div class="knotes">'+ns.map(o=>'<span class="'+({0:"root",3:"third",4:"third",7:"fifth"}[o.iv]||"")+'"><b>'+gl(o.n)+'</b><i>'+o.deg+(maj&&(o.deg==="4"||o.deg==="7")?'★':'')+'</i></span>').join("")+'</div>'+
+    '<div class="knote">'+(maj?"★ The 4th and 7th stay out of the major pentatonic.":"The pentatonic leaves out the 2nd and the ♭6th.")+'</div>'+
+    '<div class="blbl">Its chords</div><div class="kchs">'+ns.map((o,x)=>'<button data-x="'+x+'"'+(x===KS.x?' class="on"':'')+'><small>'+K.rn[x]+'</small>'+gl(o.n)+K.q[x]+'</button>').join("")+'</div>'+
+    '<div class="ktri"><b>'+gl(c.n)+q+'</b>'+tri.map((t,i)=>'<span class="'+R3[i]+'">'+gl(t)+'</span>').join("")+'</div>';
+  $("#kMd").querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.m===KS.md);b.onclick=()=>{KS.md=b.dataset.m;KS.x=0;drawKey();};});
+  $("#kDetail").querySelectorAll(".kchs button").forEach(b=>b.onclick=()=>{KS.x=+b.dataset.x;drawKey();});
+  $("#kTable").querySelectorAll(".kr[data-k]").forEach(r=>r.onclick=e=>{const b=e.target.closest("button");KS.key=r.dataset.k;KS.md="major";KS.x=b?+b.dataset.x:0;drawKey();});}
+$("#keyBtn").onclick=()=>{setUp(false);openKey();};$("#kClose").onclick=()=>{$("#keySheet").hidden=true;};
+$("#kNeck").onclick=()=>{const maj=KS.md==="major",root=keyRoot(KS.key,KS.md),K=maj?KCH.maj:KCH.min,c=keyNotes(root,maj)[KS.x];$("#keySheet").hidden=true;
+  S.view="scale";store("view","scale");S.scale=maj?"major":"natmin";store("scale",S.scale);S.note=pcOf(root);S.kn={pc:S.note,md:maj?"maj":"min",name:root};S.move=false;store("scalemove",false);S.pos=-1;store("pos",-1);
+  LIT={x:KS.x,pc:pcOf(c.n),q:K.q[KS.x],name:c.n+K.q[KS.x]};viewOn();noteRow();fit();};
 $("#fLib").onclick=openLib;$("#lClose").onclick=()=>{$("#libSheet").hidden=true;};
 $("#sCancel").onclick=()=>{$("#songSheet").hidden=true;};
 /* No song: my song clears (it stays in Recent songs); Neck goes back to Standard, no capo */
@@ -1484,22 +1720,34 @@ $("#sSave").onclick=()=>{F.title=$("#fTitle").value.trim();if(!F.title){$("#fNee
 
 /* ---------- log room ---------- */
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const TD=ymd(new Date());
+let TD=ymd(new Date());
 const mdy=k=>{const [y,m,d]=k.split("-");return +m+"/"+ +d+"/"+y.slice(2);};
 function days(){return load("days",{});}
-function touchDay(f){const D=days();D[TD]=Object.assign({},D[TD]||{},f);store("days",D);}
+/* 12-26-26: the date is read fresh at every save, every room and each time I come back; a new morning opens on W1 */
+function rollDay(){const d=ymd(new Date());if(d===TD)return false;TD=d;LOGGED=null;if(typeof bfcNewDay==="function")bfcNewDay();return true;}
+function comeBack(){if(document.hidden)return;const nw=rollDay();awake();if(!nw)return;const a=document.activeElement;if(a&&a.tagName==="INPUT")a.blur();
+  if(!T.run&&RS!=="rec"){document.querySelectorAll(".sheet").forEach(x=>x.hidden=true);DOPEN=null;setWhere("home");showRoom("today");openBfc();}}
+document.addEventListener("visibilitychange",comeBack);window.addEventListener("focus",comeBack);window.addEventListener("pageshow",comeBack);
+setInterval(()=>{if(!document.hidden&&!T.run&&RS!=="rec"&&ymd(new Date())!==TD){const a=document.activeElement;if(a&&a.tagName==="INPUT")return;if(Date.now()-WAKET>18e5)comeBack();else{rollDay();if(ROOM==="log")renderLog();if(ROOM==="today")renderToday();}}},20000);
+function touchDay(f,day){if(!day)rollDay();const TD0=TD,TD_=day||TD0;const D=days();D[TD_]=Object.assign({},D[TD_]||{},f);store("days",D);}
 function oldApp(){try{return JSON.parse(localStorage.getItem("fretPracticeApp")||"null");}catch(e){return null;}}
 function toast(t){let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toastbox";document.body.appendChild(el);}
   el.textContent=t;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=0,2600);}
 function lastLine(){const D=days();const k=Object.keys(D).filter(x=>x<TD&&D[x].line).sort().pop();return k?{d:k,line:D[k].line,great:D[k].great||""}:null;}
 function showLastLine(){$("#lastline").textContent="";}
-function playedOn(){const D=days(),set=new Set(Object.keys(D).filter(k=>D[k].clean||D[k].line||D[k].great||D[k].bfc||D[k].top||(D[k].steps||0)>0));
+function playedOn(){const D=days(),set=new Set(Object.keys(D).filter(k=>D[k].clean||D[k].line||D[k].great||D[k].bfc||D[k].top||D[k].fol||D[k].mem||D[k].did||(D[k].steps||0)>0));
   const o=oldApp();if(o){(o.daylog||[]).forEach(x=>set.add(x.d));(o.log||[]).forEach(x=>set.add(x.d));}return set;}
+/* what a day holds, in words: my song, what I got clean, what I followed */
+function dayTxt(x,brief){const o=[];if(x.song)o.push("<b>"+esc(x.song)+"</b>"+(x.mem?" from memory":""));if(x.bfc)o.push("W1 from fret "+x.bfc);
+  if(x.top)Object.keys(x.top).filter(k=>!(k==="song:"+x.song&&false)).forEach(k=>o.push(esc(k==="song:"+x.song?"clean":k==="hard:"+x.song?"hard bit":topName(k))+" at "+x.top[k]));
+  if(x.fol){const f=Object.keys(x.fol);o.push("followed "+esc(brief&&f.length>1?f.length+" on Neck":folTxt(x.fol)));}
+  if(x.did){const N={neck:"Neck",time:"Time",play:"my song",hard:"my hard bit"},has={neck:x.fol||(x.top&&Object.keys(x.top).some(k=>k.startsWith("neck:"))),time:x.top&&x.top.time,play:x.song,hard:x.top&&Object.keys(x.top).some(k=>k.startsWith("hard:"))};
+    Object.keys(x.did).filter(k=>N[k]&&!has[k]).forEach(k=>o.push(N[k]));}
+  if(x.clean)o.push(x.clean+" clean runs");return o.join(" · ");}
+var LOGDAY=TD;
 function renderLog(){
   const D=days(),t=D[TD]||{};
-  $("#lSong").innerHTML=SONG?'':'<small>No song chosen yet</small>';
-  if(SONG){$("#lSong").textContent=SONG.title;const sm=document.createElement("small");sm.textContent=(SONG.artist||"")+(t.bfc?(SONG.artist?" · ":"")+"Breakfast of Champions from fret "+t.bfc:"");$("#lSong").appendChild(sm);}
-  $("#lFol").innerHTML=t.fol&&Object.keys(t.fol).length?'<b>Followed</b>'+esc(folTxt(t.fol)):"";
+  LOGDAY=TD;const dt=dayTxt(t);$("#lSong").innerHTML=dt?dt:'<small>Nothing logged yet today. ✓ Clean, Follow or Did it fills this in.</small>';$("#lFol").innerHTML="";
   const l=lastLine();$("#lLast").innerHTML=l?esc(l.line)+'<small>from '+mdy(l.d)+'</small>':"Nothing yet. Tonight's line shows here next time.";
   $("#lLine").value=t.line||"";$("#lGreat").value=t.great||"";
   // week, Monday first
@@ -1511,17 +1759,14 @@ function renderLog(){
   $("#lWeekLbl").textContent="My week · "+cnt+(cnt===1?" day":" days")+" · my goal 5";
   // recent days
   const keys=Object.keys(D).sort().reverse().slice(0,5);
-  $("#lDays").innerHTML=keys.length?keys.map(k=>{const x=D[k];return '<span class="m">'+mdy(k)+'</span><span>'+esc(x.song||"")+(x.bfc?' <em>· W1 from fret '+x.bfc+'</em>':'')+'</span><span><em>'+esc([x.great,x.line].filter(Boolean).join(" · "))+'</em></span>';}).join(""):'<span style="grid-column:1/-1;color:var(--muted)">My days show here.</span>';
+  $("#lDays").innerHTML=keys.length?keys.map(k=>{const x=D[k];return '<span class="m">'+mdy(k)+'</span><span class="dt">'+(dayTxt(x,1)||"a note")+'</span><span><em>'+esc([x.great,x.line].filter(Boolean).join(" · "))+'</em></span>';}).join(""):'<span style="grid-column:1/-1;color:var(--muted)">My days show here.</span>';
   const o=oldApp();
   if(o&&((o.daylog||[]).length||(o.log||[]).length)){const dl=o.daylog||[],lg=o.log||[];
     const mins=dl.reduce((a,x)=>a+(x.min||0),0)||lg.reduce((a,x)=>a+(x.min||0),0);const all=[...new Set(dl.map(x=>x.d).concat(lg.map(x=>x.d)))].sort();
     $("#lOld").textContent="From my old app, kept here: "+all.length+" days ("+mdy(all[0])+" to "+mdy(all[all.length-1])+"), "+mins+" minutes"+((o.tnotes||[]).length?", "+o.tnotes.length+(o.tnotes.length===1?" teacher note":" teacher notes"):"")+". They count in my week and go in Copy my log.";}
   else $("#lOld").textContent="";
   renderTop();keepLine();
-  // backup link
-  const b={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("gt.")||k==="fretPracticeApp")b[k]=localStorage.getItem(k);}
-  const a=$("#lBack");a.href=URL.createObjectURL(new Blob([JSON.stringify(b)],{type:"application/json"}));
-  const dd=new Date();a.download="Guitar_App_Backup_"+String(dd.getMonth()+1).padStart(2,"0")+"-"+String(dd.getDate()).padStart(2,"0")+"-"+dd.getFullYear()+".json";
+  backLink();
   renderTop();keepLine();
   {const box=$("#lDays"),over=()=>{const lf=$("#logRoom .lfoot").getBoundingClientRect(),lw=$("#logRoom .words").getBoundingClientRect();return lw.height>0&&lf.bottom>lw.top-4;};
    const tb=$("#lTop").closest(".band");tb.hidden=false;box.hidden=false;box.previousElementSibling.hidden=false;$("#lOld").hidden=false;if(over())$("#lOld").hidden=true;
@@ -1531,10 +1776,16 @@ function renderLog(){
 /* what I followed: "C minor pent, Position 8, 80 bpm" (twice: "· 2 rounds") */
 function folTxt(f){return Object.keys(f).map(k=>{const [l,b]=k.split("|");return l+", "+b+" bpm"+(f[k]>1?" · "+f[k]+" rounds":"");}).join("; ");}
 function esc(t){return String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
-$("#lLine").addEventListener("input",()=>{touchDay({line:$("#lLine").value.trim()});});
-$("#lGreat").addEventListener("input",()=>{touchDay({great:$("#lGreat").value.trim()});});
+["#lLine","#lGreat"].forEach(id=>{const f=id==="#lLine"?"line":"great";$(id).addEventListener("focus",()=>{if(rollDay()||LOGDAY!==TD)renderLog();});
+  /* a line I start before midnight stays with the day I started it */
+  $(id).addEventListener("input",()=>{const D=days(),v=$(id).value.trim(),d=Object.assign({},D[LOGDAY]||{});if(v)d[f]=v;else delete d[f];if(Object.keys(d).length)D[LOGDAY]=d;else delete D[LOGDAY];store("days",D);backLink();});});
+/* 12-26-26: my backup is made at the tap, so it holds what I just typed */
+var BURL=null;
+function backLink(){const b={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("gt.")||k==="fretPracticeApp")b[k]=localStorage.getItem(k);}
+  if(BURL)setTimeout((u=>()=>URL.revokeObjectURL(u))(BURL),60000);const a=$("#lBack");BURL=URL.createObjectURL(new Blob([JSON.stringify(b)],{type:"application/json"}));a.href=BURL;
+  const dd=new Date();a.download="Guitar_App_Backup_"+String(dd.getMonth()+1).padStart(2,"0")+"-"+String(dd.getDate()).padStart(2,"0")+"-"+dd.getFullYear()+".json";}
 $("#lCopy").onclick=()=>{const D=days();let txt="My guitar log · copied "+mdy(TD)+"\n";
-  Object.keys(D).sort().reverse().forEach(k=>{const x=D[k];txt+=mdy(k)+" · "+(x.song?x.song+(x.artist?" ("+x.artist+")":""):"no song")+(x.clean?" · "+x.clean+" clean runs":"")+(x.steps?" · "+x.steps+" of 5 steps":"")+(x.bfc?" · Breakfast of Champions from fret "+x.bfc:"")+(x.fol?" · Followed: "+folTxt(x.fol):"")+(x.top?" · Top clean: "+Object.keys(x.top).map(k=>topName(k)+" "+x.top[k]+" bpm").join(", "):"")+(x.great?" · Made great: "+x.great:"")+(x.line?" · Next time: "+x.line:"")+"\n";});
+  Object.keys(D).sort().reverse().forEach(k=>{const x=D[k];txt+=mdy(k)+" · "+(x.song?x.song+(x.artist?" ("+x.artist+")":""):"my practice")+(x.clean?" · "+x.clean+" clean runs":"")+(x.steps?" · "+x.steps+" of 5 steps":"")+(x.bfc?" · Breakfast of Champions from fret "+x.bfc:"")+(x.mem?" · from memory":"")+(x.did?" · Did: "+Object.keys(x.did).join(", "):"")+(x.fol?" · Followed: "+folTxt(x.fol):"")+(x.top?" · Clean: "+Object.keys(x.top).map(k=>topName(k)+" "+x.top[k]+" bpm").join(", "):"")+(x.great?" · Made great: "+x.great:"")+(x.line?" · Next time: "+x.line:"")+"\n";});
   const o=oldApp();if(o){if((o.daylog||[]).length){txt+="\nFrom my old app (days):\n";o.daylog.slice().reverse().forEach(x=>txt+=mdy(x.d)+" · "+x.min+" min · "+(x.place||"")+"\n");}
     if((o.tnotes||[]).length){txt+="\nMy teacher notes:\n";o.tnotes.forEach(x=>txt+=mdy(x.d)+" · "+x.txt+"\n");}}
   const done=()=>toast("Copied. I paste it to Claude.");
@@ -1548,10 +1799,20 @@ function keepAsk(){try{if(!navigator.storage||!navigator.storage.persisted)retur
 function keepLine(){const at=load("backupAt",""),d=at?Math.round((new Date(TD+"T12:00:00")-new Date(at+"T12:00:00"))/864e5):null,due=!at||d>=30,k=$("#lKeep");
   k.textContent=(due?(at?"Back up this month · last "+mdy(at):"Back up once a month · not yet on this iPad"):"Backed up "+mdy(at))+(KEPT?" · kept on this iPad":"");
   k.classList.toggle("due",due);$("#lBack").classList.toggle("due",due);}
-$("#lBack").addEventListener("click",()=>{store("backupAt",TD);setTimeout(keepLine,50);});
+$("#lBack").addEventListener("click",()=>{rollDay();store("backupAt",TD);backLink();setTimeout(keepLine,50);});
 keepAsk();
+/* 12-26-26: Restore adds and never erases. A day only in the file comes in; a day in both keeps the fuller one, with anything the other one had */
+function mergeDay(a,b){const sz=x=>JSON.stringify(x).length,[hi,lo]=sz(a)>=sz(b)?[a,b]:[b,a],o=Object.assign({},lo,hi);
+  ["top","fol","did"].forEach(f=>{if(a[f]||b[f]){o[f]=Object.assign({},(lo[f]||{}),(hi[f]||{}));if(f!=="did")Object.keys(o[f]).forEach(k=>o[f][k]=Math.max((a[f]||{})[k]||0,(b[f]||{})[k]||0));}});return o;}
+function addBackup(b){if(!b||typeof b!=="object"||typeof b["gt.days"]!=="string"&&!b.fretPracticeApp)return null;const P_=k=>{try{return JSON.parse(b[k]);}catch(e){return null;}};
+  const D=days(),fresh=!Object.keys(D).length,B=P_("gt.days")||{};let n=0;
+  Object.keys(B).forEach(d=>{if(!/^\d{4}-\d\d-\d\d$/.test(d)||!B[d]||typeof B[d]!=="object")return;const was=JSON.stringify(D[d]||null);D[d]=D[d]?mergeDay(D[d],B[d]):B[d];if(JSON.stringify(D[d])!==was)n++;});store("days",D);
+  if(b.fretPracticeApp&&!localStorage.getItem("fretPracticeApp"))localStorage.setItem("fretPracticeApp",b.fretPracticeApp);
+  store("bpms",Object.assign({},P_("gt.bpms")||{},load("bpms",{})));
+  const R0=load("recent",[]);store("recent",R0.concat((P_("gt.recent")||[]).filter(x=>!R0.some(y=>y.title===x.title))).slice(0,5));
+  Object.keys(b).forEach(k=>{if(k.startsWith("gt.")&&!["gt.days","gt.bpms","gt.recent"].includes(k)&&(fresh||localStorage.getItem(k)===null))localStorage.setItem(k,b[k]);});return n;}
 $("#lFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{try{const b=JSON.parse(r.result);let n=0;Object.keys(b).forEach(k=>{if(k.startsWith("gt.")){localStorage.setItem(k,b[k]);n++;}});toast("Restored "+n+" items. Reloading.");setTimeout(()=>location.reload(),1200);}catch(err){toast("That file isn't my app's backup.");}};
+  r.onload=()=>{try{const n=addBackup(JSON.parse(r.result));if(n===null)throw 0;toast(n?"Added "+n+(n===1?" day":" days")+". My other days stay.":"Every day in that file is already here.");setTimeout(()=>location.reload(),1600);}catch(err){toast("That file isn't my app's backup.");}e.target.value="";};
   r.readAsText(f);});
 
 /* keyboard: Return or Done closes it, a tap off the box closes it, and the page settles back */
@@ -1568,8 +1829,9 @@ window.addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(
 const BF={fret:1,picks:load("bfcPicks",4),fol:load("bfcFol",true),step:-1,again:0,find:load("bfcFind",false)};var BREV=new Set(),BREVF=0;
 /* Dan's path: up 6th to 1st string, fingers 1 2 3 4; down 1st to 6th, all four down, then lift 4 3 2 1 */
 const BPATH=(()=>{const a=[];for(let i=0;i<6;i++)for(let f=0;f<4;f++)a.push([i,f]);for(let i=5;i>=0;i--)for(let f=3;f>=0;f--)a.push([i,f]);return a;})();
-(function(){const day=Math.floor(new Date(TD+"T12:00:00").getTime()/864e5),last=load("bfcDay",""),lf=load("bfcFret",1);
-  BF.fret=last===TD?lf:((day*5)%12)+1;if(last!==TD&&BF.fret===lf)BF.fret=lf%12+1;if(last!==TD)BF.picks=4;})();
+function bfcNewDay(){const day=Math.floor(new Date(TD+"T12:00:00").getTime()/864e5),last=load("bfcDay",""),lf=load("bfcFret",1);
+  BF.fret=last===TD?lf:((day*5)%12)+1;if(last!==TD&&BF.fret===lf)BF.fret=lf%12+1;if(last!==TD)BF.picks=4;}
+bfcNewDay();
 /* Follow: the note I'm on (rust), the fingers held behind it on that string (navy) */
 function bfcState(i,f){if(!BF.fol||BF.step<0)return null;const [ci,cf]=BPATH[BF.step],up=BF.step<24;
   if(i===ci&&f===cf)return "now";if(i===ci&&(up?f<cf:f<=cf))return "held";return null;}
@@ -1605,10 +1867,10 @@ function drawBfc(){const svg=$("#bfcNeck");svg.innerHTML="";if(BREVF!==BF.fret){
   const fl=el("text",{x:mx(0),y:top-28,"text-anchor":"middle","font-family":"'HS Head','Barlow Condensed',sans-serif","font-size":24,"font-weight":700,fill:"var(--muted)"},svg);fl.textContent="Finger";
   for(let f=0;f<4;f++){const t=el("text",{x:mx(BF.fret+f),y:top-27,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":30,"font-weight":600,fill:"var(--cue)"},svg);t.textContent=f+1;}
   for(let k=0;k<=F;k++){const t=el("text",{x:mx(k),y:H-14,"text-anchor":"middle","font-family":"'HS Mono','IBM Plex Mono',monospace","font-size":28,"font-weight":600,fill:[0,3,5,7,9,12,15].includes(k)?"var(--ink)":"var(--muted)"},svg);t.textContent=k;}
-  $("#bfcFret").textContent=BF.fret;
+  $("#bfcFret").textContent=BF.fret;$("#bfcTun").textContent=INST.guitar.name+" · "+INST.guitar.notes;
   $("#bfcPicks").innerHTML=[4,3,2,1].map(n=>'<button data-n="'+n+'"'+(n===BF.picks?' class="on"':'')+'>'+n+'</button>').join(" ");
   $("#bfcPicks").querySelectorAll("button").forEach(x=>x.onclick=()=>{BF.picks=+x.dataset.n;store("bfcPicks",BF.picks);if(T.run)bfcClickSet();else bfcDots();drawBfc();});}
-function closeBfc(done){if(T.run)stopT();T.beats=TB.beats;T.flat=false;beatBox();bfcClickLbl();if(done){store("bfcDay",TD);store("bfcFret",BF.fret);touchDay({bfc:BF.fret});}
+function closeBfc(done){if(T.run)stopT();T.beats=TB.beats;T.flat=false;beatBox();bfcClickLbl();if(done){rollDay();store("bfcDay",TD);store("bfcFret",BF.fret);touchDay({bfc:BF.fret});}
   if(MINB)setMinB(false);$("#bfcSheet").hidden=true;BF.again=0;setWhere(WHERE);showRoom(PLACES[WHERE].includes("today")?"today":PLACES[WHERE][0]);}
 /* W1 again from Today */
 function openBfc(){$("#bfcSheet").hidden=false;bfcWhere();bfcDots();drawBfc();wtog();syncTempo();}
@@ -1661,7 +1923,7 @@ function nfBeatsPer(){return nfBar()?TB.beats:NF.picks;}
 function nfSig(){return JSON.stringify([S.view,S.pos,S.scale,S.note,S.pw,S.pair,S.inst,S.capo,INST.guitar.name,S.std,S.cmode,S.shape,S.shapePrev,S.cbars,S.cpos,S.cwhole]);}
 function nfLabel(){const md=chordMode();
   if(shapeOn())return S.shape===S.shapePrev?S.shape+" held, 8 bars":S.shape+" and "+S.shapePrev+" changes, "+(S.cbars===1?"1 bar":"2 bars")+" each";
-  if(S.view==="scale")return rootName(S.note,SCALES[S.scale].md)+" "+{maj:"major pent",min:"minor pent",major:"major",natmin:"natural minor"}[S.scale]+", Position "+fretName(S.pos);
+  if(S.view==="scale")return rootName(S.note,SCALES[S.scale].md)+" "+({maj:"major pent",min:"minor pent"}[S.scale]||SCALES[S.scale].name)+", Position "+fretName(S.pos);
   if(S.view==="one")return nameSlash(S.note)+", every string";
   if(S.pw==="2"||S.pw==="3")return rootName(S.note,"maj")+"5, Power "+S.pw+", up the neck";
   return rootName(S.note,md)+(md==="min"?" minor":" major")+" in "+S.pw+", "+pairNow()[2]+" strings";}
@@ -1698,6 +1960,7 @@ function nfDots(){const b=$("#nfBeats");const n=T.run?T.beats:(NF.on&&nfShown()?
 function nfRender(){const row=$("#nfRow");if(!row)return;const fv=nfShown();row.hidden=ROOM!=="neck"||!PLACES[WHERE].includes("time");row.style.visibility="visible";{const ns=$("#nfSet");if(ns)ns.hidden=row.hidden;}
   $("#mini").style.visibility=(ROOM==="time"||ROOM==="neck"||ROOM==="today"||!PLACES[WHERE].includes("time"))?"hidden":"visible";
   const on=NF.on&&fv,run=T.run&&FOL.owner==="neck",crun=T.run&&!run;
+  $("#nfSum").textContent=T.run?"":on?(nfBar()?"Follow · one per bar":"Follow · "+[4,3,2,1].filter(n=>n<=NF.picks).join(" ")+" per note"):"";$("#nfSum").hidden=shapeOn();{const nb=$("#nkBack");nb.hidden=!NECKDRILL;if(NECKDRILL)nb.textContent="‹ "+NECKDRILL+" "+DRILLS[NECKDRILL].name;}$("#findBtn").classList.toggle("on",FIND);
   ["#nfBeats","#nfSlow","#nfBpm","#nfFast","#nfAcc","#nfGo","#nfTop"].forEach(id=>$(id).hidden=false);
   $("#nfPerLbl").hidden=!on;$("#nfPicks").hidden=!on;$("#nfFol").hidden=!fv;
   $("#nfHint").hidden=true;if(on&&nfBar()){$("#nfPerLbl").hidden=true;$("#nfPicks").hidden=true;}$("#nfPer").hidden=!(on&&nfBar());
@@ -1744,21 +2007,51 @@ function neckSub(){if(shapeOn())return S.shape===S.shapePrev?S.shape+" shape":S.
   return "All notes, every fret";}
 /* 12-19-26: my last top clean for a drill, and my three steps from it */
 function lastTop(k){const D=days(),ks=Object.keys(D).filter(d=>D[d].top&&D[d].top[k]).sort(),d=ks.pop();return d?D[d].top[k]:null;}
-function tileNum(b){return b?'<b>'+b+'<small>bpm</small></b>'+Math.max(30,b-10)+' once · try '+(b+5):null;}
-function renderToday(){const D=days(),t=D[TD]||{},sn=load("tdSeen",{}),seen=sn.day===TD?sn.on:[],l=lastLine();
-  $("#tdLast").innerHTML=l?esc(l.line)+'<small>from '+mdy(l.d)+(l.great?' · made great: '+esc(l.great):'')+'</small>':'Nothing yet.<small>Tonight\'s Next time in my Log shows here tomorrow.</small>';
-  const nk=neckKey(),tw=T.gap?WORDS.t3:T.click==="24"?WORDS.t2:T.beats===8?WORDS.t4:WORDS.t1;
-  const tiles=[
-    {k:"bfc",n:"W1",t:"Warm-up",s:"Breakfast of Champions"+(t.bfc?", from fret "+t.bfc:""),b:lastTop("bfc"),done:!!t.bfc,go:openBfc},
-    {k:"neck",n:($("#words .num")&&$("#words .num").textContent)||"N1",t:"Neck",s:neckSub(),b:lastTop(nk),done:seen.includes("neck")||!!(t.fol&&Object.keys(t.fol).length),go:()=>showRoom("neck")},
-    {k:"time",n:tw[0],t:"Time",s:tw[1],b:lastTop("time"),done:seen.includes("time"),go:()=>showRoom("time")},
-    {k:"play",n:"P1",t:"My song",s:SONG?SONG.title+(SONG.artist?" · "+SONG.artist:""):"Choose my song",b:SONG?lastTop("song:"+SONG.title):null,done:seen.includes("play"),go:()=>showRoom("play")},
-    {k:"log",n:"L1",t:"Log",s:t.great||t.line||"Made great · Next time",b:null,done:!!(t.line||t.great),go:()=>showRoom("log")}];
-  const box=$("#tdTiles");box.innerHTML="";
-  tiles.forEach(x=>{const b=document.createElement("button");b.className="tdtile"+(x.done?" done":"");
-    b.innerHTML='<span class="tn">'+x.n+'</span><span class="tt">'+x.t+'</span><span class="ts"></span>'+(x.k==="log"?'':x.b?'<span class="tb">'+tileNum(x.b)+'</span>':'<span class="tb none">Top clean sets my number</span>');
-    b.querySelector(".ts").textContent=x.s;
-    b.onclick=()=>{const o=load("tdSeen",{}),on=o.day===TD?o.on:[];if(!on.includes(x.k))on.push(x.k);store("tdSeen",{day:TD,on});x.go();};box.appendChild(b);});}
+/* ---------- 12-26-26: Today asks one thing, how long I've got, then puts one next thing on screen. My practice runs along a neck underneath: each fret as wide as its minutes, any step a tap away ---------- */
+const PLAN={10:[["hard",4],["play",5],["log",1]],30:[["bfc",5],["hard",5],["neck",5],["play",14],["log",1]],60:[["bfc",5],["hard",8],["neck",8],["time",10],["play",28],["log",1]]};
+var MINS=load("mins",30);if(!PLAN[MINS])MINS=30;
+function viewWords(){return S.view==="scale"?["S1","Land on red, say the letter."]:S.view==="power"?(S.pw==="3rds"?["N3","Two fingers, one voice."]:S.pw==="6ths"?["N4","Skip the middle, sing the pair."]:["N2","Root on red, one thick sound."]):shapeOn()?["N5","Place it, strum it, name it."]:S.view==="chord"?["N8","Red, gold, blue, purple: one chord."]:S.view==="all"?["N9","Say it before I play it."]:["N1","Find it, play it, say it."];}
+function later(){const o=load("later",{});return o.day===TD?o.on:[];}
+function stepsToday(){const t=days()[TD]||{},top=Object.keys(t.top||{}),did=t.did||{},L=later(),l=lastLine(),tw=T.gap?WORDS.t3:T.click==="24"?WORDS.t2:T.beats===8?WORDS.t4:WORDS.t1;
+  let P0=PLAN[MINS].map(x=>x.slice());if(!l){const h=P0.find(x=>x[0]==="hard"),p=P0.find(x=>x[0]==="play");if(h){p[1]+=h[1];P0=P0.filter(x=>x!==h);}}
+  const nw=viewWords(),I={
+    bfc:()=>({n:"W1",s:"Warm-up",t:"Breakfast of Champions",cue:"Tap, pick, hold.",why:"Fret "+BF.fret+" today",b:bpmOf("bfc")||lastTop("bfc")||80,done:!!t.bfc,go:openBfc}),
+    hard:()=>({n:"P2",s:"Hard bit",t:l.line,cue:PW.p2[2],why:"My line from "+mdy(l.d)+(SONG?" · "+SONG.title:""),b:hardBpm(l.line)&&load("hardLine","")!==hardKey()+"|"+l.line?hardBpm(l.line):bpmOf(hardKey())||hardBpm(l.line)||60,done:!!did.hard||top.some(k=>k.startsWith("hard:")),go:()=>{showRoom("play");setHard(true);}}),
+    neck:()=>({n:nw[0],s:"Neck",t:neckSub(),cue:nw[1],why:FIND?"Find it is on":"",b:bpmOf(neckKey())||lastTop(neckKey())||80,done:!!did.neck||!!t.fol||top.some(k=>k.startsWith("neck:")),go:()=>showRoom("neck")}),
+    time:()=>({n:tw[0],s:"Time",t:tw[1],cue:tw[2],why:"My block: shaker, click, Wheelhouse",b:bpmOf("time")||lastTop("time")||80,done:!!did.time||top.includes("time"),go:()=>showRoom("time")}),
+    play:()=>({n:"P1",s:"My song",t:SONG?SONG.title:"Choose my song",cue:SONG?"From memory first, then I check.":PW.p1[2],why:SONG?(SONG.artist||""):"",b:SONG?bpmOf("song:"+SONG.title)||lastTop("song:"+SONG.title):null,done:!!did.play||!!t.mem||top.some(k=>k.startsWith("song:")),go:()=>showRoom("play")}),
+    log:()=>({n:"L1",s:"Log",t:"Made great, then next time",cue:"Leave wanting more.",why:"One line each",b:null,done:!!(t.line||t.great),go:()=>showRoom("log")})};
+  return P0.map(([k,m])=>Object.assign({k,m,later:L.includes(k)},I[k]()));}
+/* the next thing: the first step still open; what I put off comes round again before my Log */
+function nextOf(A){const o=A.filter(x=>!x.done);return o.find(x=>!x.later&&x.k!=="log")||o.find(x=>x.k!=="log")||o[0]||null;}
+function renderToday(){const A=stepsToday(),x=nextOf(A),l=lastLine(),h=$("#hero");
+  $("#tdMin").querySelectorAll("button").forEach(b=>{b.classList.toggle("on",+b.dataset.v===MINS);b.onclick=()=>{MINS=+b.dataset.v;store("mins",MINS);renderToday();};});
+  $("#tdGreat").innerHTML=l&&l.great?'<b>Made great</b>'+esc(l.great):"";
+  if(!x)h.innerHTML='<div class="hl"><div class="hk">Done</div><div class="ht">That\'s my practice.</div><div class="hc">Leave wanting more.</div></div><div class="hr"><button class="hgo" id="hGo">My Log</button></div>';
+  else h.innerHTML='<div class="hl"><div class="hk"><span>'+x.n+'</span>'+x.s+' · '+x.m+' min</div><div class="ht"></div><div class="hc">'+x.cue+'</div><div class="hw"></div></div>'+
+    '<div class="hr">'+(x.b?'<div class="hb">'+x.b+'<small>bpm</small></div>':'')+'<button class="hgo" id="hGo">'+(x.k==="log"?"Write it":x.k==="play"&&!SONG?"Choose":"Go")+'</button>'+(x.k!=="log"?'<div class="h2"><button id="hLater">Later</button></div>':'')+'</div>';
+  if(x){const tt=h.querySelector(".ht");tt.textContent=x.t;tt.classList.toggle("long",x.t.length>26);tt.classList.toggle("xlong",x.t.length>60);h.querySelector(".hw").textContent=x.why;}
+  $("#hGo").onclick=()=>x?x.go():showRoom("log");
+  if($("#hLater"))$("#hLater").onclick=()=>{const on=later();const i=on.indexOf(x.k);if(i>=0)on.splice(i,1);on.push(x.k);store("later",{day:TD,on});const y=nextOf(stepsToday());if(y&&y.k===x.k){/* everything open is put off: start the round again after this one */store("later",{day:TD,on:[x.k]});}renderToday();};
+  drawPath(A,x);}
+function didIt(k){const d=Object.assign({},(days()[TD]||{}).did||{});d[k]=1;touchDay(Object.assign({did:d},k==="play"?songF():{}));}
+/* my practice as a neck: green is done, rust is next, quiet is still to come */
+function drawPath(A,x){const s=$("#tdPath");s.innerHTML="";const W=1320,y0=8,h=112,tot=A.reduce((a,b)=>a+Math.sqrt(b.m),0),X0=14,X1=W-6;
+  el("rect",{x:X0,y:y0,width:X1-X0,height:h,rx:6,fill:"var(--board)",stroke:"var(--fret)","stroke-width":1.5},s);
+  for(let i=0;i<6;i++)el("line",{x1:X0,x2:X1,y1:y0+11+i*18,y2:y0+11+i*18,stroke:"var(--string)","stroke-width":1.2+i*0.5,opacity:.75},s);
+  el("rect",{x:X0-7,y:y0,width:9,height:h,fill:"var(--string)"},s);let px=X0;
+  A.forEach((b,i)=>{const w=(X1-X0)*Math.sqrt(b.m)/tot,cx=px+w/2,now=x&&b.k===x.k,g=el("g",{style:"cursor:pointer",role:"button","data-step":b.k,"aria-label":b.s+", "+b.m+" minutes"+(b.done?", done":"")},s);
+    el("rect",{x:px,y:0,width:w,height:190,fill:"#000","fill-opacity":0},g);
+    if(i<A.length-1)el("line",{x1:px+w,x2:px+w,y1:y0,y2:y0+h,stroke:"var(--fret)","stroke-width":4},s);
+    el("circle",{cx,cy:y0+h/2,r:now?42:36,fill:b.done?"#3a8a5a":now?"var(--cue)":"var(--quiet)",stroke:now||b.done?"#fff":"none","stroke-width":now?5:3},g);
+    const t=el("text",{x:cx,y:y0+h/2+12,"text-anchor":"middle","font-family":"'HS Mono',monospace","font-size":b.done?40:34,"font-weight":600,fill:b.done?"#fff":now?"var(--on-cue)":"var(--quiet-ink)"},g);t.textContent=b.done?"✓":b.m;
+    const n=el("text",{x:cx,y:y0+h+34,"text-anchor":"middle","font-family":"'HS Head',sans-serif","font-size":30,"font-weight":700,fill:now?"var(--cue)":"var(--navy)"},g);n.textContent=b.s;
+    const u=el("text",{x:cx,y:y0+h+62,"text-anchor":"middle","font-family":"'HS Body',sans-serif","font-size":21,"font-weight":600,fill:"var(--muted)"},g);u.textContent=b.done?"done":b.m+" min";
+    g.addEventListener("click",()=>b.go());px+=w;});}
+/* Did it · next: one tap from any room logs it and brings me my next thing */
+function didKey(){return ROOM==="play"?(HARD?"hard":SONG?"play":null):ROOM==="neck"||ROOM==="time"?ROOM:null;}
+function didShow(){$("#didBtn").hidden=!(PLACES[WHERE].includes("today")&&didKey());}
+$("#didBtn").onclick=()=>{const k=didKey();if(T.run)stopT();if(k)didIt(k);showRoom("today");};
 /* my words fold to one line: number, name and cue; Feel · Feedback opens them on every page at once */
 var WOPEN=load("wopen",false);
 function wtog(){document.querySelectorAll(".words,.bfcgrid").forEach(w=>{let b=w.querySelector(".wtog");
@@ -1766,11 +2059,12 @@ function wtog(){document.querySelectorAll(".words,.bfcgrid").forEach(w=>{let b=w
   w.classList.toggle("fold",!WOPEN);if(w.classList.contains("tw"))$("#timeRoom").classList.toggle("wopen-time",WOPEN);b.textContent=WOPEN?"Fold":w.classList.contains("bfcgrid")?"Steps · Feel · Feedback":"Feel · Feedback";});}
 wtog();
 /* every Follow action has one name, so a tap, a keyboard or a foot pedal (parked) can call it: PageUp, ↑ or Space start and stop; PageDown, ↓ or → play this count again */
-const CMD={startStop(){const b=!$("#bfcSheet").hidden?$("#bfcGo"):ROOM==="neck"&&nfShown()?$("#nfGo"):ROOM==="time"?$("#go"):null;if(b&&!b.hidden&&b.offsetParent)b.click();},
+const CMD={startStop(){const b=!$("#bfcSheet").hidden?$("#bfcGo"):DOPEN?$("#dGo"):ROOM==="play"?$("#pGo"):ROOM==="neck"&&nfShown()?$("#nfGo"):ROOM==="time"?$("#go"):null;if(b&&!b.hidden&&b.offsetParent)b.click();},
   again(){const b=!$("#bfcSheet").hidden?$("#bfcAgain"):$("#nfAgain");if(b&&!b.hidden&&b.offsetParent)b.click();}};
 document.addEventListener("keydown",e=>{const a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"))return;
   if(e.key===" "||e.key==="PageUp"||e.key==="ArrowUp"){e.preventDefault();CMD.startStop();}
   else if(e.key==="PageDown"||e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();CMD.again();}});
+setWhere(WHERE);TKEY=null;syncTempo();
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{});}
 </script>
 </body>
