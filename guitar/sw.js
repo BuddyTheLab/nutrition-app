@@ -1,4 +1,4 @@
-const CACHE = "fretboard-v38", PAGE = "./index.html";
+const CACHE = "fretboard-v39", PAGE = "./index.html";
 const CORE = ["./index.html", "./manifest.json", "./icon-180.png", "./icon-512.png", "./fonts/barlow-condensed-latin-600-normal.woff2", "./fonts/barlow-condensed-latin-700-normal.woff2", "./fonts/source-sans-3-latin-400-normal.woff2", "./fonts/source-sans-3-latin-400-italic.woff2", "./fonts/source-sans-3-latin-600-normal.woff2", "./fonts/source-sans-3-latin-700-normal.woff2", "./fonts/ibm-plex-mono-latin-400-normal.woff2", "./fonts/ibm-plex-mono-latin-600-normal.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("fretboard-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
