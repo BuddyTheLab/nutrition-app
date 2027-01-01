@@ -1,4 +1,4 @@
-const CACHE = "training-test-v2026-12-31a", PAGE = "./index.html";
+const CACHE = "training-test-v2026-12-31b", PAGE = "./index.html";
 const CORE = ["./index.html", "./training-icon.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("training-test-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
